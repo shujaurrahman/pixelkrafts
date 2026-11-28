@@ -19,21 +19,26 @@ type LegalDoc = {
 // The address as a link, so each mention opens an email.
 const email = { text: company.email.general, href: `mailto:${company.email.general}` } as const;
 
+// PixelKrafts is a vertical of Xterra Edze, which may be the company a client contracts with and pays.
+const parent = { text: company.parent.legalName, href: company.parent.url } as const;
+
 export const legal = {
   terms: {
     path: "/terms",
     crumb: "Terms",
     title: "Terms & Conditions",
     description: "The terms for working with PixelKrafts: accepting them, the services we provide, payment, intellectual property and the limits of our liability.",
-    updated: "2026-11-14",
-    updatedLabel: "November 14, 2026",
+    updated: "2026-11-28",
+    updatedLabel: "November 28, 2026",
     blocks: [
       { type: "heading", level: 2, text: "1. Acceptance of Terms" },
       { type: "paragraph", spans: ["By accessing and using PixelKrafts services, you accept and agree to be bound by these Terms and Conditions. These terms apply to all clients, visitors, and users of our services."] },
       { type: "heading", level: 2, text: "2. Services" },
-      { type: "paragraph", spans: ["PixelKrafts provides AI agents and automation, web platforms, mobile apps, custom software and APIs, and white-label engineering, as agreed in writing with each client. All services are subject to availability and project-specific agreements."] },
+      { type: "paragraph", spans: ["PixelKrafts provides AI agents and automation, web platforms, mobile apps, custom software and APIs, AI search visibility, technology consulting and white-label engineering, as agreed in writing with each client. All services are subject to availability and project-specific agreements."] },
+      { type: "paragraph", spans: ["PixelKrafts is a vertical of ", parent, ". In these terms, “PixelKrafts”, “we” and “us” mean the company named on your quote or agreement, which is either PixelKrafts Software Solutions or Xterra Edze Private Limited."] },
       { type: "heading", level: 2, text: "3. Payment Terms" },
       { type: "paragraph", spans: ["Payment terms will be specified in individual project agreements. Clients agree to pay according to the agreed schedule. Late payments may incur additional charges as specified in the project contract."] },
+      { type: "paragraph", spans: ["Quotes, agreements and invoices may be issued by PixelKrafts Software Solutions or by Xterra Edze Private Limited. Your quote names the company you contract with, and you pay that company only, to the bank account printed on its invoice."] },
       { type: "heading", level: 2, text: "4. Intellectual Property" },
       { type: "paragraph", spans: ["Upon full payment, all intellectual property rights of the delivered work transfer to the client, unless otherwise specified in the project agreement. PixelKrafts retains the right to showcase completed projects in our portfolio. This does not apply to white-label work: we never show, name or pitch projects built under a partner's brand."] },
       { type: "heading", level: 2, text: "5. Limitation of Liability" },
@@ -47,15 +52,16 @@ export const legal = {
     crumb: "Privacy",
     title: "Privacy Policy",
     description: "How PixelKrafts collects, uses and shares your personal information, how we keep it secure, and your rights to access, correct or delete it.",
-    updated: "2026-02-10",
-    updatedLabel: "February 10, 2026",
+    updated: "2026-11-28",
+    updatedLabel: "November 28, 2026",
     blocks: [
+      { type: "paragraph", spans: ["PixelKrafts is a vertical of ", parent, ". This policy covers the information either company holds about you through this website and our projects."] },
       { type: "heading", level: 2, text: "1. Information We Collect" },
       { type: "paragraph", spans: ["We collect information you provide directly to us, such as name, email, phone number, company information, and project details. We also collect technical data like IP addresses and browser information for analytics purposes."] },
       { type: "heading", level: 2, text: "2. How We Use Your Information" },
       { type: "paragraph", spans: ["We use the information to provide, maintain, and improve our services, communicate with you about projects and updates, send marketing communications (with your consent), and comply with legal obligations."] },
       { type: "heading", level: 2, text: "3. Information Sharing" },
-      { type: "paragraph", spans: ["We do not sell or rent your personal information. We may share information with service providers who assist in our operations, or when required by law. All third parties are bound by confidentiality agreements."] },
+      { type: "paragraph", spans: ["We do not sell or rent your personal information. We share it between PixelKrafts and Xterra Edze only to quote, contract, invoice and deliver your project. We may share information with service providers who assist in our operations, or when required by law. All third parties are bound by confidentiality agreements."] },
       { type: "heading", level: 2, text: "4. Data Security" },
       { type: "paragraph", spans: ["We implement industry-standard security measures including encryption, secure servers, and access controls to protect your personal information from unauthorized access or disclosure."] },
       { type: "heading", level: 2, text: "5. Your Rights" },
@@ -69,8 +75,8 @@ export const legal = {
     crumb: "Refunds",
     title: "Refund Policy",
     description: "When PixelKrafts refunds a payment: who is eligible, how to ask for a refund, partial refunds, what is non-refundable and how long a refund takes.",
-    updated: "2026-02-10",
-    updatedLabel: "February 10, 2026",
+    updated: "2026-11-28",
+    updatedLabel: "November 28, 2026",
     blocks: [
       { type: "heading", level: 2, text: "1. Refund Eligibility" },
       { type: "paragraph", spans: ["Refunds are considered on a case-by-case basis. Generally, work completed according to specifications is non-refundable. Refunds may be considered if deliverables significantly deviate from agreed specifications."] },
@@ -88,7 +94,7 @@ export const legal = {
       { type: "heading", level: 2, text: "4. Non-Refundable Items" },
       { type: "paragraph", spans: ["Third-party costs (hosting, domains, software licenses), completed milestone payments, and consultation fees are generally non-refundable."] },
       { type: "heading", level: 2, text: "5. Processing Time" },
-      { type: "paragraph", spans: ["Approved refunds will be processed within 14 business days. Refunds will be issued using the original payment method when possible."] },
+      { type: "paragraph", spans: ["Approved refunds will be processed within 14 business days. Refunds will be issued using the original payment method when possible, by the company that issued your invoice: PixelKrafts Software Solutions, or ", parent, ", of which PixelKrafts is a vertical."] },
       { type: "heading", level: 2, text: "6. Contact" },
       { type: "paragraph", spans: ["For refund inquiries, contact ", email, " with your project details."] },
     ],

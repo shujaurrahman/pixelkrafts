@@ -56,6 +56,12 @@ const nextConfig: NextConfig = {
       ...Object.entries(oldAssets).map(([source, destination]) => ({ source, destination, permanent: true })),
       { source: "/feed", destination: "/insights", permanent: true },
       { source: "/lander", destination: "/", permanent: true },
+      // Solutions became Industries; the browser keeps the #anchor, and each
+      // industry and team card on /industries kept its old id.
+      { source: "/solutions", destination: "/industries", permanent: true },
+      // Careers was retired; people looking for it learn about the company instead.
+      { source: "/careers", destination: "/about", permanent: true },
+      { source: "/careers/:path*", destination: "/about", permanent: true },
     ];
   },
 };

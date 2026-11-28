@@ -130,7 +130,7 @@ function FlowDemo({ flow }: { flow: Watch["flow"] }) {
           {flow.nodes.map((node, index) => (
             <li key={node.title} className={cx(styles.node, roles[index])}>
               <div className={styles.box}>
-                <span className={cx(styles.nodeIcon, index === 1 && "play-running:animate-pulse-dot")}>
+                <span className={cx(styles.nodeIcon, index === 1 && "animate-pulse-dot")}>
                   <Icon name={node.icon} className="size-4" />
                 </span>
                 <span className="min-w-0">
@@ -248,7 +248,7 @@ function RingDemo({ ring }: { ring: Watch["ring"] }) {
         <div>
           <div className="rounded-card border border-line bg-panel p-4">
             <p className="flex items-center gap-2 font-mono text-micro text-brand uppercase">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand play-running:animate-pulse-dot" />
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-brand animate-pulse-dot" />
               {labels.reading}
             </p>
             <p className="mt-2.5 truncate font-mono text-small font-medium">{ring.now.title}</p>
@@ -314,7 +314,7 @@ function ToolsDemo({ tools, className }: { tools: Watch["tools"]; className?: st
               );
             })}
           </ol>
-          <span aria-hidden="true" className="mt-1 inline-block h-4 w-2 translate-y-0.5 bg-brand-bright play-running:animate-blink" />
+          <span aria-hidden="true" className="mt-1 inline-block h-4 w-2 translate-y-0.5 bg-brand-bright animate-blink" />
         </div>
       </div>
 

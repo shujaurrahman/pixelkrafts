@@ -3,11 +3,18 @@ import gallery1 from "@/assets/work/material-matters/gallery-1.webp";
 import gallery2 from "@/assets/work/material-matters/gallery-2.webp";
 import gallery3 from "@/assets/work/material-matters/gallery-3.webp";
 import gallery4 from "@/assets/work/material-matters/gallery-4.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/material-matters/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: 'The materialmatters.in storefront, headed "Everything a workplace needs", with category tiles for seating, modular furniture, joinery, storage and accessories.',
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "materialmatters.in on a phone: the home page headed \"Build to Matter\", with product search and popular categories.",
 } satisfies Figure;
 
 export const materialMatters = {
@@ -67,11 +74,39 @@ export const materialMatters = {
     },
   ],
   whatWeBuilt: [
-    "An ERP with 150+ API routes: sales, quoting, GST invoicing, purchasing, ledger, HR and shop operations",
-    "One 917-product catalog behind every quote, GST invoice, vendor purchase order and the website",
-    "materialmatters.in rebuilt as a Next.js store on a 31-route CRM API; a product edit refreshes only the pages that show it",
-    "A staff assistant that answers with citations: keyword search across 10 record types, limited to what each role may see, and a model gateway that falls back between Gemini, GPT and DeepSeek",
+    { icon: "layers", title: "The ERP", body: "An ERP with 150+ API routes: sales, quoting, GST invoicing, purchasing, ledger, HR and shop operations" },
+    { icon: "database", title: "One catalog", body: "One 917-product catalog behind every quote, GST invoice, vendor purchase order and the website" },
+    { icon: "cart", title: "The store", body: "materialmatters.in rebuilt as a Next.js store on a 31-route CRM API; a product edit refreshes only the pages that show it" },
+    { icon: "spark", title: "Staff assistant", body: "A staff assistant that answers with citations: keyword search across 10 record types, limited to what each role may see, and a model gateway that falls back between Gemini, GPT and DeepSeek" },
   ],
+  system: {
+    inputs: {
+      heading: "Comes in",
+      nodes: [
+        { icon: "database", label: "917-product catalog", note: "One list for sales and the store" },
+        { icon: "rupee", label: "Razorpay payments", note: "Verified when they arrive" },
+        { icon: "chat", label: "Staff questions", note: "Asked in plain words" },
+      ],
+    },
+    core: {
+      name: "Material Matters ERP",
+      parts: [
+        "150+ API routes for sales, purchasing, ledger, HR and the shop",
+        "PostgreSQL on Supabase",
+        "Clerk sign-in, with access checked page by page",
+        "A model gateway across Gemini, GPT and DeepSeek",
+      ],
+    },
+    outputs: {
+      heading: "Goes out",
+      nodes: [
+        { icon: "document", label: "Quotes and GST invoices" },
+        { icon: "truck", label: "Vendor purchase orders" },
+        { icon: "cart", label: "materialmatters.in", note: "On a 31-route CRM API" },
+        { icon: "search", label: "Cited answers for staff", note: "Limited to what each role may see" },
+      ],
+    },
+  },
   outcomes: [
     {
       text: "778 products and 1,371 media files (1.65 GB) migrated with 0 failures, every file verified after the move",
@@ -84,6 +119,7 @@ export const materialMatters = {
     },
   ],
   card: { fact: "One 917-product catalog behind every quote and invoice", image: cover },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -111,4 +147,4 @@ export const materialMatters = {
   },
   attribution:
     "Built for Material Matters through The Sixty One (61 FZCO). Engineering by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

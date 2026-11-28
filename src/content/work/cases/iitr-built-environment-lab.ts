@@ -1,9 +1,16 @@
 import coverImage from "@/assets/work/iitr-built-environment-lab/cover.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import gallery1Image from "@/assets/work/iitr-built-environment-lab/gallery-1.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: 'Built Environment Laboratory website home page, "Welcome to Built Environment Laboratory", with a photo of lab computers.',
+} satisfies Figure;
+
+const gallery1 = {
+  image: gallery1Image,
+  alt: "The lab site's \"Research Areas\" section: cards for each area the lab works on.",
 } satisfies Figure;
 
 export const iitrBuiltEnvironmentLab = {
@@ -61,8 +68,8 @@ export const iitrBuiltEnvironmentLab = {
     },
   ],
   whatWeBuilt: [
-    "A comparison of machine-learning models for eye-blink fatigue detection",
-    "The lab's website, with a scroll-growing video hero and nine research-area cards",
+    { icon: "eye", title: "Fatigue detection study", body: "A comparison of machine-learning models for eye-blink fatigue detection" },
+    { icon: "browser", title: "The lab's website", body: "The lab's website, with a scroll-growing video hero and nine research-area cards" },
   ],
   outcomes: [
     {
@@ -72,7 +79,7 @@ export const iitrBuiltEnvironmentLab = {
     { text: "Lab website live on Vercel", selfReported: false },
   ],
   card: { fact: "95% accuracy detecting fatigue from eye blinks (unpublished)", image: cover },
-  media: { cover, gallery: [] },
+  media: { cover, gallery: [gallery1] },
   attribution:
     "Built by our co-founder Shuja Ur Rahman during a research internship at IIT Roorkee (January to March 2025).",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

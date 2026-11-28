@@ -93,7 +93,7 @@ const tile = "grid size-14 place-items-center rounded-panel border border-line b
 function Arrow() {
   return (
     <svg aria-hidden="true" viewBox="0 0 40 12" className="w-10 flex-none text-brand">
-      <path d="M2 6 H31" fill="none" stroke="currentColor" strokeWidth={1.6} strokeDasharray="3 4" className="play-running:animate-dash" />
+      <path d="M2 6 H31" fill="none" stroke="currentColor" strokeWidth={1.6} strokeDasharray="3 4" className="animate-dash" />
       <path d="M30 2 L36 6 L30 10" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -109,7 +109,7 @@ function RunDrawing({ art }: { art: RunArt }) {
           <LogoMark className="size-7" />
         </span>
         <span className="absolute -top-2.5 -right-2.5 grid size-8 place-items-center rounded-full bg-brand text-paper ring-4 ring-paper">
-          <span className="absolute inset-0 rounded-full border border-brand-vivid opacity-0 play-running:animate-ring" />
+          <span className="absolute inset-0 rounded-full border border-brand-vivid opacity-0 animate-ring" />
           <Icon name={icons.care} className="size-4" />
         </span>
       </div>
@@ -126,7 +126,7 @@ function RunDrawing({ art }: { art: RunArt }) {
             <span className={cx(tile, "size-12 font-mono text-caption", tone)}>v{index + 1}</span>
           </div>
         ))}
-        <Icon name={icons.grow} className="ms-1 size-5 text-brand play-running:animate-spin-slow" />
+        <Icon name={icons.grow} className="ms-1 size-5 text-brand animate-spin-slow" />
       </div>
     );
   }

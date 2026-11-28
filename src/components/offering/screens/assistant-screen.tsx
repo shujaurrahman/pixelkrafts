@@ -14,7 +14,7 @@ export function AssistantScreen() {
   const step = useSteps(4, { interval: 1700 });
   return (
     <ScreenFrame
-      title="Team Assistant"
+      title="Team Brain"
       description="A staff member asks which orders from Pune are unpaid. The assistant searches the records that the sales role may see, answers in one sentence with a total, and links the three invoices it used."
       bodyClassName="flex flex-col bg-panel"
     >

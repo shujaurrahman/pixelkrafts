@@ -58,9 +58,16 @@ export const company = {
   name: site.name,
   legalName: "PixelKrafts Software Solutions",
   url: site.url.origin,
+  // PixelKrafts is a vertical of Xterra Edze, a design, technology and AI
+  // company with the same offices. Its company may issue quotes and invoices.
+  parent: {
+    name: "Xterra Edze",
+    legalName: "Xterra Edze Private Limited",
+    url: "https://xterraedze.com/",
+    description: "a design, technology and AI company",
+  },
   email: {
     general: "official@pixelkrafts.in",
-    careers: "careers@pixelkrafts.in",
   },
   phone: {
     display: "+91 75799 66178",
@@ -98,6 +105,8 @@ export const company = {
 // The company's details as labelled rows, so About and Contact list them the same way.
 export const companyFacts = {
   name: { label: "Name", value: company.legalName },
+  parent: { label: "Part of", value: company.parent.legalName, href: company.parent.url },
+  billing: { label: "Billing", value: `Quotes and invoices may be issued by ${company.parent.legalName}` },
   registration: { label: "Registration", value: `${company.msme.label}: ${company.msme.number}` },
   office: { label: "Head office", value: company.offices[0].lines.join(", ") },
   hours: { label: "Hours", value: company.hours },

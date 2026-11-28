@@ -2,11 +2,18 @@ import coverImage from "@/assets/work/eubiq/cover.webp";
 import cardImage from "@/assets/work/eubiq/card.webp";
 import gallery1 from "@/assets/work/eubiq/gallery-1.webp";
 import gallery2 from "@/assets/work/eubiq/gallery-2.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/eubiq/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: "Eubiq home page with the brand's healthcare headline, on soft grey beside a photo of a hospital bed-head panel.",
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "eubiq.in on a phone: \"Innovative Healthcare Solutions\" over a bed head panel, then the Recess Bed Head Panels range.",
 } satisfies Figure;
 
 export const eubiq = {
@@ -64,10 +71,10 @@ export const eubiq = {
     },
   ],
   whatWeBuilt: [
-    "13 pages built ahead of time and served from Vercel's Mumbai servers",
-    "One product-family template with tabbed technical views and a live seven-finish color picker",
-    "Renders, the 54-page catalog and product films on Bunny CDN and Bunny Stream",
-    "A dedicated mobile hero and a full-screen numbered menu",
+    { icon: "bolt", title: "Fast pages", body: "13 pages built ahead of time and served from Vercel's Mumbai servers" },
+    { icon: "palette", title: "Product families", body: "One product-family template with tabbed technical views and a live seven-finish color picker" },
+    { icon: "cloud", title: "Media on a CDN", body: "Renders, the 54-page catalog and product films on Bunny CDN and Bunny Stream" },
+    { icon: "phone", title: "Built for phones", body: "A dedicated mobile hero and a full-screen numbered menu" },
   ],
   outcomes: [
     { text: "Bounce rate cut by 31%", selfReported: true },
@@ -81,6 +88,7 @@ export const eubiq = {
       alt: "Eubiq home page with the brand's healthcare headline above a close-up of a bed-head panel with a row of sockets.",
     },
   },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -96,4 +104,4 @@ export const eubiq = {
   },
   attribution:
     "Built for Eubiq India through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

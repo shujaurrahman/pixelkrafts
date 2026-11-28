@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { OfferingView } from "@/components/offering/offering-view";
+import { AiSearchView } from "@/components/offering/ai-search/ai-search-view";
+import { ServiceView } from "@/components/offering/service/service-view";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ ...meta, path: `/services/${slug}` });
 }
 
+// AI search visibility, the first offering, has its own fuller page.
 export default async function ServicePage({ params }: Props) {
-  return <OfferingView offering={await findService(params)} />;
+  const service = await findService(params);
+  return service.slug === "ai-search-visibility" ? <AiSearchView service={service} /> : <ServiceView service={service} />;
 }

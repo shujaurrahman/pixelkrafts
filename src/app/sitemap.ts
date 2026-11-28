@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { industries } from "@/content/industries";
 import { insights } from "@/content/insights";
 import { locations } from "@/content/locations";
 import { products } from "@/content/products";
@@ -12,7 +13,8 @@ const paths = [
   ...products.map(({ slug }) => `/products/${slug}`),
   "/services",
   ...services.map(({ slug }) => `/services/${slug}`),
-  "/solutions",
+  "/industries",
+  ...industries.map(({ slug }) => `/industries/${slug}`),
   "/work",
   ...cases.map(({ slug }) => `/work/${slug}`),
   "/process",
@@ -20,7 +22,6 @@ const paths = [
   "/about",
   "/locations",
   ...locations.map(({ slug }) => `/locations/${slug}`),
-  "/careers",
   "/insights",
   ...insights.map(({ slug }) => `/insights/${slug}`),
   "/contact",

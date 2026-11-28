@@ -5,7 +5,7 @@ export const productsHub = {
   meta: {
     title: "Ready-made AI products for business",
     description:
-      "WhatsApp Agent, Voice Agent, Lead Desk, Business OS, Store Engine and Team Assistant: ready-made AI systems, set up for your business in weeks.",
+      "Visibility OS, Chat OS, Voice OS, Lead OS, Business OS, Commerce OS and Team Brain: seven ready-made AI systems, set up for your business in weeks.",
   },
   hero: {
     breadcrumb: [
@@ -13,7 +13,7 @@ export const productsHub = {
       { label: "Products", href: "/products" },
     ],
     eyebrow: "Products",
-    eyebrowDetail: "Six ready-made systems",
+    eyebrowDetail: "Seven ready-made systems",
     heading: "Tools we already built.",
     accent: "Set up for your business.",
     lede: "Most of these products started as a real system for a real client. We set each one up with your data, your brand and your rules, so you skip months of building from scratch.",
@@ -24,6 +24,10 @@ export const productsHub = {
     eyebrow: "The products",
     heading: "Pick the problem you want gone",
     lede: "Every product works alone, and they work even better together.",
+    featured: "Newest product",
+    asks: "Asks seven AI assistants",
+    see: "See",
+    service: { label: "Pair it with our AI search visibility service", href: "/services/ai-search-visibility" },
   },
   compare: {
     eyebrow: "Product or service?",
@@ -46,7 +50,15 @@ export const productsHub = {
 } as const satisfies {
   meta: PageMeta;
   hero: Hero;
-  list: { eyebrow: string; heading: string; lede: string };
+  list: {
+    eyebrow: string;
+    heading: string;
+    lede: string;
+    featured: string;
+    asks: string;
+    see: string;
+    service: { label: string; href: "/services/ai-search-visibility" };
+  };
   compare: {
     eyebrow: string;
     heading: string;

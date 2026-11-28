@@ -3,11 +3,18 @@ import cardImage from "@/assets/work/powertrack/card.webp";
 import gallery1 from "@/assets/work/powertrack/gallery-1.webp";
 import gallery2 from "@/assets/work/powertrack/gallery-2.webp";
 import gallery3 from "@/assets/work/powertrack/gallery-3.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/powertrack/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: "PowerTrack store page with SAGA, eubiq and GIEO brand chips and four product cards for power tracks and adaptors with prices.",
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "powertrack.online on a phone: a SAGA power track under the heading \"Power that moves with your space\".",
 } satisfies Figure;
 
 export const powertrack = {
@@ -63,11 +70,39 @@ export const powertrack = {
     },
   ],
   whatWeBuilt: [
-    "Storefront on Next.js, Sanity, Clerk and Razorpay",
-    "Pack builder that keeps add-to-cart locked until a mixed 6-adaptor pack is complete",
-    "Admin with abandoned-cart emails, barcode shipping labels and a Google Merchant feed",
-    "Automated test suite in Vitest, run before every release",
+    { icon: "cart", title: "The storefront", body: "Storefront on Next.js, Sanity, Clerk and Razorpay" },
+    { icon: "plug", title: "Pack builder", body: "Pack builder that keeps add-to-cart locked until a mixed 6-adaptor pack is complete" },
+    { icon: "chart", title: "Store admin", body: "Admin with abandoned-cart emails, barcode shipping labels and a Google Merchant feed" },
+    { icon: "shield", title: "Tested releases", body: "Automated test suite in Vitest, run before every release" },
   ],
+  system: {
+    inputs: {
+      heading: "Comes in",
+      nodes: [
+        { icon: "users", label: "Shoppers in India" },
+        { icon: "layers", label: "Tracks, adaptors and packs", note: "Modeled in Sanity" },
+        { icon: "rupee", label: "Razorpay payments" },
+      ],
+    },
+    core: {
+      name: "powertrack.online",
+      parts: [
+        "A Next.js store with Clerk sign-in",
+        "A pack builder that locks add-to-cart until a 6-adaptor pack is complete",
+        "A custom admin of 18 working screens",
+        "A Vitest suite run before every release",
+      ],
+    },
+    outputs: {
+      heading: "Goes out",
+      nodes: [
+        { icon: "cart", label: "Paid orders" },
+        { icon: "mail", label: "Abandoned-cart emails" },
+        { icon: "truck", label: "Barcode shipping labels" },
+        { icon: "search", label: "Google Merchant feed" },
+      ],
+    },
+  },
   outcomes: [
     {
       text: "1,043 automated tests passing in 2.64 seconds: 538 on checkout and payments, 470 on search, the Shopping feed and copy rules (November 2026)",
@@ -83,6 +118,7 @@ export const powertrack = {
       alt: "PowerTrack store home page with a large headline and an Explore the System button beside a photo of a black power track with round sockets.",
     },
   },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -102,4 +138,4 @@ export const powertrack = {
   },
   attribution:
     "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

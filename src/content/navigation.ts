@@ -39,90 +39,43 @@ export type NavMenu = {
   groups: readonly NavGroup[];
 };
 
-const products = {
-  label: "Products",
-  href: "/products",
-  feature: {
-    image: productsImage,
-    alt: "Product icons, for chat, leads, dashboard, store and assistant, linked by glowing violet lines to one shared core.",
-    eyebrow: "WhatsApp Agent",
-    title: "Answers your customers on WhatsApp, day and night.",
-    href: "/products/whatsapp-agent",
-  },
-  groups: [
-    {
-      heading: "Ready-made systems",
-      rows: 3,
-      items: [
-        {
-          label: "WhatsApp Agent",
-          href: "/products/whatsapp-agent",
-          description: "Answers customers on WhatsApp, day and night",
-        },
-        {
-          label: "Voice Agent",
-          href: "/products/voice-agent",
-          description: "Answers your phone calls and books visits, 24/7",
-          badge: "New",
-        },
-        { label: "Lead Desk", href: "/products/lead-desk", description: "Every enquiry in one place, sorted and followed up" },
-        { label: "Business OS", href: "/products/business-os", description: "Quotes, orders, stock and invoices in one system" },
-        {
-          label: "Store Engine",
-          href: "/products/store-engine",
-          description: "An online store with payments, shipping and an admin",
-        },
-        {
-          label: "Team Assistant",
-          href: "/products/team-assistant",
-          description: "Ask your company's files a question, get a sourced answer",
-        },
-      ],
-      all: { label: "View all products", href: "/products" },
-    },
-  ],
-} as const satisfies NavMenu;
-
-const services = {
-  label: "Services",
+// Labels and lines are written here rather than read from the product and
+// service pages: the header is a client component, and importing those pages
+// would ship all of their content to every visitor. Keep names in step with
+// src/content/products and src/content/services.
+const offerings = {
+  label: "Offerings",
   href: "/services",
   feature: {
     image: servicesImage,
     alt: "A line drawing of a website in a browser window and an app on a phone, with a glowing code tag and an AI spark beside them.",
-    eyebrow: "Services",
-    title: "Websites, apps, software and AI agents, from one team.",
-    href: "/services",
+    eyebrow: "AI search visibility",
+    title: "Get named when buyers ask ChatGPT, Gemini, Claude and Perplexity.",
+    href: "/services/ai-search-visibility",
   },
   groups: [
-    {
-      heading: "Build and automate",
-      rows: 2,
-      items: [
-        {
-          label: "AI agents & automation",
-          href: "/services/ai-agents",
-          description: "AI helpers that do repeat work inside your tools",
-        },
-        {
-          label: "Websites & web apps",
-          href: "/services/web-platforms",
-          description: "Sites, stores and portals that bring customers",
-        },
-        { label: "Mobile apps", href: "/services/mobile-apps", description: "iPhone and Android apps from one codebase" },
-        { label: "Custom software", href: "/services/custom-software", description: "ERP, CRM, dashboards and integrations" },
-      ],
-      all: { label: "View all services", href: "/services" },
-    },
     {
       heading: "Get found",
       items: [
         {
           label: "AI search visibility",
           href: "/services/ai-search-visibility",
-          description: "Get named by ChatGPT, Gemini and Google AI (AEO & GEO)",
+          description: "Get named by ChatGPT, Gemini, Claude and Perplexity (AEO & GEO)",
           badge: "New",
         },
+        { label: "Tech consulting", href: "/services/tech-consulting", description: "Clear advice on architecture, AI and costs before you spend" },
       ],
+    },
+    {
+      heading: "Build and automate",
+      rows: 2,
+      items: [
+        { label: "AI agents & automation", href: "/services/ai-agents", description: "AI helpers that do repeat work inside your tools" },
+        { label: "Websites & web apps", href: "/services/web-platforms", description: "Sites, stores and portals that bring customers" },
+        { label: "Mobile apps", href: "/services/mobile-apps", description: "iPhone and Android apps from one codebase" },
+        { label: "Custom software", href: "/services/custom-software", description: "ERP, CRM, dashboards and integrations" },
+      ],
+      all: { label: "View all offerings", href: "/services" },
     },
     {
       heading: "For agencies",
@@ -132,51 +85,66 @@ const services = {
   ],
 } as const satisfies NavMenu;
 
-const solutions = {
-  label: "Solutions",
-  href: "/solutions",
+const products = {
+  label: "Products",
+  href: "/products",
+  feature: {
+    image: productsImage,
+    alt: "Product icons, for chat, leads, dashboard, store and assistant, linked by glowing violet lines to one shared core.",
+    eyebrow: "Visibility OS",
+    title: "See how often AI assistants name you, and what to fix.",
+    href: "/products/ai-visibility",
+  },
+  groups: [
+    {
+      heading: "Ready-made systems",
+      rows: 4,
+      items: [
+        { label: "Visibility OS", href: "/products/ai-visibility", description: "AI visibility tracker for ChatGPT, Gemini, Claude and more", badge: "New" },
+        { label: "Chat OS", href: "/products/whatsapp-agent", description: "WhatsApp AI agent that answers day and night" },
+        { label: "Voice OS", href: "/products/voice-agent", description: "AI phone receptionist that books visits" },
+        { label: "Lead OS", href: "/products/lead-desk", description: "Every enquiry in one list, typed in by AI" },
+        { label: "Business OS", href: "/products/business-os", description: "Quotes, orders, stock and invoices in one system" },
+        { label: "Commerce OS", href: "/products/store-engine", description: "An online store with payments, shipping and an admin" },
+        { label: "Team Brain", href: "/products/team-assistant", description: "Ask your company's records, get a sourced answer" },
+      ],
+      all: { label: "View all products", href: "/products" },
+    },
+  ],
+} as const satisfies NavMenu;
+
+const industries = {
+  label: "Industries",
+  href: "/industries",
   feature: {
     image: solutionsImage,
     alt: "Six industry icons, retail, manufacturing, healthcare, real estate, logistics and education, in orbit around a glowing violet globe.",
-    eyebrow: "Solutions",
+    eyebrow: "Industries",
     title: "Your industry, your team: what we would build first.",
-    href: "/solutions",
+    href: "/industries",
   },
   groups: [
     {
       heading: "By industry",
       rows: 3,
       items: [
-        { label: "Retail & e-commerce", href: "/solutions#retail", description: "Stores, cart reminders and WhatsApp help" },
-        {
-          label: "Real estate & construction",
-          href: "/solutions#real-estate",
-          description: "Project-led sites and one list of enquiries",
-        },
-        {
-          label: "Manufacturing & distribution",
-          href: "/solutions#manufacturing",
-          description: "Quote to cash in one system, with GST",
-        },
-        { label: "Exports & trade", href: "/solutions#exports", description: "A site buyers trust, and replies while you sleep" },
-        { label: "Education", href: "/solutions#education", description: "Searchable sites and answers from your documents" },
-        {
-          label: "Healthcare & insurance",
-          href: "/solutions#healthcare",
-          description: "Clear answers and lighter paperwork",
-        },
+        { label: "Retail & e-commerce", href: "/industries/retail", description: "Stores, cart reminders and WhatsApp help" },
+        { label: "Real estate & construction", href: "/industries/real-estate", description: "Project-led sites and one list of enquiries" },
+        { label: "Manufacturing & distribution", href: "/industries/manufacturing", description: "Quote to cash in one system, with GST" },
+        { label: "Exports & trade", href: "/industries/exports", description: "A site buyers trust, and replies while you sleep" },
+        { label: "Education", href: "/industries/education", description: "Searchable sites and answers from your documents" },
+        { label: "Healthcare & insurance", href: "/industries/healthcare", description: "Clear answers and lighter paperwork" },
       ],
-      all: { label: "View all industries", href: "/solutions#by-industry" },
+      all: { label: "View all industries", href: "/industries" },
     },
     {
       heading: "By team",
       items: [
-        { label: "Sales", href: "/solutions#sales", description: "Every enquiry caught and followed up" },
-        { label: "Customer support", href: "/solutions#support", description: "Answers on WhatsApp, day and night" },
-        { label: "Operations", href: "/solutions#operations", description: "Quotes, stock and invoices on one screen" },
-        { label: "Marketing", href: "/solutions#marketing", description: "A site that converts and gets named by AI" },
+        { label: "Sales", href: "/industries#sales", description: "Every enquiry caught and followed up" },
+        { label: "Customer support", href: "/industries#support", description: "Answers on WhatsApp, day and night" },
+        { label: "Operations", href: "/industries#operations", description: "Quotes, stock and invoices on one screen" },
+        { label: "Marketing", href: "/industries#marketing", description: "A site that converts and gets named by AI" },
       ],
-      all: { label: "View all teams", href: "/solutions#by-team" },
     },
   ],
 } as const satisfies NavMenu;
@@ -197,28 +165,12 @@ const work = {
       heading: "Featured work",
       rows: 3,
       items: [
-        {
-          label: "Material Matters",
-          href: "/work/material-matters",
-          description: "One ERP for quotes, invoices, buying and the store",
-        },
+        { label: "Material Matters", href: "/work/material-matters", description: "One ERP for quotes, invoices, buying and the store" },
+        { label: "Material Matters eStore", href: "/work/material-matters-estore", description: "Office chairs online, with GST prices" },
         { label: "SAGA PowerTrack", href: "/work/powertrack", description: "A store for India, with checkout tested first" },
-        {
-          label: "The Sixty One",
-          href: "/work/whatsapp-assistant",
-          description: "Product news and answers in one WhatsApp chat",
-        },
-        {
-          label: "Enquires CRM",
-          href: "/work/enquires-crm",
-          description: "AI turns emails, chats and voice notes into leads",
-        },
-        { label: "Abhimgaao", href: "/work/abhimgaao", description: "A grocery ordering app for a kirana store" },
-        {
-          label: "IIT Roorkee lab",
-          href: "/work/iitr-built-environment-lab",
-          description: "Fatigue-detection research and a lab website",
-        },
+        { label: "The Sixty One", href: "/work/whatsapp-assistant", description: "Product news and answers in one WhatsApp chat" },
+        { label: "Enquires CRM", href: "/work/enquires-crm", description: "AI turns emails, chats and voice notes into leads" },
+        { label: "The Box Co", href: "/work/the-box-co", description: "A packaging factory's rates on every product" },
       ],
       all: { label: "View all work", href: "/work" },
     },
@@ -248,9 +200,9 @@ const company_ = {
     {
       heading: "Company",
       items: [
-        { label: "About", href: "/about", description: "Who we are and how we work" },
+        { label: "About", href: "/about", description: "Who we are, our leaders and the standards we build to" },
         { label: "How we work", href: "/process", description: "From first call to launch, step by step" },
-        { label: "Careers", href: "/careers", description: "Open roles and how to apply" },
+        { label: "Offices", href: "/locations", description: "New Delhi, Ludhiana and Saint John" },
       ],
     },
     {
@@ -269,7 +221,7 @@ export const navigation = {
   homeLabel: `${company.name} home`,
   skipLink: "Skip to content",
   // In order across the header.
-  menus: [products, services, solutions, work, company_],
+  menus: [offerings, products, industries, work, company_],
   cta: { label: "Start a project", href: "/contact" },
   // The line along the bottom of every open panel.
   help: { text: "Not sure where to start? Tell us the problem; we reply within one business day.", link: { label: "Book a call", href: company.bookingUrl } },

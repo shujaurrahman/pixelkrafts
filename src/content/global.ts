@@ -86,6 +86,14 @@ export const organization = {
   logo: `${company.url}/icon-512.png`,
   image: `${company.url}/icon-512.png`,
   sameAs: company.socials.map(({ url }) => url),
+  // Joined by @id to the Organization on xterraedze.com.
+  parentOrganization: {
+    "@type": "Organization",
+    "@id": `${company.parent.url}#organization`,
+    name: company.parent.name,
+    legalName: company.parent.legalName,
+    url: company.parent.url,
+  },
 } as const;
 
 // Pages name the company as author, publisher, creator or provider through this

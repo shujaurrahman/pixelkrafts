@@ -1,6 +1,5 @@
 import { PlayGate } from "@/components/motion/play-gate";
 import { Reveal } from "@/components/motion/reveal";
-import { CaseCard } from "@/components/sections/case-card";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Section } from "@/components/ui/section";
@@ -8,53 +7,9 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { SmartLink } from "@/components/ui/smart-link";
 import { TextLink } from "@/components/ui/text-link";
 import type { homePage } from "@/content/home";
-import { workPage } from "@/content/work";
 import processStyles from "./process.module.css";
-import { StackLayers } from "./stack-layers";
 
 type Home = typeof homePage;
-
-/** The stack in six layers, after Antino's: heading left, one line right, then planes and an accordion. */
-export function HomeStack({ heading, accent, sub, layers }: Home["stack"]) {
-  return (
-    <Section id="stack" aria-labelledby="stack-heading">
-      <Container>
-        <Reveal stagger={110} className="mb-[clamp(2.5rem,4.4vw,4rem)] grid items-end gap-x-24 gap-y-5 lg:grid-cols-2">
-          <h2 id="stack-heading" className="max-w-[51rem] text-display text-balance">
-            {heading} <span className="text-brand-vivid">{accent}</span>
-          </h2>
-          <p className="max-w-[32.5rem] text-body leading-[1.6] text-copy">{sub}</p>
-        </Reveal>
-        <StackLayers layers={layers} />
-      </Container>
-    </Section>
-  );
-}
-
-/** Three delivered cases, strongest first. */
-export function HomeWork({ eyebrow, eyebrowDetail, heading, link, slugs }: Home["work"]) {
-  const cards = slugs.flatMap((slug) => workPage.explorer.items.filter((card) => card.slug === slug));
-  return (
-    <Section id="work" tone="tint" aria-labelledby="home-work-heading">
-      <Container>
-        <SectionHeader
-          id="home-work-heading"
-          eyebrow={eyebrow}
-          eyebrowDetail={eyebrowDetail}
-          title={heading}
-          action={<TextLink href={link.href}>{link.label}</TextLink>}
-        />
-        <Reveal as="ul" stagger={110} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card) => (
-            <li key={card.slug}>
-              <CaseCard card={card} sizes="(min-width: 1080px) 33vw, (min-width: 760px) 50vw, 100vw" />
-            </li>
-          ))}
-        </Reveal>
-      </Container>
-    </Section>
-  );
-}
 
 /** Every industry and team we serve, each linking to its problem and first build on Solutions. */
 export function HomeIndustries({ eyebrow, heading, accent, lede, link, items }: Home["industries"]) {
@@ -74,7 +29,7 @@ export function HomeIndustries({ eyebrow, heading, accent, lede, link, items }: 
           {items.map((item) => (
             <li key={item.id} className="bg-paper">
               <SmartLink
-                href={`/solutions#${item.id}`}
+                href={item.href}
                 className="group/industry grid h-full grid-cols-[2.5rem_minmax(0,1fr)_auto] content-start items-center gap-x-4 p-5 transition-colors duration-(--duration-base) hover:bg-panel focus-visible:-outline-offset-2 sm:flex sm:flex-col sm:items-stretch sm:p-6"
               >
                 {/* On phones the icon, name and arrow share a row, with the problem under the name. */}

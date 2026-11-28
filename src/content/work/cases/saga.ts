@@ -3,11 +3,18 @@ import cardImage from "@/assets/work/saga/card.webp";
 import gallery1 from "@/assets/work/saga/gallery-1.webp";
 import gallery2 from "@/assets/work/saga/gallery-2.webp";
 import gallery3 from "@/assets/work/saga/gallery-3.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/saga/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: "SAGA website hero with a dark navigation bar, a line on how SAGA integrates power into modern life, and a carousel of lifestyle photos.",
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "61saga.com on a phone: the film hero, \"Designed in UAE to Empower the World\".",
 } satisfies Figure;
 
 export const saga = {
@@ -54,10 +61,10 @@ export const saga = {
     },
   ],
   whatWeBuilt: [
-    "A 13-page Next.js 16 site on React 19 and Tailwind CSS v4",
-    "A before-and-after reveal on scroll and a scrubbed parallax",
-    "About 60 renders, 3 product videos, 97 community reels and catalog PDFs from Bunny CDN",
-    "Structured data linking SAGA to its parent company and sibling brands",
+    { icon: "code", title: "The site", body: "A 13-page Next.js 16 site on React 19 and Tailwind CSS v4" },
+    { icon: "bolt", title: "Scroll effects", body: "A before-and-after reveal on scroll and a scrubbed parallax" },
+    { icon: "cloud", title: "Media library", body: "About 60 renders, 3 product videos, 97 community reels and catalog PDFs from Bunny CDN" },
+    { icon: "search", title: "Structured data", body: "Structured data linking SAGA to its parent company and sibling brands" },
   ],
   outcomes: [
     { text: "13 pages, 11 of them built ahead of time for fast loading", selfReported: false },
@@ -70,6 +77,7 @@ export const saga = {
       alt: "SAGA website hero with the line 'Designed in UAE' over a beam of blue light on a dark background.",
     },
   },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -89,4 +97,4 @@ export const saga = {
   },
   attribution:
     "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead. Film, renders and photography are SAGA's own.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

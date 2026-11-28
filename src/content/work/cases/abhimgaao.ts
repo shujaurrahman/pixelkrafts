@@ -1,7 +1,8 @@
 import coverImage from "@/assets/work/abhimgaao/cover.webp";
 import gallery1 from "@/assets/work/abhimgaao/gallery-1.webp";
 import gallery2 from "@/assets/work/abhimgaao/gallery-2.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
@@ -55,10 +56,10 @@ export const abhimgaao = {
     },
   ],
   whatWeBuilt: [
-    "Category browsing with prices, discount badges and search",
-    "Cart with a full price breakdown: MRP total, platform charge, delivery fee and discount",
-    "Three-step checkout (address, payment, review) with cash on delivery",
-    "Order tracking with a Google map and a Placed-to-Delivered timeline",
+    { icon: "search", title: "Browse and search", body: "Category browsing with prices, discount badges and search" },
+    { icon: "cart", title: "A clear cart", body: "Cart with a full price breakdown: MRP total, platform charge, delivery fee and discount" },
+    { icon: "check", title: "Three-step checkout", body: "Three-step checkout (address, payment, review) with cash on delivery" },
+    { icon: "truck", title: "Order tracking", body: "Order tracking with a Google map and a Placed-to-Delivered timeline" },
   ],
   outcomes: [
     { text: "1K+ installs on Google Play", selfReported: false },
@@ -81,4 +82,4 @@ export const abhimgaao = {
   },
   attribution:
     "Delivered by PixelKrafts; technical lead Shuja Ur Rahman. Published under the client's developer account, YF CodeLabs.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

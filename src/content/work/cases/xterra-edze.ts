@@ -1,9 +1,28 @@
 import coverImage from "@/assets/work/xterra-edze/cover.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/xterra-edze/phone.webp";
+import gallery1Image from "@/assets/work/xterra-edze/gallery-1.webp";
+import gallery2Image from "@/assets/work/xterra-edze/gallery-2.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: 'xterraedze.com hero, "We build things that matter — to businesses, and to everyone they touch.", with floating cards and a Book a call button.',
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "xterraedze.com on a phone: the home page's opening line with Book a call and See the work buttons.",
+} satisfies Figure;
+
+const gallery1 = {
+  image: gallery1Image,
+  alt: "xterraedze.com Technology & Intelligence page: \"Your software and AI, built securely and kept running\", beside an illustrative map of the layers.",
+} satisfies Figure;
+
+const gallery2 = {
+  image: gallery2Image,
+  alt: "An xterraedze.com service page, Websites & Apps: \"Websites, shops and apps that stay fast on your customers' phones\".",
 } satisfies Figure;
 
 export const xterraEdze = {
@@ -16,8 +35,8 @@ export const xterraEdze = {
   },
   title: "Xterra Edze: 40 capabilities, one clear company site",
   client: "Xterra Edze",
-  clientNote: "Brand, technology and AI firm in New Delhi, Ludhiana and Saint John",
-  industry: "Brand, technology and AI consultancy",
+  clientNote: "Our parent company",
+  industry: "Brand, technology and AI firm in New Delhi, Ludhiana and Saint John",
   location: "India and Canada",
   services: ["Websites & web apps"],
   platform: "Website",
@@ -50,17 +69,18 @@ export const xterraEdze = {
     },
   ],
   whatWeBuilt: [
-    "A company site in plain PHP with clean URLs, assembled from shared partials and sections",
-    "A capability menu with a page per service, 40 in all",
-    "Anonymized case studies, a journal and an RSS feed",
-    "Internal links that start loading before the click",
-    "A double opt-in newsletter",
+    { icon: "code", title: "The company site", body: "A company site in plain PHP with clean URLs, assembled from shared partials and sections" },
+    { icon: "layers", title: "Capability menu", body: "A capability menu with a page per service, 40 in all" },
+    { icon: "book", title: "Cases and journal", body: "Anonymized case studies, a journal and an RSS feed" },
+    { icon: "bolt", title: "Instant navigation", body: "Internal links that start loading before the click" },
+    { icon: "mail", title: "Newsletter", body: "A double opt-in newsletter" },
   ],
   outcomes: [
     { text: "Live with 40 capability pages, a journal and an RSS feed", selfReported: false },
   ],
   card: { fact: "40 capabilities, a page for each", image: cover },
-  media: { cover, gallery: [] },
+  screens: { phone },
+  media: { cover, gallery: [gallery1, gallery2] },
   attribution:
-    "Consulting role (Xterra Edze · PixelKrafts). Built by Shuja Ur Rahman as technical consultant.",
-} as const satisfies CaseStudy;
+    "Built for our parent company, Xterra Edze Private Limited; PixelKrafts is its software and AI vertical. Engineering by Shuja Ur Rahman.",
+} as const satisfies WorkCase;

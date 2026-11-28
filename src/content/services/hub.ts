@@ -3,41 +3,34 @@ import type { Hero, IconName, OfferingSlug, PageMeta } from "@/content/types";
 
 export const servicesHub = {
   meta: {
-    title: "AI, web, app and software development services",
+    title: "Offerings: AI search, AI agents, consulting, web, apps and software",
     description:
-      "One AI-native team for AI agents, websites, mobile apps, custom software and AI search visibility (AEO and GEO). Fixed scope and price before work starts.",
+      "Seven offerings from one AI-native team: AI search visibility (AEO and GEO), AI agents, tech consulting, websites and web apps, mobile apps, custom software and white-label engineering for agencies.",
   },
   hero: {
     breadcrumb: [
       { label: "Home", href: "/" },
-      { label: "Services", href: "/services" },
+      { label: "Offerings", href: "/services" },
     ],
-    eyebrow: "Services",
-    eyebrowDetail: "Five services · one team",
+    eyebrow: "Offerings",
+    eyebrowDetail: "Seven offerings · one team",
     heading: "Different problems.",
     accent: "One team that fixes them.",
-    lede: "Whatever brought you here, a slow website, too much manual work or customers who cannot find you, the way we work stays the same: clear scope, a fixed price, working previews and code you own.",
+    lede: "Get named by AI, hand repeat work to an agent, get a straight technical opinion, or build the website, app or system you need. The way we work stays the same.",
     cta: ctas.primary,
     secondaryCta: ctas.call,
   },
-  groups: [
-    {
-      eyebrow: "Build and automate",
-      heading: "We build it for you",
-      lede: "From an AI helper to a full system, made around how your business works.",
-      slugs: ["ai-agents", "web-platforms", "mobile-apps", "custom-software"],
-    },
-    {
-      eyebrow: "Get found",
-      heading: "We help customers find you",
-      lede: "New: get named when people ask ChatGPT, Gemini and Google AI.",
-      slugs: ["ai-search-visibility"],
-    },
-  ],
+  list: {
+    eyebrow: "All offerings",
+    heading: "Seven ways we can help",
+    lede: "Numbered in the order most clients ask for them. Each one has its own page with the detail.",
+    featured: { label: "New", detail: "AEO · GEO" },
+  },
   whiteLabel: {
-    eyebrow: "For agencies",
-    title: "White-label engineering",
-    body: "You sell, we build under your brand, under NDA. Your client never sees our name.",
+    name: "White-label engineering",
+    icon: "handshake",
+    short: "For agencies: you sell, we build under your brand and NDA. Your client never sees our name.",
+    points: ["Your brand, your client", "Fixed price to you", "Code handed to you"],
     link: { label: "How white-label works", href: "/white-label" },
   },
   picker: {
@@ -68,8 +61,14 @@ export const servicesHub = {
 } as const satisfies {
   meta: PageMeta;
   hero: Hero;
-  groups: readonly { eyebrow: string; heading: string; lede: string; slugs: readonly OfferingSlug[] }[];
-  whiteLabel: { eyebrow: string; title: string; body: string; link: { label: string; href: "/white-label" } };
+  list: { eyebrow: string; heading: string; lede: string; featured: { label: string; detail: string } };
+  whiteLabel: {
+    name: string;
+    icon: IconName;
+    short: string;
+    points: readonly string[];
+    link: { label: string; href: "/white-label" };
+  };
   picker: { eyebrow: string; heading: string; lede: string; items: readonly { problem: string; answer: OfferingSlug }[] };
   promises: { eyebrow: string; heading: string; items: readonly { icon: IconName; title: string; body: string }[] };
 };

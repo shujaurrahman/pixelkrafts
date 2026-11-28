@@ -1,11 +1,18 @@
 import coverImage from "@/assets/work/material-matters-estore/cover.webp";
 import gallery1 from "@/assets/work/material-matters-estore/gallery-1.webp";
 import gallery2 from "@/assets/work/material-matters-estore/gallery-2.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/material-matters-estore/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: 'The Material Matters chair store home page, headed "Chairs that put in the hours", with a chair search box, browse buttons for task, executive, café and training chairs, and five office chairs on the right.',
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "The eStore on a phone: \"Chairs that put in the hours\", with chair search and task, executive, café and training ranges.",
 } satisfies Figure;
 
 export const materialMattersEstore = {
@@ -52,16 +59,17 @@ export const materialMattersEstore = {
     },
   ],
   whatWeBuilt: [
-    "An office chair store on Next.js, with sign-in, accounts, order history and a wishlist",
-    "Collections for task, executive, side and café, and training chairs, with filters for collection, price and back height, and sorting by price or name",
-    "Product pages with configurations, such as frame, seat and base, each with its own price",
-    "Prices with GST, a GSTIN field at checkout, and Razorpay payment by UPI, card, net banking or wallet",
-    "Delivery charges worked out from the pincode and order weight, shown before payment",
-    "Order tracking by order link or order number, with the courier, tracking number and GST invoice",
-    "Pages for buyers in 12 Indian cities, with delivery estimates, and a form for office and bulk orders",
+    { icon: "cart", title: "The chair store", body: "An office chair store on Next.js, with sign-in, accounts, order history and a wishlist" },
+    { icon: "search", title: "Collections and filters", body: "Collections for task, executive, side and café, and training chairs, with filters for collection, price and back height, and sorting by price or name" },
+    { icon: "layers", title: "Configurable products", body: "Product pages with configurations, such as frame, seat and base, each with its own price" },
+    { icon: "rupee", title: "GST and Razorpay", body: "Prices with GST, a GSTIN field at checkout, and Razorpay payment by UPI, card, net banking or wallet" },
+    { icon: "truck", title: "Delivery by pincode", body: "Delivery charges worked out from the pincode and order weight, shown before payment" },
+    { icon: "document", title: "Order tracking", body: "Order tracking by order link or order number, with the courier, tracking number and GST invoice" },
+    { icon: "pin", title: "City pages and bulk orders", body: "Pages for buyers in 12 Indian cities, with delivery estimates, and a form for office and bulk orders" },
   ],
   outcomes: [{ text: "Live at estore.materialmatters.in", selfReported: false }],
   card: { fact: "Prices with GST, a GST invoice on every order, delivered and installed", image: cover },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -76,4 +84,4 @@ export const materialMattersEstore = {
     ],
   },
   attribution: "Store built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

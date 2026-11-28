@@ -1,0 +1,128 @@
+/*
+ * Service page diagrams. Loops play only while their PlayGate runs; the
+ * still state is the finished, readable one.
+ */
+
+/* ---------- Step rail ---------- */
+
+.segment {
+  position: absolute;
+  top: 2.75rem;
+  bottom: -2rem;
+  left: 1.375rem;
+  width: 2px;
+  margin-left: -1px;
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  scale: 1 var(--on, 1);
+  background-color: var(--color-brand);
+  transition: scale 900ms var(--ease-out);
+}
+
+@media (min-width: 64rem) {
+  .segment {
+    top: 1.375rem;
+    right: -1.5rem;
+    bottom: auto;
+    left: 2.75rem;
+    width: auto;
+    height: 2px;
+    margin-top: -1px;
+    margin-left: 0;
+  }
+
+  .fill {
+    transform-origin: left;
+    scale: var(--on, 1) 1;
+  }
+}
+
+.node {
+  transition:
+    background-color 400ms var(--ease-out),
+    color 400ms var(--ease-out),
+    border-color 400ms var(--ease-out),
+    box-shadow 400ms var(--ease-out);
+}
+
+:global([data-play="running"]) .current {
+  animation: halo 1.6s var(--ease-out) infinite;
+}
+
+@keyframes halo {
+  0% {
+    box-shadow: 0 0 0 0 rgb(106 47 240 / 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(106 47 240 / 0);
+  }
+}
+
+/* ---------- Flow diagram ---------- */
+
+.wireX,
+.wireY {
+  background-repeat: repeat;
+}
+
+.wireX {
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--color-brand-bright) 50%, transparent 50%);
+  background-size: 8px 2px;
+}
+
+.wireY {
+  width: 2px;
+  background-image: linear-gradient(180deg, var(--color-brand-bright) 50%, transparent 50%);
+  background-size: 2px 8px;
+}
+
+:global([data-play="running"]) .wireX {
+  animation: wireX 800ms linear infinite;
+}
+
+:global([data-play="running"]) .wireY {
+  animation: wireY 800ms linear infinite;
+}
+
+@keyframes wireX {
+  to {
+    background-position: 8px 0;
+  }
+}
+
+@keyframes wireY {
+  to {
+    background-position: 0 8px;
+  }
+}
+
+.core {
+  box-shadow:
+    0 0 0 1px rgb(167 139 250 / 0.35),
+    0 30px 80px -40px rgb(123 47 247 / 0.7);
+}
+
+:global([data-play="running"]) .tile {
+  animation: tile 6s linear infinite;
+  animation-delay: calc(var(--i, 0) * 1.5s);
+}
+
+@keyframes tile {
+  0%,
+  22% {
+    border-color: rgb(167 139 250 / 0.7);
+    background-color: rgb(167 139 250 / 0.12);
+  }
+  28%,
+  100% {
+    border-color: var(--color-on-ink-line);
+    background-color: rgb(255 255 255 / 0.03);
+  }
+}

@@ -1,17 +1,18 @@
-import type { Product } from "@/content/types";
+import type { ProductPage } from "./detail-types";
 import { commonFaq } from "./shared";
 import { accent, ink, muted } from "./story-shared";
 
 export const whatsappAgent = {
   kind: "product",
   slug: "whatsapp-agent",
-  name: "WhatsApp Agent",
+  name: "Chat OS",
+  descriptor: "WhatsApp AI agent",
   icon: "whatsapp",
   short: "Answers your customers on WhatsApp, day and night, and sends them updates.",
   meta: {
-    title: "WhatsApp AI agent for business",
+    title: "Chat OS: WhatsApp AI agent for business",
     description:
-      "An AI agent on the official WhatsApp Cloud API that answers common questions, sends product updates and hands hard chats to your team.",
+      "Chat OS is a WhatsApp AI agent on the official WhatsApp Cloud API. It answers common questions, sends product updates and hands hard chats to your team.",
   },
   hero: {
     eyebrow: "Product",
@@ -105,7 +106,7 @@ export const whatsappAgent = {
   story: {
     hero: {
       eyebrow: "Messages become answers",
-      heading: [ink("WhatsApp Agent,"), accent("answers every message, even at 2 a.m.")],
+      heading: [ink("Chat OS,"), muted("the WhatsApp AI agent."), accent("Answers every message, even at 2 a.m.")],
     },
     workspace: {
       nav: [
@@ -189,7 +190,7 @@ export const whatsappAgent = {
     think: {
       heading: [
         muted("Think of your best shop assistant. They know every price, every rule, and when to call the manager."),
-        ink("A WhatsApp Agent is that assistant, on your WhatsApp number."),
+        ink("Chat OS is that assistant, on your WhatsApp number."),
       ],
       aside: "It never sleeps, never forgets a fact, and never makes up an answer.",
       label: "Reads · Answers · Hands over",
@@ -225,13 +226,13 @@ export const whatsappAgent = {
       ],
       statement: [
         muted("A phone number takes messages."),
-        ink("A WhatsApp Agent reads them, answers from your own facts, and calls a person when it is not sure."),
+        ink("Chat OS reads them, answers from your own facts, and calls a person when it is not sure."),
       ],
     },
     sees: { heading: [muted("In plain words:"), ink("a helper that never sleeps.")] },
     blocks: {
-      heading: [ink("Six building blocks,"), muted("one WhatsApp Agent.")],
-      lede: "Every WhatsApp Agent is made from the same six pieces, set up with your facts, your number and your rules.",
+      heading: [ink("Six building blocks,"), muted("one Chat OS.")],
+      lede: "Every Chat OS is made from the same six pieces, set up with your facts, your number and your rules.",
       visuals: [
         { kind: "chat", ask: "Is the 1 L bottle in stock?", reply: "Yes, 24 left. Pune delivery takes 3 to 4 days." },
         { kind: "flow", from: ["New colours"], to: ["Ananya", "Rahul", "Meera"] },
@@ -394,11 +395,78 @@ export const whatsappAgent = {
     ],
     promise: {
       text: "It answers from your facts, or it asks a person. It never makes up a price or a promise.",
-      note: "Built into every WhatsApp Agent",
+      note: "Built into every Chat OS",
     },
     cta: {
       heading: [ink("Ready to answer every message,"), muted("even at 2 a.m.?")],
       lede: "We start with your top questions and one number. You own the code, the accounts and every chat.",
     },
   },
-} as const satisfies Product;
+  detail: {
+    problem: [
+      { icon: "repeat", label: "Same question, again" },
+      { icon: "clock", label: "Seen next morning" },
+      { icon: "mail", label: "Updates go unread" },
+    ],
+    how: [
+      { icon: "whatsapp", title: "A customer writes", body: "On your own WhatsApp number, at any hour." },
+      { icon: "book", title: "It checks your facts", body: "Your prices, stock and policies. Nothing made up." },
+      { icon: "chat", title: "It replies in seconds", body: "In the customer's words and your tone." },
+      { icon: "users", title: "A person when needed", body: "Hard or large requests go to your team, chat attached." },
+      { icon: "chart", title: "You see the day", body: "What people asked, how fast they got answers and what sold." },
+    ],
+    flow: {
+      lede: "Messages come in on WhatsApp. Chat OS answers from your own facts. Your team gets the chats that need a person.",
+      inputs: [
+        { icon: "whatsapp", label: "Customer messages" },
+        { icon: "document", label: "Your price list" },
+        { icon: "database", label: "Stock and orders" },
+        { icon: "shield", label: "Your policies" },
+      ],
+      outputs: [
+        { icon: "chat", label: "Replies in seconds" },
+        { icon: "users", label: "Hand-offs to your team" },
+        { icon: "bolt", label: "Updates to opted-in customers" },
+        { icon: "chart", label: "Reports on what people ask" },
+      ],
+    },
+    report: {
+      heading: [muted("What people asked,"), ink("and which chats needed you.")],
+      lede: "A simple report: what customers asked, how fast they got answers and what sold.",
+      title: "Chat report",
+      period: "Tuesday · sample business",
+      stats: [
+        { label: "Chats", value: "48", note: "Day and night" },
+        { label: "Answered by Chat OS", value: "45", note: "Without a person" },
+        { label: "Passed to your team", value: "3", note: "Chat attached" },
+      ],
+      bars: {
+        label: "What people asked",
+        items: [
+          { label: "Price and bulk orders", value: 14, text: "14" },
+          { label: "Stock", value: 11, text: "11" },
+          { label: "Delivery", value: 9, text: "9" },
+          { label: "Returns", value: 6, text: "6" },
+        ],
+      },
+      next: { label: "Waiting for you", items: ["Rahul · price for 200 bottles", "Meera · return a cracked lid", "Arjun · a custom colour"] },
+    },
+    industries: [
+      { id: "retail", body: "Answer price, stock and delivery questions, and send offers to opted-in shoppers." },
+      { id: "exports", body: "Reply to overseas buyers on WhatsApp while your team sleeps." },
+      { id: "healthcare", body: "Answer timings and fees, and pass anything medical to your staff." },
+      { id: "support", body: "Clear the common questions so your team can take the hard ones." },
+    ],
+    handover: {
+      tree: [
+        { name: "knowledge/", description: "Your prices, policies and answers, in plain files" },
+        { name: "prompts/", description: "How it talks, and when it calls a person" },
+        { name: "broadcasts/", description: "Update templates and opt-in lists" },
+        { name: "chats/", description: "Every chat, saved for review" },
+        { name: "runbook.md", description: "How to change an answer or add a question" },
+        { name: "credentials", description: "WhatsApp and AI keys, in your name" },
+      ],
+      accounts: ["Your WhatsApp Business account with Meta", "Your AI model keys", "Your code and hosting"],
+    },
+  },
+} as const satisfies ProductPage;

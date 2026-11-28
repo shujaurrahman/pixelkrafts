@@ -1,63 +1,116 @@
-import { HeroSphere } from "@/components/home/hero-sphere";
+import type { CSSProperties } from "react";
+import { AiEngineMark, aiEngines } from "@/components/brand/ai-engines";
 import { PlayGate } from "@/components/motion/play-gate";
+import { AppWindow } from "@/components/ui/app-window";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { JsonLd } from "@/components/ui/json-ld";
 import { SmartLink } from "@/components/ui/smart-link";
+import type { ProductPage } from "@/content/products/detail-types";
 import { productStory } from "@/content/products/story-shared";
-import type { Cta, Product } from "@/content/types";
+import type { Cta } from "@/content/types";
 import { cx } from "@/lib/cx";
 import { site } from "@/lib/site";
 import styles from "./hero.module.css";
-import { ToneHeading } from "./tone-heading";
+import { ToneText } from "./tone-heading";
+import view from "./view.module.css";
+import { Workspace } from "./workspace";
 
-type ProductHeroProps = { product: Product; crumbs: readonly Cta[] };
+type ProductHeroProps = { product: ProductPage; crumbs: readonly Cta[] };
 
 /**
- * The opening, after Antino's: the heading in three lines beside a turning
- * sphere of dots, then the client it was first built for and its numbers.
+ * The opening, after the product heroes on Antino's OS pages and Cintra's
+ * hero: the name and what it is, the promise, the two calls, then the
+ * product's own screen in a window, moving. Below, who it was first built
+ * for and its numbers.
  */
 export function ProductHero({ product, crumbs }: ProductHeroProps) {
   const { story, hero, numbers } = product;
+  const engines = product.detail.flow.engines;
+  const accent = story.hero.heading.filter((run) => run.tone === "accent");
+  const lead = story.hero.heading.filter((run) => run.tone !== "accent");
+
   return (
     <header className="relative isolate overflow-x-clip pt-8 sm:pt-10">
       <div
         aria-hidden="true"
-        className="dot-grid absolute inset-x-0 top-0 -z-10 h-[42rem] mask-b-from-40% mask-b-to-100%"
+        className="dot-grid absolute inset-x-0 top-0 -z-10 h-[46rem] mask-b-from-40% mask-b-to-100%"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-40 left-1/2 -z-10 h-[30rem] w-[min(70rem,100%)] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl"
       />
       <Container>
         <Breadcrumb items={crumbs} />
 
-        <div className="mt-10 grid items-center gap-y-6 sm:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-10">
+        <div className="mt-10 grid gap-y-8 sm:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-14">
           <div>
-            <Eyebrow className="mb-6">{story.hero.eyebrow}</Eyebrow>
-            <ToneHeading as="h1" runs={story.hero.heading} stacked className="text-page leading-[1.04]" />
-            <p className="mt-7 max-w-[36em] text-lede text-pretty text-copy">{hero.lede}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <p className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-pill border border-line bg-paper py-1 ps-1 pe-3.5 text-caption shadow-card">
+              <span className="grid size-7 flex-none place-items-center rounded-full bg-brand text-paper">
+                <Icon name={product.icon} className="size-4" />
+              </span>
+              <span className="font-semibold text-ink">{product.name}</span>
+              <span aria-hidden="true" className="text-faint">
+                ·
+              </span>
+              <span className="truncate text-slate">{product.descriptor}</span>
+            </p>
+            <h1 className="text-page leading-[1.04] text-balance">
+              <ToneText runs={lead} />
+              {accent.length ? (
+                <span className="block">
+                  {" "}
+                  <ToneText runs={accent} />
+                </span>
+              ) : null}
+            </h1>
+          </div>
+
+          <div className="lg:pb-2">
+            <p className="text-lede text-pretty text-copy">{hero.lede}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={productStory.cta.href}>{productStory.cta.label}</ButtonLink>
               <ButtonLink href={productStory.secondaryCta.href} variant="dark">
                 {productStory.secondaryCta.label}
               </ButtonLink>
             </div>
           </div>
-
-          <PlayGate className={cx(styles.stage, "mx-auto w-full max-w-[19rem] sm:max-w-[26rem] lg:max-w-[30rem]")}>
-            <div aria-hidden="true" className={styles.plus} />
-            <div aria-hidden="true" className={styles.glow} />
-            <HeroSphere className="block size-full" />
-            <span
-              aria-hidden="true"
-              className="absolute bottom-[8%] left-0 inline-flex items-center gap-2 rounded-pill bg-paper py-1.5 ps-1.5 pe-3.5 text-caption font-medium shadow-float ring-1 ring-line play-running:animate-float sm:-left-[4%]"
-            >
-              <span className="grid size-7 place-items-center rounded-full bg-brand-soft text-brand">
-                <Icon name={product.icon} className="size-4" />
-              </span>
-              {product.name}
-            </span>
-          </PlayGate>
         </div>
+
+        <PlayGate threshold={0.2} className="mt-12 sm:mt-16">
+          {engines?.length ? (
+            <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
+              <span className="me-1 w-full text-center font-mono text-micro text-muted uppercase sm:w-auto">
+                {productStory.connect.asks}
+              </span>
+              <ul className="flex flex-wrap justify-center gap-2">
+                {engines.map((id, index) => {
+                  const name = aiEngines.find((engine) => engine.id === id)?.name ?? id;
+                  return (
+                    <li
+                      key={id}
+                      className={cx(
+                        styles.engine,
+                        "inline-flex items-center gap-2 rounded-pill border border-line bg-paper px-3 py-1.5 text-caption text-ink",
+                      )}
+                      style={{ "--i": index } as CSSProperties}
+                    >
+                      <AiEngineMark id={id} className="size-4" />
+                      {name}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
+          <div className={cx(view.screen, styles.rise)}>
+            <AppWindow title={story.workspace.title} caption={false}>
+              <Workspace name={product.name} icon={product.icon} workspace={story.workspace} />
+            </AppWindow>
+          </div>
+          <p className="mt-3 text-center font-mono text-micro text-muted uppercase">{productStory.watch.note}</p>
+        </PlayGate>
 
         <section
           aria-label={productStory.numbers.label}

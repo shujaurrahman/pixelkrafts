@@ -8,6 +8,7 @@ import { SmartLink } from "@/components/ui/smart-link";
 import { TextLink } from "@/components/ui/text-link";
 import type { homePage } from "@/content/home";
 import { offeringBySlug, offeringHref } from "@/content/offerings";
+import { products as productPages } from "@/content/products";
 import { ProductTabs } from "./product-tabs";
 
 type HomeProductsProps = (typeof homePage)["products"];
@@ -18,7 +19,12 @@ type HomeProductsProps = (typeof homePage)["products"];
  * its screen at work on the right, running off the panel's edge.
  */
 export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProductsProps) {
-  const products = items.map((item) => ({ ...item, product: offeringBySlug(item.slug) }));
+  const products = items.map((item) => ({
+    ...item,
+    product: offeringBySlug(item.slug),
+    // The plain words for what it is, shown beside the product's name.
+    descriptor: productPages.find((page) => page.slug === item.slug)?.descriptor,
+  }));
 
   return (
     <Section id="products" aria-labelledby="home-products-heading">
@@ -33,7 +39,7 @@ export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProduc
         <ProductTabs
           label={eyebrow}
           tabs={products.map(({ slug, product }) => ({ id: slug, name: product.name }))}
-          panels={products.map(({ slug, subtitle, body, points, product }) => (
+          panels={products.map(({ slug, subtitle, body, points, product, descriptor }) => (
             <article
               key={slug}
               className="overflow-hidden rounded-panel bg-panel-2 bg-[radial-gradient(55%_90%_at_100%_0%,rgb(123_47_247/0.3),transparent_70%),radial-gradient(50%_80%_at_70%_110%,rgb(167_139_250/0.42),transparent_70%),radial-gradient(40%_60%_at_0%_100%,rgb(196_165_255/0.22),transparent_70%)]"
@@ -41,7 +47,14 @@ export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProduc
               <div className="grid items-center gap-[clamp(1.5rem,3.4vw,3.5rem)] p-[clamp(1.75rem,3.6vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pe-0">
                 <div className="flex flex-col items-start gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <h3 className="font-display text-heading">{product.name}</h3>
+                    <h3 className="font-display text-heading">
+                      {product.name}
+                      {descriptor ? (
+                        <span className="mt-1 block font-mono text-micro font-normal tracking-normal text-slate uppercase">
+                          {descriptor}
+                        </span>
+                      ) : null}
+                    </h3>
                     <p className="text-body font-medium text-brand-vivid">{subtitle}</p>
                   </div>
                   <p className="max-w-[32.5rem] text-[1.0625rem] leading-[1.6] text-copy">{body}</p>

@@ -1,4 +1,4 @@
-import type { Product } from "@/content/types";
+import type { ProductPage } from "./detail-types";
 import { commonFaq } from "./shared";
 import { accent, ink, muted } from "./story-shared";
 
@@ -6,12 +6,13 @@ export const businessOs = {
   kind: "product",
   slug: "business-os",
   name: "Business OS",
+  descriptor: "Quotes-to-invoices system",
   icon: "layers",
   short: "Quotes, orders, stock, invoices and payments in one system your whole team uses.",
   meta: {
-    title: "Business OS: ERP for quotes, stock and GST",
+    title: "Business OS: quotes-to-invoices system and ERP with GST",
     description:
-      "A private ERP that runs your business from first enquiry to paid invoice: one catalogue, one ledger, GST invoices, purchase orders and verified payments.",
+      "Business OS is a private quotes-to-invoices system: one catalogue, one ledger, GST invoices, purchase orders and verified payments, from enquiry to paid invoice.",
   },
   hero: {
     eyebrow: "Product",
@@ -92,7 +93,7 @@ export const businessOs = {
   story: {
     hero: {
       eyebrow: "Quotes become cash",
-      heading: [ink("Business OS,"), accent("your whole business on one screen.")],
+      heading: [ink("Business OS,"), muted("the quotes-to-invoices system."), accent("Your whole business on one screen.")],
     },
     workspace: {
       nav: [
@@ -388,4 +389,74 @@ export const businessOs = {
       lede: "We start by walking through one sale with you. You own the code, the accounts and all your data.",
     },
   },
-} as const satisfies Product;
+  detail: {
+    problem: [
+      { icon: "plug", label: "Tools that do not talk" },
+      { icon: "eye", label: "No real picture" },
+      { icon: "rupee", label: "Costly mistakes" },
+    ],
+    how: [
+      { icon: "document", title: "A quote goes out", body: "Pick products, add a discount, send a clean PDF." },
+      { icon: "check", title: "It becomes an order", body: "Once approved, with nothing typed twice." },
+      { icon: "truck", title: "Stock moves", body: "Packed and dispatched, and reordered from vendors." },
+      { icon: "rupee", title: "A GST invoice", body: "Made from the order, with the right tax." },
+      { icon: "shield", title: "Payment checked", body: "Verified before the order is marked paid." },
+    ],
+    flow: {
+      lede: "Enquiries, stock and payments come in. Business OS keeps every number in step. Your team and your accounts see the same thing.",
+      inputs: [
+        { icon: "inbox", label: "Enquiries and orders" },
+        { icon: "layers", label: "One catalogue" },
+        { icon: "truck", label: "Vendor deliveries" },
+        { icon: "rupee", label: "Payments in" },
+      ],
+      outputs: [
+        { icon: "document", label: "Quotes and GST invoices" },
+        { icon: "truck", label: "Purchase orders" },
+        { icon: "users", label: "Approvals for owners" },
+        { icon: "chart", label: "One live picture" },
+      ],
+    },
+    report: {
+      heading: [muted("The month,"), ink("from one set of numbers.")],
+      lede: "Quotes, orders, invoices and money owed, from the same records your team works in.",
+      title: "Business overview",
+      period: "November · sample business",
+      stats: [
+        { label: "Quotes sent", value: "64", note: "24 became orders" },
+        { label: "GST invoices", value: "51", note: "Made from orders" },
+        { label: "Payments to check", value: "2", note: "Before marked paid" },
+      ],
+      bars: {
+        label: "Sales by category",
+        items: [
+          { label: "Tiles", value: 38, text: "38%" },
+          { label: "Fittings", value: 27, text: "27%" },
+          { label: "Panels", value: 21, text: "21%" },
+          { label: "Other", value: 14, text: "14%" },
+        ],
+      },
+      next: {
+        label: "Waiting on you",
+        items: ["Approve quote Q-1042 · Nova Interiors", "Check payment ₹18,400 · Dev Verma", "Sign off purchase order PO-77"],
+      },
+    },
+    industries: [
+      { id: "manufacturing", body: "Quotes, purchase orders and dispatch on one record." },
+      { id: "retail", body: "Stock, orders and GST invoices in step across every shop." },
+      { id: "exports", body: "Orders, invoices and payments for each buyer, in one ledger." },
+      { id: "operations", body: "One catalogue and one ledger, so nothing is typed twice." },
+    ],
+    handover: {
+      tree: [
+        { name: "app/", description: "The full source code of your system" },
+        { name: "database", description: "Your catalogue, orders and ledger" },
+        { name: "templates/", description: "Quote, invoice and purchase order PDFs" },
+        { name: "roles", description: "Who can see and approve what" },
+        { name: "runbook.md", description: "How to add a product, a user or a tax rate" },
+        { name: "credentials", description: "Database, hosting and payment keys, in your name" },
+      ],
+      accounts: ["Your database (Supabase)", "Your hosting (Vercel)", "Your Razorpay account"],
+    },
+  },
+} as const satisfies ProductPage;

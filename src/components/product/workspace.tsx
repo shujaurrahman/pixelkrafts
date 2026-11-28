@@ -24,7 +24,7 @@ export function Workspace({ name, icon, workspace }: WorkspaceProps) {
 
   return (
     <PlayGate threshold={0.25}>
-      <div role="img" aria-label={`${name}: ${title}. ${sub}`} className="grid text-left md:grid-cols-[12.5rem_minmax(0,1fr)]">
+      <div role="img" aria-label={`${name}: ${title}. ${sub}`} className="grid grid-cols-[minmax(0,1fr)] text-left md:grid-cols-[12.5rem_minmax(0,1fr)]">
         <div className="hidden flex-col border-e border-line bg-panel px-3 py-4 md:flex">
           <p className="flex items-center gap-2.5 px-2">
             <span className="grid size-7 flex-none place-items-center rounded-card bg-brand text-paper">
@@ -59,7 +59,7 @@ export function Workspace({ name, icon, workspace }: WorkspaceProps) {
             <div className="min-w-0">
               <p className="flex items-center gap-2.5 font-display text-[1.0625rem] font-medium text-ink sm:text-[1.25rem]">
                 {title}
-                <span className="size-1.5 flex-none rounded-full bg-brand-vivid play-running:animate-pulse-dot" />
+                <span className="size-1.5 flex-none rounded-full bg-brand-vivid animate-pulse-dot" />
               </p>
               <p className="mt-1 text-caption text-pretty text-slate">{sub}</p>
             </div>
@@ -85,7 +85,7 @@ export function Workspace({ name, icon, workspace }: WorkspaceProps) {
             ))}
           </dl>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
             <List list={list} />
             <div className="hidden content-start gap-4 lg:grid">
               {panels.map((panel) => (
@@ -146,7 +146,7 @@ function List({ list }: { list: WorkspaceData["list"] }) {
                 {row.action}
                 {first ? (
                   <>
-                    <span className="absolute inset-0 rounded-card border border-brand-vivid opacity-0 play-running:animate-ring" />
+                    <span className="absolute inset-0 rounded-card border border-brand-vivid opacity-0 animate-ring" />
                     <Pointer />
                   </>
                 ) : null}

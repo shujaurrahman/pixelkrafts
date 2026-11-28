@@ -1,5 +1,6 @@
 "use client";
 
+import { AiEngineMark, type AiEngineId } from "@/components/brand/ai-engines";
 import { appear, Pill, Tick, Typing, useSteps } from "@/components/offering/screens/kit";
 import { AppWindow } from "@/components/ui/app-window";
 import { cx } from "@/lib/cx";
@@ -81,6 +82,7 @@ function LearnScreen() {
 const engines = ["ChatGPT", "Gemini", "Perplexity", "Claude", "AI Overviews"] as const;
 // Column heads short enough for a phone.
 const short = ["GPT", "Gemini", "Perpl.", "Claude", "Google"] as const;
+const marks = ["chatgpt", "gemini", "perplexity", "claude", "google-ai"] as const satisfies readonly AiEngineId[];
 const questions = [
   "Best school bags in Delhi?",
   "Light school bag for a 6-year-old?",
@@ -100,12 +102,13 @@ function AskScreen() {
           <span
             key={engine}
             className={cx(
-              "truncate text-center text-[0.625rem] leading-tight transition-colors sm:text-micro",
+              "flex min-w-0 flex-col items-center gap-1 text-center text-[0.625rem] leading-tight transition-colors sm:text-micro",
               index < asked ? "text-ink" : "text-faint",
             )}
           >
-            <span className="sm:hidden">{short[index]}</span>
-            <span className="hidden sm:inline">{engine}</span>
+            <AiEngineMark id={marks[index]} className="size-4" />
+            <span className="max-w-full truncate sm:hidden">{short[index]}</span>
+            <span className="hidden max-w-full truncate sm:inline">{engine}</span>
           </span>
         ))}
         {questions.map((question, index) => (

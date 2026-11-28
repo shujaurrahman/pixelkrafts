@@ -1,5 +1,6 @@
-import type { Offering } from "@/content/types";
 import { commonFaq } from "@/content/products/shared";
+import { buildEngage, handoverBase } from "./shared";
+import type { Service } from "./types";
 
 export const aiAgents = {
   kind: "service",
@@ -23,16 +24,22 @@ export const aiAgents = {
     heading: "Sound familiar?",
     items: [
       {
+        icon: "repeat",
         title: "Your team copies and pastes all day",
         body: "From email to spreadsheet to CRM. Skilled people spend hours on typing.",
+        fix: "An agent reads each email or form and fills in the record.",
       },
       {
+        icon: "clock",
         title: "Follow-ups depend on memory",
         body: "Reminders and approvals sit in inboxes until someone notices, often too late.",
+        fix: "An agent chases leads, payments and approvals on time.",
       },
       {
+        icon: "shield",
         title: "Your AI test never went live",
         body: "The demo looked great. Nobody trusts it with real customers yet.",
+        fix: "We test it on your own examples and add a person's approval for risky steps.",
       },
     ],
   },
@@ -68,6 +75,67 @@ export const aiAgents = {
     ],
   },
   worksWith: ["OpenAI", "Gemini", "DeepSeek", "Hugging Face", "WhatsApp Cloud API", "Your CRM and inbox"],
+  flow: {
+    heading: "How an agent fits into your day",
+    lede: "It reads what comes in, does its one job inside your tools, and hands anything risky to a person.",
+    inputs: {
+      label: "What comes in",
+      items: [
+        { icon: "whatsapp", label: "WhatsApp messages" },
+        { icon: "mail", label: "Emails and forms" },
+        { icon: "mic", label: "Voice notes" },
+        { icon: "document", label: "Your files and price lists" },
+      ],
+    },
+    core: {
+      label: "Your agent",
+      title: "One clear job",
+      tiles: [
+        { icon: "book", label: "Knows your documents" },
+        { icon: "plug", label: "Works in your tools" },
+        { icon: "shield", label: "Asks before risky steps" },
+        { icon: "eye", label: "Logs every action" },
+      ],
+    },
+    outputs: {
+      label: "What you get",
+      items: [
+        { icon: "inbox", label: "Records filled in" },
+        { icon: "chat", label: "Replies sent" },
+        { icon: "clock", label: "Follow-ups on time" },
+        { icon: "users", label: "Hard cases sent to a person" },
+      ],
+    },
+  },
+  audience: {
+    heading: "Who it is for",
+    lede: "Businesses where the same questions and tasks eat the day.",
+    items: [
+      { icon: "heart", title: "Clinics and healthcare", body: "Bookings, reminders and the same patient questions, answered." },
+      { icon: "building", title: "Real estate", body: "Every enquiry qualified and sent to the right agent." },
+      { icon: "bag", title: "Shops and D2C brands", body: "Order status, returns and product questions on WhatsApp." },
+      { icon: "truck", title: "Logistics and trade", body: "Quotes, tracking updates and paperwork without the back-and-forth." },
+      { icon: "graduation", title: "Schools and coaching", body: "Admissions questions and fee reminders handled on time." },
+      { icon: "factory", title: "Manufacturers and distributors", body: "Dealer orders and stock checks taken from chat into your system." },
+    ],
+  },
+  handover: {
+    ...handoverBase,
+    tree: [
+      { name: "repository/", description: "The agent's code and its history" },
+      { name: "agent", description: "Running in your accounts, with a pause button" },
+      { name: "tests/", description: "Checks on your own real examples" },
+      { name: "action-log", description: "A record of every step the agent took" },
+      { name: "credentials", description: "Every login and key, moved to you" },
+      { name: "runbook", description: "What to check if something goes wrong" },
+    ],
+    list: [
+      { title: "A walkthrough for the team that works with it" },
+      { title: "A written list of what it may do alone" },
+      { title: "Test results on your examples" },
+    ],
+  },
+  engage: buildEngage,
   proof: ["enquires-crm", "whatsapp-assistant", "material-matters"],
   faq: [
     {
@@ -95,4 +163,4 @@ export const aiAgents = {
     commonFaq.ownership,
   ],
   related: ["whatsapp-agent", "voice-agent", "team-assistant"],
-} as const satisfies Offering;
+} as const satisfies Service;

@@ -29,7 +29,7 @@ export function LeadsScreen() {
   const step = useSteps(5);
   return (
     <ScreenFrame
-      title="Lead Desk"
+      title="Lead OS"
       description="Enquiries arrive by email, WhatsApp and voice note. AI reads the email and fills in the lead's name, company, needs and city, adds it to one shared list, and reminds the owner to follow up today."
       bodyClassName="grid sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
     >

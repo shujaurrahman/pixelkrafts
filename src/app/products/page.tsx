@@ -1,24 +1,34 @@
+import { AiEngineMark, aiEngines } from "@/components/brand/ai-engines";
+import { PlayGate } from "@/components/motion/play-gate";
 import { Reveal } from "@/components/motion/reveal";
 import { OfferingScreen } from "@/components/offering/screens";
+import { BlockArt } from "@/components/product/block-art";
 import { NextSteps } from "@/components/sections/next-steps";
 import { PageHero } from "@/components/sections/page-hero";
-import { ButtonLink } from "@/components/ui/button-link";
+import { ArrowSwap, ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
+import { SmartLink } from "@/components/ui/smart-link";
 import { TextLink } from "@/components/ui/text-link";
 import { nextSteps } from "@/content/global";
-import { offeringHref, offeringLabels } from "@/content/offerings";
+import { offeringHref } from "@/content/offerings";
 import { products, productsHub } from "@/content/products";
-import { cx } from "@/lib/cx";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({ ...productsHub.meta, path: "/products" });
 
+/**
+ * The product family, after the OS overview on Antino's: the newest product
+ * large, with its screen at work, then the rest as cards, each over a small
+ * moving picture of what it does. Then product or service, and next steps.
+ */
 export default function ProductsPage() {
   const { hero, list, compare } = productsHub;
+  const [featured, ...rest] = products;
+  const engines = featured.detail.flow.engines ?? [];
+
   return (
     <main id="main">
       <PageHero {...hero}>
@@ -40,50 +50,102 @@ export default function ProductsPage() {
       <Section id="products" tone="tint" aria-labelledby="products-heading">
         <Container>
           <SectionHeader id="products-heading" eyebrow={list.eyebrow} title={list.heading} lede={list.lede} />
-          <ol className="grid grid-cols-[minmax(0,1fr)] gap-6">
-            {products.map((product, index) => (
-              <Reveal
-                as="li"
-                key={product.slug}
-                id={product.slug}
-                className="scroll-mt-[calc(var(--header-h)+1.5rem)] rounded-panel bg-paper p-4 ring-1 ring-line sm:p-6 lg:p-8"
-              >
-                <article className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-                  <div className={cx("px-2 sm:px-0", index % 2 === 1 && "lg:order-2")}>
-                    <div className="flex items-center gap-3">
-                      <span className="grid size-11 place-items-center rounded-sm bg-panel-2 text-brand">
-                        <Icon name={product.icon} className="size-6" />
+
+          <Reveal
+            as="article"
+            id={featured.slug}
+            aria-labelledby={`${featured.slug}-name`}
+            className="scroll-mt-[calc(var(--header-h)+1.5rem)] overflow-hidden rounded-panel bg-panel-2 bg-[radial-gradient(55%_90%_at_100%_0%,rgb(123_47_247/0.28),transparent_70%),radial-gradient(50%_80%_at_70%_110%,rgb(167_139_250/0.38),transparent_70%),radial-gradient(40%_60%_at_0%_100%,rgb(196_165_255/0.2),transparent_70%)] ring-1 ring-line"
+          >
+            <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 p-[clamp(1.5rem,3.6vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+              <div className="flex flex-col items-start">
+                <span className="inline-flex items-center gap-2 rounded-pill bg-ink px-3 py-1 font-mono text-micro text-paper uppercase">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-bright animate-pulse-dot" />
+                  {list.featured}
+                </span>
+                <div className="mt-6 flex items-center gap-3">
+                  <span className="grid size-12 flex-none place-items-center rounded-card bg-brand text-paper">
+                    <Icon name={featured.icon} className="size-6" />
+                  </span>
+                  <h3 id={`${featured.slug}-name`} className="font-display text-heading">
+                    {featured.name}
+                    <span className="mt-1 block font-mono text-micro font-normal text-slate uppercase">{featured.descriptor}</span>
+                  </h3>
+                </div>
+                <p className="mt-6 font-display text-title text-balance">
+                  {featured.hero.heading} <span className="text-brand-vivid">{featured.hero.accent}</span>
+                </p>
+                <p className="mt-4 text-pretty text-copy">{featured.short}</p>
+
+                <p className="mt-6 font-mono text-micro text-slate uppercase">{list.asks}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {engines.map((id) => {
+                    const name = aiEngines.find((engine) => engine.id === id)?.name ?? id;
+                    return (
+                      <li
+                        key={id}
+                        className="inline-flex items-center gap-1.5 rounded-pill border border-line bg-paper px-2.5 py-1 text-caption text-ink"
+                      >
+                        <AiEngineMark id={id} className="size-3.5" />
+                        {name}
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <ButtonLink href={offeringHref(featured)} variant="dark">
+                    {`${list.see} ${featured.name}`}
+                  </ButtonLink>
+                  <TextLink href={list.service.href}>{list.service.label}</TextLink>
+                </div>
+              </div>
+              <div className="[&_figure>div:first-child]:shadow-[0_30px_60px_-30px_rgb(31_32_34/0.4),0_8px_20px_-12px_rgb(31_32_34/0.18)]">
+                <OfferingScreen screen={featured.screen} />
+              </div>
+            </div>
+          </Reveal>
+
+          <PlayGate threshold={0.1} className="mt-6">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((product, index) => {
+                const visual = product.story.blocks.visuals[0];
+                return (
+                  <Reveal as="li" key={product.slug} id={product.slug} delay={(index % 3) * 80} className="scroll-mt-[calc(var(--header-h)+1.5rem)]">
+                    <SmartLink
+                      href={offeringHref(product)}
+                      className="group group/link flex h-full flex-col overflow-hidden rounded-panel border border-line bg-paper transition-[border-color,translate,box-shadow] duration-(--duration-base) hover:-translate-y-1 hover:border-brand/40 hover:shadow-card focus-visible:border-brand motion-reduce:transition-none"
+                    >
+                      <BlockArt visual={visual} />
+                      <span className="flex flex-1 flex-col p-6">
+                        <span className="flex items-center gap-3">
+                          <span className="grid size-10 flex-none place-items-center rounded-card bg-brand-soft text-brand transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper">
+                            <Icon name={product.icon} className="size-5" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block font-display text-title">{product.name}</span>
+                            <span className="block font-mono text-micro text-slate uppercase">{product.descriptor}</span>
+                          </span>
+                        </span>
+                        <span className="mt-4 block flex-1 text-small text-pretty text-copy">{product.short}</span>
+                        <span className="mt-5 flex flex-wrap gap-1.5">
+                          {product.ships.items.slice(0, 3).map((item) => (
+                            <span key={item.title} className="rounded-pill bg-panel px-2.5 py-1 text-micro text-ink">
+                              {item.title}
+                            </span>
+                          ))}
+                        </span>
+                        <span className="mt-6 inline-flex items-center gap-1.5 text-small font-medium text-ink group-hover:text-brand">
+                          {`${list.see} ${product.name}`}
+                          <ArrowSwap external={false} group="link" />
+                        </span>
                       </span>
-                      <Eyebrow dot={false} detail={String(index + 1).padStart(2, "0")}>
-                        {offeringLabels.product}
-                      </Eyebrow>
-                    </div>
-                    <h3 className="mt-6 font-display text-heading text-balance">{product.name}</h3>
-                    <p className="mt-3 font-display text-title text-balance">
-                      {product.hero.heading} <span className="text-brand-vivid">{product.hero.accent}</span>
-                    </p>
-                    <p className="mt-4 max-w-[34em] text-pretty text-copy">{product.hero.lede}</p>
-                    <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                      {product.problem.items.map((item) => (
-                        <li key={item.title} className="flex gap-2.5 text-small">
-                          <Icon name="check" className="mt-0.5 size-4 text-brand" stroke={2} />
-                          {item.title}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                      <ButtonLink href={offeringHref(product)} variant="dark" size="small">
-                        {`See ${product.name}`}
-                      </ButtonLink>
-                    </div>
-                  </div>
-                  <div className={cx("wash-panel rounded-panel p-3 sm:p-5", index % 2 === 1 && "lg:order-1")}>
-                    <OfferingScreen screen={product.screen} />
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </ol>
+                    </SmartLink>
+                  </Reveal>
+                );
+              })}
+            </ul>
+          </PlayGate>
         </Container>
       </Section>
 
@@ -94,7 +156,7 @@ export default function ProductsPage() {
             {compare.items.map((item, index) => (
               <li
                 key={item.title}
-                className={cx("flex flex-col rounded-panel p-7 sm:p-9", index === 0 ? "tone-ink" : "tone-paper ring-1 ring-line")}
+                className={index === 0 ? "tone-ink flex flex-col rounded-panel p-7 sm:p-9" : "tone-paper flex flex-col rounded-panel p-7 ring-1 ring-line sm:p-9"}
               >
                 <h3 className="font-display text-heading">{item.title}</h3>
                 <p className="mt-3 text-pretty text-copy">{item.body}</p>

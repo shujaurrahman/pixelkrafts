@@ -1,4 +1,4 @@
-import type { Product } from "@/content/types";
+import type { ProductPage } from "./detail-types";
 import { commonFaq } from "./shared";
 import { accent, ink, muted } from "./story-shared";
 
@@ -7,13 +7,14 @@ import { accent, ink, muted } from "./story-shared";
 export const voiceAgent = {
   kind: "product",
   slug: "voice-agent",
-  name: "Voice Agent",
+  name: "Voice OS",
+  descriptor: "AI phone receptionist",
   icon: "call",
   short: "Answers your phone calls day and night, books visits and sends you a note of each call.",
   meta: {
-    title: "AI voice agent: an AI phone receptionist",
+    title: "Voice OS: AI phone receptionist and voice agent",
     description:
-      "An AI voice agent that answers business calls day and night in Hindi, English and more, books visits and passes hard calls to your team.",
+      "Voice OS is an AI phone receptionist. It answers business calls day and night in Hindi, English and more, books visits and passes hard calls to your team.",
   },
   hero: {
     eyebrow: "Product",
@@ -108,7 +109,7 @@ export const voiceAgent = {
   story: {
     hero: {
       eyebrow: "Calls become bookings",
-      heading: [ink("Voice Agent,"), accent("answers every call, even after closing time.")],
+      heading: [ink("Voice OS,"), muted("the AI phone receptionist."), accent("Answers every call, even after closing time.")],
     },
     workspace: {
       nav: [
@@ -192,7 +193,7 @@ export const voiceAgent = {
     think: {
       heading: [
         muted("Think of your best receptionist. They know your hours, your prices and your diary, and they know when to fetch the manager."),
-        ink("A Voice Agent is that receptionist, on your phone line."),
+        ink("Voice OS is that receptionist, on your phone line."),
       ],
       aside: "It never misses a call, never forgets a detail, and never makes up an answer.",
       label: "Listens · Answers · Books · Hands over",
@@ -228,13 +229,13 @@ export const voiceAgent = {
       ],
       statement: [
         muted("A phone line rings."),
-        ink("A Voice Agent picks up, answers from your own facts, books the visit and tells you what was said."),
+        ink("Voice OS picks up, answers from your own facts, books the visit and tells you what was said."),
       ],
     },
     sees: { heading: [muted("In plain words:"), ink("a receptionist that never misses a call.")] },
     blocks: {
-      heading: [ink("Six building blocks,"), muted("one Voice Agent.")],
-      lede: "Every Voice Agent is made from the same six pieces, set up with your facts, your number and your rules.",
+      heading: [ink("Six building blocks,"), muted("one Voice OS.")],
+      lede: "Every Voice OS is made from the same six pieces, set up with your facts, your number and your rules.",
       visuals: [
         { kind: "notice", icon: "call", title: "Incoming call", note: "9:40 p.m. · after closing time", status: "Answered" },
         { kind: "grid", label: "Languages on this line", items: ["English", "Hindi", "Marathi"], picked: 1 },
@@ -388,11 +389,78 @@ export const voiceAgent = {
     ],
     promise: {
       text: "It answers from your facts, or it passes the call to a person. It never makes up a price or a promise.",
-      note: "Built into every Voice Agent",
+      note: "Built into every Voice OS",
     },
     cta: {
       heading: [ink("Ready to answer every call,"), muted("even after closing time?")],
       lede: "We start with why people call you and one phone number. You own the code, the accounts and every call note.",
     },
   },
-} as const satisfies Product;
+  detail: {
+    problem: [
+      { icon: "call", label: "Rings out" },
+      { icon: "repeat", label: "Same question, again" },
+      { icon: "document", label: "Nothing written down" },
+    ],
+    how: [
+      { icon: "call", title: "A customer calls", body: "The number they already know, at any hour." },
+      { icon: "mic", title: "It listens", body: "In Hindi, English or another language you choose." },
+      { icon: "book", title: "It answers from your facts", body: "Hours, prices and services. When unsure, it says so." },
+      { icon: "clock", title: "It books the visit", body: "Finds a free slot in your diary and confirms it." },
+      { icon: "whatsapp", title: "You get a note", body: "A summary and the transcript, on WhatsApp or email." },
+    ],
+    flow: {
+      lede: "Calls come in on your number. Voice OS answers from your facts. Your diary, your team and your notes stay in step.",
+      inputs: [
+        { icon: "call", label: "Calls to your number" },
+        { icon: "clock", label: "After-hours calls" },
+        { icon: "book", label: "Your hours and prices" },
+        { icon: "document", label: "Your booking rules" },
+      ],
+      outputs: [
+        { icon: "clock", label: "Visits in your diary" },
+        { icon: "users", label: "Calls passed to a person" },
+        { icon: "whatsapp", label: "Call notes on WhatsApp" },
+        { icon: "database", label: "Notes in your CRM" },
+      ],
+    },
+    report: {
+      heading: [muted("Every call,"), ink("written down for you.")],
+      lede: "Who called, why, and what was booked. The calls that need you sit at the top.",
+      title: "Call log",
+      period: "Monday · sample clinic",
+      stats: [
+        { label: "Calls", value: "36", note: "Day and night" },
+        { label: "Handled by Voice OS", value: "33", note: "Answered or booked" },
+        { label: "Call back", value: "3", note: "With a note of each" },
+      ],
+      bars: {
+        label: "Why people called",
+        items: [
+          { label: "Book a visit", value: 14, text: "14" },
+          { label: "Prices", value: 9, text: "9" },
+          { label: "Timings", value: 7, text: "7" },
+          { label: "Bills", value: 4, text: "4" },
+        ],
+      },
+      next: { label: "Call back today", items: ["Vikram · price for braces", "Rohit · a question about a bill", "Unknown number · open on Sunday?"] },
+    },
+    industries: [
+      { id: "healthcare", body: "Book visits and answer timings and fees. Anything medical goes to your staff." },
+      { id: "real-estate", body: "Pick up every call from a listing, even at night, and book the site visit." },
+      { id: "education", body: "Answer admission and fee calls in the parent's language." },
+      { id: "support", body: "Answer the common calls so your team can take the hard ones." },
+    ],
+    handover: {
+      tree: [
+        { name: "knowledge/", description: "Your hours, prices and services, in plain files" },
+        { name: "prompts/", description: "How it speaks, and when it passes a call on" },
+        { name: "booking/", description: "Your diary link and booking rules" },
+        { name: "call-notes/", description: "Summaries and transcripts, if you keep them" },
+        { name: "runbook.md", description: "How to change an answer or a rule" },
+        { name: "credentials", description: "Phone line and AI keys, in your name" },
+      ],
+      accounts: ["Your phone number and call provider", "Your calendar and CRM links", "Your AI model keys"],
+    },
+  },
+} as const satisfies ProductPage;

@@ -1,5 +1,6 @@
 import coverImage from "@/assets/work/whatsapp-assistant/cover.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
@@ -50,16 +51,36 @@ export const whatsappAssistant = {
     },
   ],
   whatWeBuilt: [
-    "Outbound product updates through the WhatsApp Cloud API",
-    "Inbound answers to frequent questions, generated with OpenAI",
+    { icon: "whatsapp", title: "Product updates", body: "Outbound product updates through the WhatsApp Cloud API" },
+    { icon: "chat", title: "Answers to questions", body: "Inbound answers to frequent questions, generated with OpenAI" },
   ],
+  system: {
+    inputs: {
+      heading: "Comes in",
+      nodes: [
+        { icon: "bolt", label: "Product updates", note: "Approved by the client before they go out" },
+        { icon: "chat", label: "Customer questions", note: "Sent on WhatsApp" },
+      ],
+    },
+    core: {
+      name: "WhatsApp assistant",
+      parts: ["WhatsApp Cloud API for sending and receiving", "Answers to frequent questions written with OpenAI"],
+    },
+    outputs: {
+      heading: "Goes out",
+      nodes: [
+        { icon: "whatsapp", label: "Updates in customers' chats" },
+        { icon: "check", label: "Answers in the same thread" },
+      ],
+    },
+  },
   outcomes: [
-    { text: "Reaches 1,000+ recipients a day", selfReported: true },
-    { text: "78% open rate on updates", selfReported: true },
-    { text: "Manual support work cut by 60%", selfReported: true },
+    { text: "1,000+ recipients reached every day", selfReported: true },
+    { text: "78% of updates opened", selfReported: true },
+    { text: "60% less manual support work", selfReported: true },
   ],
   card: { fact: "1,000+ recipients a day, 78% open rate (self-reported)", image: cover },
   media: { cover, gallery: [] },
   attribution:
     "Built for The Sixty One (61 FZCO), Dubai. Engineering by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

@@ -1,4 +1,4 @@
-import type { CaseStudy } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 // A private admin panel with no public address: the page is text only.
 export const butterswipe = {
@@ -38,12 +38,12 @@ export const butterswipe = {
     },
   ],
   whatWeBuilt: [
-    "Admin panel for orders, finance, analytics and users",
-    "Built in Next.js, as one of a four-developer team",
-    "Every change shipped through a pull request",
+    { icon: "chart", title: "Admin panel", body: "Admin panel for orders, finance, analytics and users" },
+    { icon: "users", title: "Team build", body: "Built in Next.js, as one of a four-developer team" },
+    { icon: "code", title: "Reviewed changes", body: "Every change shipped through a pull request" },
   ],
   outcomes: [],
   card: { fact: "Orders, finance, analytics and users in one admin panel", image: null },
   media: { cover: null, gallery: [] },
   attribution: "Admin panel built by our co-founder Shuja Ur Rahman, one of four developers on the Next.js team.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

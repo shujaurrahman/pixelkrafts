@@ -1,9 +1,22 @@
 import coverImage from "@/assets/work/zivaana/cover.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/zivaana/phone.webp";
+import gallery1Image from "@/assets/work/zivaana/gallery-1.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: "Zivaana Fashion store home page with a ZYNC Cotton'26 collection banner beside an embroidered cotton sleeve, under a menu of best sellers, new arrivals, flash sale and shop.",
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "zivaanaofficial.com on a phone: a collection banner, Shop by Category, and the store, search, wishlist and account bar.",
+} satisfies Figure;
+
+const gallery1 = {
+  image: gallery1Image,
+  alt: "zivaanaofficial.com New Arrivals: category and price filters beside a grid of kurtas with their prices in rupees.",
 } satisfies Figure;
 
 export const zivaana = {
@@ -50,19 +63,20 @@ export const zivaana = {
     },
   ],
   whatWeBuilt: [
-    "Online store on WordPress and WooCommerce, with the Clotya theme and Elementor",
-    "Catalogue grouped by garment and by named collection, for women's and kids' wear",
-    "Checkout with Razorpay and cash on delivery, with prices in rupees",
-    "Customer accounts with login and registration pages, order history and a wishlist",
-    "Order tracking with just the order ID and billing email",
-    "A WhatsApp chat button, the brand's Instagram feed, and shipping, returns and terms pages",
-    "A bottom bar on phones for the store, search, wishlist and account",
+    { icon: "cart", title: "WooCommerce store", body: "Online store on WordPress and WooCommerce, with the Clotya theme and Elementor" },
+    { icon: "layers", title: "Collections", body: "Catalogue grouped by garment and by named collection, for women's and kids' wear" },
+    { icon: "rupee", title: "Checkout", body: "Checkout with Razorpay and cash on delivery, with prices in rupees" },
+    { icon: "users", title: "Customer accounts", body: "Customer accounts with login and registration pages, order history and a wishlist" },
+    { icon: "truck", title: "Order tracking", body: "Order tracking with just the order ID and billing email" },
+    { icon: "whatsapp", title: "Chat and social", body: "A WhatsApp chat button, the brand's Instagram feed, and shipping, returns and terms pages" },
+    { icon: "phone", title: "A bar for phones", body: "A bottom bar on phones for the store, search, wishlist and account" },
   ],
   outcomes: [
     { text: "69 products in 21 categories (October 2026)", selfReported: true },
     { text: "Live at zivaanaofficial.com, selling across India", selfReported: false },
   ],
   card: { fact: "69 products in 21 categories, for women and kids", image: cover },
-  media: { cover, gallery: [] },
+  screens: { phone },
+  media: { cover, gallery: [gallery1] },
   attribution: "Store built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

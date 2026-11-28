@@ -1,23 +1,24 @@
-import type { Product } from "@/content/types";
+import type { ProductPage } from "./detail-types";
 import { commonFaq } from "./shared";
 import { accent, ink, muted } from "./story-shared";
 
 export const leadDesk = {
   kind: "product",
   slug: "lead-desk",
-  name: "Lead Desk",
+  name: "Lead OS",
+  descriptor: "AI lead inbox",
   icon: "inbox",
   short: "Every enquiry from email, chat and calls in one list, typed in by AI.",
   meta: {
-    title: "Lead Desk: AI lead management CRM",
+    title: "Lead OS: AI lead inbox and lead management CRM",
     description:
-      "A lead CRM where AI reads every email, chat and voice message and fills in the lead for you, so your sales team never loses an enquiry.",
+      "Lead OS is an AI lead inbox. AI reads every email, chat and voice message and fills in the lead for you, so your sales team never loses an enquiry.",
   },
   hero: {
     eyebrow: "Product",
     heading: "Never lose a lead again.",
     accent: "AI does the typing.",
-    lede: "Enquiries arrive by email, chat and voice notes. Lead Desk reads each one, fills in the details and puts it in one list, so your sales team just follows up.",
+    lede: "Enquiries arrive by email, chat and voice notes. Lead OS reads each one, fills in the details and puts it in one list, so your sales team just follows up.",
   },
   screen: "leads",
   problem: {
@@ -39,7 +40,7 @@ export const leadDesk = {
   },
   plain: {
     heading: "In plain words",
-    body: "Imagine every message from a possible customer landing in one tidy notebook, with their name, phone and what they want already written down. Lead Desk is that notebook, and AI does the writing.",
+    body: "Imagine every message from a possible customer landing in one tidy notebook, with their name, phone and what they want already written down. Lead OS is that notebook, and AI does the writing.",
     points: [
       "Reads emails, chats and voice messages",
       "Fills in name, contact, product and budget",
@@ -67,7 +68,7 @@ export const leadDesk = {
     heading: "How we set it up",
     items: [
       { when: "Step 1", title: "Map where leads come from", body: "Email, website, WhatsApp, calls: we list every door." },
-      { when: "Step 2", title: "Connect each channel", body: "Messages start flowing into Lead Desk automatically." },
+      { when: "Step 2", title: "Connect each channel", body: "Messages start flowing into Lead OS automatically." },
       { when: "Step 3", title: "Check the AI on real leads", body: "Your team confirms the details are filled in correctly." },
       { when: "Step 4", title: "Go live", body: "Your team works from one list. We keep improving it." },
     ],
@@ -77,7 +78,7 @@ export const leadDesk = {
   faq: [
     {
       q: "Can it work with the CRM we already have?",
-      a: "Often, yes. Lead Desk can fill in your existing CRM instead of replacing it, if your CRM can accept data from other tools.",
+      a: "Often, yes. Lead OS can fill in your existing CRM instead of replacing it, if your CRM can accept data from other tools.",
     },
     {
       q: "What happens if the AI reads a message wrong?",
@@ -92,7 +93,7 @@ export const leadDesk = {
   story: {
     hero: {
       eyebrow: "Messages become leads",
-      heading: [ink("Lead Desk,"), accent("every enquiry in one list. AI does the typing.")],
+      heading: [ink("Lead OS,"), muted("the AI lead inbox."), accent("Every enquiry in one list. AI does the typing.")],
     },
     workspace: {
       nav: [
@@ -177,7 +178,7 @@ export const leadDesk = {
     think: {
       heading: [
         muted("Think of a sharp sales assistant. They read every email, note every name and number, and remind you to call back."),
-        ink("Lead Desk is that assistant, for your whole team."),
+        ink("Lead OS is that assistant, for your whole team."),
       ],
       aside: "No enquiry waits in a private inbox, and nobody retypes a thing.",
       label: "Reads · Fills in · Reminds",
@@ -213,13 +214,13 @@ export const leadDesk = {
       ],
       statement: [
         muted("An inbox collects messages."),
-        ink("Lead Desk turns each one into a lead, gives it an owner, and makes sure someone follows up."),
+        ink("Lead OS turns each one into a lead, gives it an owner, and makes sure someone follows up."),
       ],
     },
     sees: { heading: [muted("In plain words:"), ink("one tidy notebook for every lead.")] },
     blocks: {
-      heading: [ink("Six building blocks,"), muted("one Lead Desk.")],
-      lede: "Every Lead Desk is made from the same six pieces, set up for your channels, your team and your brands.",
+      heading: [ink("Six building blocks,"), muted("one Lead OS.")],
+      lede: "Every Lead OS is made from the same six pieces, set up for your channels, your team and your brands.",
       visuals: [
         { kind: "scan", source: "Email from Ahmed Khan", fields: ["Name", "Phone", "40 chairs", "Dubai"] },
         { kind: "flow", from: ["Email", "WhatsApp", "Voice note", "Web form"], to: ["One list"] },
@@ -373,11 +374,78 @@ export const leadDesk = {
     ],
     promise: {
       text: "Every enquiry lands in one list with a person's name on it. Nothing waits in a private inbox.",
-      note: "Built into every Lead Desk",
+      note: "Built into every Lead OS",
     },
     cta: {
       heading: [ink("Ready to stop"), muted("losing leads?")],
       lede: "We start with your busiest inbox. You own the code, the accounts and every lead.",
     },
   },
-} as const satisfies Product;
+  detail: {
+    problem: [
+      { icon: "inbox", label: "Lost in inboxes" },
+      { icon: "pen", label: "Typed in by hand" },
+      { icon: "clock", label: "Never followed up" },
+    ],
+    how: [
+      { icon: "mail", title: "An enquiry arrives", body: "By email, website form, chat or voice note." },
+      { icon: "spark", title: "AI reads it", body: "Name, phone, company and what they want, filled in." },
+      { icon: "users", title: "It gets an owner", body: "And a stage, from new to won." },
+      { icon: "clock", title: "Reminders follow up", body: "Nobody has to remember. The system nudges them." },
+      { icon: "chart", title: "You see the pipeline", body: "Every lead and every brand, in one list." },
+    ],
+    flow: {
+      lede: "Enquiries come in from every door. Lead OS types them in. Your sales team follows up from one list.",
+      inputs: [
+        { icon: "mail", label: "Email inboxes" },
+        { icon: "browser", label: "Website forms" },
+        { icon: "whatsapp", label: "WhatsApp chats" },
+        { icon: "mic", label: "Voice notes" },
+      ],
+      outputs: [
+        { icon: "inbox", label: "One lead list" },
+        { icon: "users", label: "An owner for each lead" },
+        { icon: "clock", label: "Follow-up reminders" },
+        { icon: "database", label: "Your CRM, filled in" },
+      ],
+    },
+    report: {
+      heading: [muted("Your pipeline,"), ink("on one screen.")],
+      lede: "Where leads came from, who owns them and what is due today.",
+      title: "Lead pipeline",
+      period: "This week · sample business",
+      stats: [
+        { label: "New leads", value: "58", note: "Typed in by AI" },
+        { label: "Follow-ups due", value: "6", note: "Today" },
+        { label: "Quotes sent", value: "11", note: "This week" },
+      ],
+      bars: {
+        label: "Where leads came from",
+        items: [
+          { label: "Email", value: 22, text: "22" },
+          { label: "Website forms", value: 17, text: "17" },
+          { label: "WhatsApp", value: 13, text: "13" },
+          { label: "Voice notes", value: 6, text: "6" },
+        ],
+      },
+      next: { label: "Due today", items: ["Call Karan Shah", "Send Riya a price", "Check in with Dev"] },
+    },
+    industries: [
+      { id: "real-estate", body: "Site-visit enquiries from every portal and form, in one list." },
+      { id: "manufacturing", body: "Dealer and bulk enquiries typed in and given an owner." },
+      { id: "education", body: "Admission enquiries from forms, calls and chats, followed up on time." },
+      { id: "sales", body: "Every lead with an owner and a next step, so none goes cold." },
+    ],
+    handover: {
+      tree: [
+        { name: "app/", description: "The lead list and admin, as source code" },
+        { name: "channels/", description: "Which inbox and form feeds which brand" },
+        { name: "prompts/", description: "How the AI reads a message" },
+        { name: "database", description: "Every lead, in your own database" },
+        { name: "runbook.md", description: "How to add a channel or a stage" },
+        { name: "credentials", description: "Inbox and AI keys, in your name" },
+      ],
+      accounts: ["Your email and form connections", "Your database and hosting", "Your AI model keys"],
+    },
+  },
+} as const satisfies ProductPage;

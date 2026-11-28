@@ -1,38 +1,45 @@
-/* The ground around the sphere, after Antino's hero: plus marks that fade
-   out from the globe, and one violet glow behind it that slowly breathes. */
+/* The product hero. The base styles are the still picture; the motion runs
+   only while the nearest PlayGate plays. */
 
-.stage {
-  position: relative;
-  isolation: isolate;
+/* The AI assistants strip on Visibility OS: one chip lights up after another,
+   as if each assistant were being asked in turn. 7 chips, 1.2s each. */
+.engine {
+  transition: none;
 }
 
-.plus {
-  position: absolute;
-  inset: -14%;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M42 48h12M48 42v12' stroke='%231f2022' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E");
-  background-position: center;
-  background-size: 96px 96px;
-  mask-image: radial-gradient(closest-side, transparent 52%, #000 62%, transparent 100%);
+[data-play="running"] .engine {
+  animation: engine 8.4s ease-in-out infinite backwards;
+  animation-delay: calc(var(--i) * 1.2s);
 }
 
-.glow {
-  position: absolute;
-  inset: 16%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(123 47 247 / 0.18), rgb(183 148 255 / 0.1) 55%, transparent);
-  pointer-events: none;
+@keyframes engine {
+  0%,
+  16%,
+  100% {
+    border-color: var(--color-line);
+    color: var(--color-ink);
+    box-shadow: none;
+  }
+  4%,
+  12% {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    box-shadow: 0 0 0 4px rgb(106 47 240 / 0.12);
+  }
 }
 
-[data-play="running"] .glow {
-  animation: breathe 7s ease-in-out infinite alternate;
+/* The product's screen rises a little into place when the hero first plays. */
+[data-play="running"] .rise {
+  animation: rise 0.9s var(--ease-out) both;
 }
 
-@keyframes breathe {
-  to {
-    transform: scale(1.14);
-    opacity: 0.7;
+@keyframes rise {
+  0% {
+    opacity: 0.4;
+    translate: 0 24px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
   }
 }

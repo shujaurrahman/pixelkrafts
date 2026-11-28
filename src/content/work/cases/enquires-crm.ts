@@ -1,5 +1,6 @@
 import coverImage from "@/assets/work/enquires-crm/cover.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 // A diagram drawn from the facts below, as the system is private.
 const cover = {
@@ -52,15 +53,44 @@ export const enquiresCrm = {
     },
   ],
   whatWeBuilt: [
-    "AI lead entry from emails, chats and voice",
-    "Keeps working if one AI provider goes down",
-    "A Next.js and TypeScript web app shared by three brands",
+    { icon: "inbox", title: "AI lead entry", body: "AI lead entry from emails, chats and voice" },
+    { icon: "shield", title: "Provider fallback", body: "Keeps working if one AI provider goes down" },
+    { icon: "users", title: "One app, three brands", body: "A Next.js and TypeScript web app shared by three brands" },
   ],
-  outcomes: [
-    { text: "Built in 2026 for three brands. No figures published yet.", selfReported: false },
+  system: {
+    inputs: {
+      heading: "Comes in",
+      nodes: [
+        { icon: "mail", label: "Emails" },
+        { icon: "chat", label: "Chats" },
+        { icon: "mic", label: "Voice messages" },
+      ],
+    },
+    core: {
+      name: "Enquires CRM",
+      parts: [
+        "A Next.js and TypeScript web app",
+        "An AI model that reads each message and fills in the lead",
+        "Hugging Face takes over automatically if Gemini fails",
+      ],
+    },
+    outputs: {
+      heading: "Lead records for",
+      nodes: [
+        { icon: "building", label: "Eubiq India" },
+        { icon: "building", label: "SAGA" },
+        { icon: "building", label: "GLER" },
+      ],
+    },
+  },
+  changes: [
+    "Leads that arrive by email, chat or voice are entered by an AI model instead of being retyped.",
+    "Eubiq India, SAGA and GLER work from one lead CRM.",
+    "Lead entry keeps working when one AI provider goes down.",
   ],
+  outcomes: [],
   card: { fact: "Keeps working if one AI provider goes down", image: cover },
   media: { cover, gallery: [] },
   attribution:
     "Built for The Sixty One's brands. Engineering by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

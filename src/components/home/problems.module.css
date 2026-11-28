@@ -1,0 +1,217 @@
+/*
+ * The small pictures on the home page's problem cards. Each rule draws the
+ * picture at rest, fully readable; the motion runs only inside a running
+ * PlayGate, so the cards read the same without JavaScript and for readers who
+ * prefer reduced motion.
+ */
+
+.scene {
+  container-type: inline-size;
+}
+
+/* -------------------------------------------------- Night messages */
+
+/* Messages arrive one at a time, then the loop starts again. */
+:global([data-play="running"]) .arrive {
+  animation: arrive 7.5s var(--ease-out) infinite both;
+  animation-delay: calc(var(--i, 0) * 0.9s);
+}
+
+@keyframes arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  7%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+/* The unread count, pulsing because no one has opened the chat. */
+:global([data-play="running"]) .badge {
+  animation: badge 1.8s ease-out infinite;
+}
+
+@keyframes badge {
+  from {
+    box-shadow: 0 0 0 0 rgb(123 47 247 / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 9px rgb(123 47 247 / 0);
+  }
+}
+
+/* -------------------------------------------------- Scattered enquiries */
+
+/* Each enquiry appears, waits, then slips out of sight. */
+:global([data-play="running"]) .drift {
+  animation: drift 6.6s var(--ease-in-out) infinite both;
+  animation-delay: calc(var(--i, 0) * 1.3s);
+}
+
+@keyframes drift {
+  0% {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+  12%,
+  56% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    translate: var(--dx, 0px) 34px;
+    rotate: var(--r, 0deg);
+  }
+}
+
+/* -------------------------------------------------- Sheets that differ */
+
+/* The one cell the two sheets disagree on: a violet tint mixed onto white. */
+.mismatch {
+  background-color: #efe9fe;
+  box-shadow: inset 0 0 0 1px rgb(106 47 240 / 0.55);
+}
+
+:global([data-play="running"]) .mismatch {
+  animation: mismatch 2.4s ease-in-out infinite;
+}
+
+@keyframes mismatch {
+  50% {
+    background-color: var(--color-paper);
+    box-shadow: inset 0 0 0 1px rgb(106 47 240 / 0.15);
+  }
+}
+
+:global([data-play="running"]) .throb {
+  animation: throb 2.4s var(--ease-out) infinite;
+}
+
+@keyframes throb {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.14);
+  }
+}
+
+/* -------------------------------------------------- Visitors who leave */
+
+.loader {
+  width: 68%;
+}
+
+:global([data-play="running"]) .loader {
+  animation: load 6s var(--ease-out) infinite;
+}
+
+@keyframes load {
+  0% {
+    width: 0%;
+  }
+  55%,
+  100% {
+    width: 68%;
+  }
+}
+
+/* The pointer drifts in, waits on the slow page, then leaves. */
+:global([data-play="running"]) .pointer {
+  animation: leave 6s var(--ease-in-out) infinite both;
+}
+
+@keyframes leave {
+  0% {
+    opacity: 0;
+    translate: -36px 44px;
+  }
+  16% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  58% {
+    opacity: 1;
+    translate: 8px -4px;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    translate: 34cqw -70px;
+  }
+}
+
+/* -------------------------------------------------- Rivals named by AI */
+
+/* The empty place where the business should be. */
+:global([data-play="running"]) .missing {
+  animation: missing 1.6s ease-in-out infinite;
+}
+
+@keyframes missing {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* -------------------------------------------------- Copying by hand */
+
+/* One row carried from the invoice to the sheet, again and again. */
+:global([data-play="running"]) .carry {
+  animation: carry 3.4s var(--ease-in-out) infinite both;
+}
+
+@keyframes carry {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10%,
+  22% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  62% {
+    opacity: 1;
+    translate: 44cqw 0;
+  }
+  74%,
+  100% {
+    opacity: 0;
+    translate: 44cqw 0;
+  }
+}
+
+/* Ctrl C, then Ctrl V, pressed in time with the row. */
+:global([data-play="running"]) .key {
+  animation: press 3.4s ease-out infinite;
+  animation-delay: var(--at, 0s);
+}
+
+@keyframes press {
+  0%,
+  14%,
+  100% {
+    translate: 0 0;
+    box-shadow: 0 2px 0 var(--color-line-strong);
+    background-color: var(--color-paper);
+    color: var(--color-graphite);
+  }
+  5% {
+    translate: 0 2px;
+    box-shadow: 0 0 0 var(--color-line-strong);
+    background-color: var(--color-brand);
+    color: var(--color-paper);
+  }
+}

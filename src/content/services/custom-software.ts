@@ -1,5 +1,6 @@
-import type { Offering } from "@/content/types";
 import { commonFaq } from "@/content/products/shared";
+import { buildEngage, handoverBase } from "./shared";
+import type { Service } from "./types";
 
 export const customSoftware = {
   kind: "service",
@@ -23,16 +24,22 @@ export const customSoftware = {
     heading: "Sound familiar?",
     items: [
       {
+        icon: "document",
         title: "Your business runs on spreadsheets",
         body: "Many versions of the same file, and nobody is sure which one is right.",
+        fix: "One system, with one right number for everyone.",
       },
       {
+        icon: "plug",
         title: "Your tools do not agree",
         body: "Sales says one number, accounts says another, and stock says a third.",
+        fix: "We connect your tools, so data is typed in once.",
       },
       {
+        icon: "layers",
         title: "Ready-made software does not fit",
         body: "You bend your work around the app, and still need workarounds.",
+        fix: "Software shaped around how your team already works.",
       },
     ],
   },
@@ -73,6 +80,67 @@ export const customSoftware = {
     ],
   },
   worksWith: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "Razorpay", "Clerk"],
+  flow: {
+    heading: "One system at the centre of your business",
+    lede: "Today's spreadsheets and tools feed one system. Every team sees the same numbers.",
+    inputs: {
+      label: "What you use today",
+      items: [
+        { icon: "document", label: "Spreadsheets" },
+        { icon: "mail", label: "Orders by email" },
+        { icon: "cart", label: "Your online store" },
+        { icon: "rupee", label: "Your accounts software" },
+      ],
+    },
+    core: {
+      label: "Your system",
+      title: "One source of truth",
+      tiles: [
+        { icon: "cart", label: "Orders" },
+        { icon: "layers", label: "Stock" },
+        { icon: "document", label: "Invoices" },
+        { icon: "chart", label: "Reports" },
+      ],
+    },
+    outputs: {
+      label: "Who it serves",
+      items: [
+        { icon: "users", label: "Your sales team" },
+        { icon: "truck", label: "Your warehouse" },
+        { icon: "rupee", label: "Your accounts team" },
+        { icon: "eye", label: "You, on one screen" },
+      ],
+    },
+  },
+  audience: {
+    heading: "Who it is for",
+    lede: "Businesses that have outgrown spreadsheets and off-the-shelf tools.",
+    items: [
+      { icon: "factory", title: "Manufacturers and distributors", body: "Orders, stock and dispatch in one system." },
+      { icon: "building", title: "Builders and contractors", body: "Sites, materials and payments tracked in one place." },
+      { icon: "truck", title: "Logistics and trade", body: "Shipments, documents and billing without retyping." },
+      { icon: "users", title: "Sales-led teams", body: "Leads, follow-ups and quotes your team will actually use." },
+      { icon: "graduation", title: "Schools and institutes", body: "Admissions, fees and attendance in one portal." },
+      { icon: "layers", title: "Companies with many tools", body: "One system that replaces the spreadsheets in between." },
+    ],
+  },
+  handover: {
+    ...handoverBase,
+    tree: [
+      { name: "repository/", description: "Full source code and its history" },
+      { name: "app", description: "Live in your hosting" },
+      { name: "database", description: "Your data, in your account, with backups" },
+      { name: "tests/", description: "Automated tests for every module" },
+      { name: "docs/", description: "How it works, how to run and change it" },
+      { name: "credentials", description: "Every login and key, moved to you" },
+    ],
+    list: [
+      { title: "A walkthrough for each team that uses it" },
+      { title: "Old data moved and checked before switch-over" },
+      { title: "A changelog of everything that shipped" },
+    ],
+  },
+  engage: buildEngage,
   proof: ["material-matters", "enquires-crm", "powertrack"],
   faq: [
     {
@@ -93,4 +161,4 @@ export const customSoftware = {
     commonFaq.ownership,
   ],
   related: ["business-os", "lead-desk", "ai-agents"],
-} as const satisfies Offering;
+} as const satisfies Service;

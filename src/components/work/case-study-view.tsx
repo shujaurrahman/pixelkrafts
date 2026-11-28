@@ -1,30 +1,34 @@
-import { Reveal } from "@/components/motion/reveal";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/motion/reveal";
 import { CaseCard } from "@/components/sections/case-card";
-import { Checklist } from "@/components/sections/checklist";
 import { NextSteps } from "@/components/sections/next-steps";
 import { PageHero } from "@/components/sections/page-hero";
-import { Steps } from "@/components/sections/steps";
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Section } from "@/components/ui/section";
+import { Section, type Tone } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SmartLink } from "@/components/ui/smart-link";
 import { TextLink } from "@/components/ui/text-link";
 import { organizationRef } from "@/content/global";
+import { stackNote } from "@/content/services";
 import type { Hero } from "@/content/types";
-import { casePage, moreWork, workPage, type WorkCase } from "@/content/work";
-import { cx } from "@/lib/cx";
+import { casePage, relatedWork, workPage, type WorkCase } from "@/content/work";
 import { site } from "@/lib/site";
-import { CaseCallout } from "./case-callout";
-import { CaseFacts, CaseOverview } from "./case-facts";
-import { CaseGallery, CaseMedia } from "./case-media";
-import { CaseOutcomes, CaseProof, splitOutcomes } from "./case-outcomes";
+import { CaseApproach } from "./case-approach";
+import { CaseBuilt } from "./case-built";
+import { CaseChallenge } from "./case-challenge";
+import { CaseGallery, galleryFigures } from "./case-gallery";
 import { CasePager } from "./case-pager";
+import { CaseResults } from "./case-results";
+import { CaseSnapshot } from "./case-snapshot";
+import { CaseStage } from "./case-stage";
+import { StatusChip } from "./case-status";
+import { CaseStack } from "./case-stack";
+import { CaseSystemMap } from "./case-system";
 
 const { labels } = casePage;
+const { eyebrows, headings } = labels;
 
 /**
  * A case title reads "Client: what changed". The hero sets the client in violet as the accent and
@@ -39,30 +43,43 @@ function titleParts(title: string): Hero["headingParts"] {
   ];
 }
 
-type BodySectionProps = { id: string; eyebrow: string; heading: string; children: ReactNode };
+type BlockProps = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  tone?: Tone;
+  divider?: boolean;
+  children: ReactNode;
+};
 
-function BodySection({ id, eyebrow, heading, children }: BodySectionProps) {
+/** One section of the story: an eyebrow and heading over its diagram, grid or list. */
+function Block({ id, eyebrow, title, lede, tone, divider, children }: BlockProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`}>
-      <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-      <h2 id={`${id}-heading`} className="mb-8 text-display text-balance">
-        {heading}
-      </h2>
-      {children}
-    </section>
+    <Section id={id} tone={tone} divider={divider} aria-labelledby={`${id}-heading`}>
+      <Container>
+        <SectionHeader id={`${id}-heading`} eyebrow={eyebrow} title={title} lede={lede} />
+        {children}
+      </Container>
+    </Section>
   );
 }
 
+const relatedSizes = "(min-width: 1280px) 411px, (min-width: 760px) 33vw, 100vw";
+
 /**
- * One case study: a centred hero (the title, the summary and the live product), its figures and
- * an overview strip, the film or cover, then the story (the question, the plan and its sign-offs,
- * what was built, results, credits) beside how it was built, the gallery, more work and next steps.
+ * One case study, in the order a reader asks: the hero (the title, the summary and the live
+ * screens, then the project at a glance), the challenge, the approach as a rail of steps, what
+ * we built as icon cards, how it fits together as a map, screens, results, the stack, related
+ * work and next steps. A section with nothing to show is left out.
  */
 export function CaseStudyView({ study }: { study: WorkCase }) {
   const path = `/work/${study.slug}` as const;
-  // Outcomes that open with a figure are the proof over the overview; the rest close the story.
-  const { figures, statements } = splitOutcomes(study.outcomes);
-  const more = moreWork(study.slug);
+  const card = workPage.explorer.items.find((item) => item.slug === study.slug);
+  const related = relatedWork(study.slug);
+  const hasGallery = galleryFigures(study).length > 0 || study.media.video != null;
+  const changes = study.changes ?? [];
+  const hasResults = study.outcomes.length > 0 || changes.length > 0;
   const schema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -77,64 +94,80 @@ export function CaseStudyView({ study }: { study: WorkCase }) {
       <PageHero
         breadcrumb={[...workPage.hero.breadcrumb, { label: study.client, href: path }]}
         eyebrow={labels.eyebrow}
-        eyebrowDetail={study.services.join(" · ")}
+        eyebrowDetail={card?.kind ?? study.services.join(" · ")}
         heading={study.title}
         headingParts={titleParts(study.title)}
         lede={study.summary}
         cta={study.liveLink}
-        media={
-          <div className="grid gap-12">
-            {figures.length ? (
-              <div>
-                <CaseProof figures={figures} />
-              </div>
-            ) : null}
-            <CaseOverview study={study} />
-          </div>
-        }
-      />
-
-      <CaseMedia media={study.media} />
-
-      {/* With no film or cover the story follows the hero directly, so the hero's own padding is the gap. */}
-      <Container
-        className={cx(
-          "grid gap-y-14 pb-section lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-x-16",
-          (study.media.video || study.media.cover) && "pt-section",
-        )}
+        aside={card ? <CaseStage study={study} card={card} className="max-lg:max-w-[44rem]" /> : undefined}
+        media={<CaseSnapshot study={study} />}
       >
-        <div className="flex min-w-0 flex-col gap-y-20 lg:col-start-1 lg:row-start-1">
-          <CaseCallout id="case-problem" label={labels.problem}>
-            {study.problem}
-          </CaseCallout>
-          <BodySection id="case-approach" eyebrow={labels.sections.approach} heading={labels.approach}>
-            <Steps items={study.approach.map((step) => ({ ...step, signOff: `${labels.signOff}: ${step.signOff}` }))} />
-          </BodySection>
-          <BodySection id="case-built" eyebrow={labels.sections.built} heading={labels.built}>
-            <Checklist items={study.whatWeBuilt} columns={2} />
-          </BodySection>
-          {statements.length ? (
-            <BodySection id="case-outcomes" eyebrow={labels.sections.outcomes} heading={labels.outcomes}>
-              <CaseOutcomes outcomes={statements} />
-            </BodySection>
-          ) : null}
-          <p id="case-credits" className="border-t border-divider pt-5 text-small text-pretty text-muted">
-            <span className="me-2 font-mono text-micro text-ink uppercase">{labels.credits}</span>
-            {study.attribution}
-          </p>
-        </div>
-        {/* After the story in reading order; beside it from 1080px. */}
-        <CaseFacts study={study} className="lg:col-start-2 lg:row-start-1" />
-      </Container>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-pretty text-muted">
+          <StatusChip status={study.status} />
+          {study.statusNote}
+        </p>
+      </PageHero>
 
-      <CaseGallery gallery={study.media.gallery} />
+      <CaseChallenge problem={study.problem} />
 
-      <Section id="more-work" divider aria-labelledby="more-work-heading">
+      <Block id="case-approach" tone="tint" eyebrow={eyebrows.approach} title={headings.approach}>
+        <CaseApproach steps={study.approach} />
+      </Block>
+
+      <Block id="case-built" eyebrow={eyebrows.built} title={headings.built}>
+        <CaseBuilt items={study.whatWeBuilt} />
+      </Block>
+
+      {study.system ? (
+        <Block id="case-system" tone="tint" eyebrow={eyebrows.system} title={headings.system}>
+          <CaseSystemMap system={study.system} />
+        </Block>
+      ) : null}
+
+      {hasGallery ? (
+        <Block id="case-gallery" eyebrow={eyebrows.gallery} title={headings.gallery}>
+          <CaseGallery study={study} />
+        </Block>
+      ) : null}
+
+      {hasResults ? (
+        <Block
+          id="case-results"
+          tone="ink"
+          eyebrow={eyebrows.results}
+          title={study.outcomes.length ? headings.results : headings.changes}
+        >
+          <CaseResults outcomes={study.outcomes} changes={changes} />
+        </Block>
+      ) : null}
+
+      <Section id="case-stack" aria-labelledby="case-stack-heading">
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          <div>
+            <SectionHeader
+              id="case-stack-heading"
+              eyebrow={eyebrows.stack}
+              title={headings.stack}
+              lede={stackNote}
+              className="mb-0"
+            />
+          </div>
+          <div>
+            <CaseStack stack={study.stack} />
+            <p id="case-credits" className="mt-6 text-small text-pretty text-muted">
+              <span className="me-2 font-mono text-micro text-ink uppercase">{labels.credits}</span>
+              {study.attribution}
+            </p>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="related-work" divider aria-labelledby="related-work-heading">
         <Container>
           <SectionHeader
-            id="more-work-heading"
-            eyebrow={labels.moreWorkEyebrow}
-            title={labels.moreWork}
+            id="related-work-heading"
+            eyebrow={eyebrows.related}
+            title={headings.related}
             action={
               <TextLink href={casePage.back.href} arrow>
                 {casePage.back.label}
@@ -143,35 +176,32 @@ export function CaseStudyView({ study }: { study: WorkCase }) {
           />
           {/* Three compact cards from 760px; on phones, three rows that keep the pager in reach. */}
           <Reveal as="ul" stagger={110} className="hidden gap-x-6 gap-y-12 md:grid md:grid-cols-3">
-            {more.map((card) => (
-              <li key={card.slug}>
+            {related.map((item) => (
+              <li key={item.slug}>
                 {/* Three to a row leaves no room for chips or the live link. */}
-                <CaseCard
-                  card={{ ...card, chips: [], external: undefined }}
-                  sizes="(min-width: 1280px) 411px, (min-width: 760px) 33vw, 100vw"
-                />
+                <CaseCard card={{ ...item, chips: [], external: undefined }} sizes={relatedSizes} />
               </li>
             ))}
           </Reveal>
           <ul className="divide-y divide-divider border-y border-divider md:hidden">
-            {more.map((card) => (
-              <li key={card.slug}>
+            {related.map((item) => (
+              <li key={item.slug}>
                 <SmartLink
-                  href={card.href}
+                  href={item.href}
                   className="group grid min-h-hit grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-x-4 py-4"
                 >
                   {/* A screen as a thumbnail; a diagram is left out, as it is too small to carry its Illustrative tag. */}
                   <span className="tone-tint relative aspect-[16/10] overflow-hidden rounded-sm ring-1 ring-line">
-                    {card.image && !card.image.illustrative ? (
-                      <Image src={card.image.image} alt="" fill sizes="88px" className="object-cover object-top" />
+                    {item.image && !item.image.illustrative ? (
+                      <Image src={item.image.image} alt="" fill sizes="88px" className="object-cover object-top" />
                     ) : (
                       <span aria-hidden="true" className="dot-grid absolute inset-0" />
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-mono text-micro text-muted uppercase">{card.client}</span>
+                    <span className="block font-mono text-micro text-muted uppercase">{item.client}</span>
                     <span className="mt-1.5 block text-small font-medium text-pretty group-hover:text-accent">
-                      {card.title}
+                      {item.title}
                     </span>
                   </span>
                   <svg

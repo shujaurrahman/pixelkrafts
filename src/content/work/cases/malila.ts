@@ -1,7 +1,8 @@
 import coverImage from "@/assets/work/malila/cover.webp";
 import gallery1 from "@/assets/work/malila/gallery-1.webp";
 import gallery2 from "@/assets/work/malila/gallery-2.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
@@ -63,14 +64,14 @@ export const malila = {
     },
   ],
   whatWeBuilt: [
-    "Meal logging in katori, roti and plate portions, as well as grams",
-    'Typed meals in English or Hinglish, such as "2 roti, 1 katori dal aur chaas", read against the app\'s own food list with no AI needed',
-    "An oil and ghee (tadka) adjuster that adds the cooking fat a photo can't see",
-    "Barcode scanning for packaged food",
-    "Home-cook mode: recipes in Hindi with exact grams and numbered steps, read aloud in Hindi",
-    "Restaurant orders that log themselves with the menu's macros",
-    "The Climb meter: three bars that echo the logo's M and become the app icon when the day is done",
-    "Offline app shell, install prompt, home-screen shortcuts, and light and dark modes",
+    { icon: "heart", title: "Indian portions", body: "Meal logging in katori, roti and plate portions, as well as grams" },
+    { icon: "chat", title: "Typed meals", body: "Typed meals in English or Hinglish, such as \"2 roti, 1 katori dal aur chaas\", read against the app's own food list with no AI needed" },
+    { icon: "plus", title: "Tadka adjuster", body: "An oil and ghee (tadka) adjuster that adds the cooking fat a photo can't see" },
+    { icon: "search", title: "Barcode scanning", body: "Barcode scanning for packaged food" },
+    { icon: "book", title: "Home-cook mode", body: "Home-cook mode: recipes in Hindi with exact grams and numbered steps, read aloud in Hindi" },
+    { icon: "cart", title: "Restaurant orders", body: "Restaurant orders that log themselves with the menu's macros" },
+    { icon: "chart", title: "The Climb meter", body: "The Climb meter: three bars that echo the logo's M and become the app icon when the day is done" },
+    { icon: "phone", title: "Works offline", body: "Offline app shell, install prompt, home-screen shortcuts, and light and dark modes" },
   ],
   outcomes: [
     {
@@ -101,4 +102,4 @@ export const malila = {
     ],
   },
   attribution: "PixelKrafts, for Malila & Co.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

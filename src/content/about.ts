@@ -51,6 +51,8 @@ type AboutPage = {
   whereWeWork: Section<Place>;
   offices: Section<Office>;
   companyDetails: Section<Detail>;
+  /** The card under the company details that says PixelKrafts is a vertical of Xterra Edze. */
+  parent: { eyebrow: string; body: string; link: { label: string; href: Href } };
   nextSteps: NextSteps;
 };
 
@@ -177,7 +179,12 @@ export const aboutPage = {
   // The registered record under "Where we work"; email and phone stay on /contact and in the footer.
   companyDetails: {
     heading: "Company details",
-    items: [companyFacts.name, companyFacts.registration, companyFacts.office, companyFacts.hours],
+    items: [companyFacts.name, companyFacts.parent, companyFacts.registration, companyFacts.office, companyFacts.hours],
+  },
+  parent: {
+    eyebrow: "A vertical of",
+    body: `${company.name} is a vertical of ${company.parent.name}, ${company.parent.description}. Same team, same offices. Quotes, agreements and invoices may come from ${company.parent.legalName}; your quote always names the company you contract with and pay.`,
+    link: { label: "Visit xterraedze.com", href: company.parent.url },
   },
   nextSteps,
 } as const satisfies AboutPage;

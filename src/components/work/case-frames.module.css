@@ -1,0 +1,110 @@
+/* A browser window and a phone drawn around a real screen. Each frame is its own
+   container, so its chrome keeps the same proportions from a 280 px stage on a phone
+   to a 640 px gallery tile. */
+.browser {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: clamp(6px, 1.6cqw, 10px);
+  background: var(--color-paper);
+  box-shadow:
+    0 0 0 1px rgb(31 32 34 / 0.08),
+    0 26px 48px -26px rgb(59 20 145 / 0.42),
+    0 4px 10px -4px rgb(31 32 34 / 0.12);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.6em;
+  padding-inline: 1em;
+  border-bottom: 1px solid var(--color-line-soft);
+  background: #fbfaff;
+  font-size: clamp(8px, 2.15cqw, 12.5px);
+}
+
+.lights {
+  display: flex;
+  gap: 0.42em;
+}
+
+.lights span {
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 9999px;
+  background: var(--color-line-strong);
+}
+
+/* The address is a caption for the screen, not a link. */
+.address {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  max-width: 62%;
+  height: 1.7em;
+  padding-inline: 1em;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: #f1edfa;
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  font-size: 1.04em;
+  white-space: nowrap;
+}
+
+.address span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.address svg {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  color: var(--color-brand);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-panel);
+}
+
+/* A phone, its corners and bezel set against its own width. */
+.phone {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 15% / 6.9%;
+  background: #1b1a1f;
+  box-shadow:
+    0 0 0 1px rgb(31 32 34 / 0.2),
+    0 28px 44px -24px rgb(59 20 145 / 0.55);
+}
+
+.phoneScreen {
+  position: absolute;
+  inset: 3.4cqw;
+  overflow: hidden;
+  border-radius: 11.5cqw;
+  background: var(--color-paper);
+}
+
+/* The camera island, over the screen's own status bar. */
+.phoneScreen::after {
+  position: absolute;
+  top: 2.6cqw;
+  left: 50%;
+  z-index: 1;
+  width: 27cqw;
+  height: 7.6cqw;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: #1b1a1f;
+  content: "";
+}

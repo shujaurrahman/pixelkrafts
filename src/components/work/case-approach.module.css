@@ -1,0 +1,87 @@
+/* The plan as a rail of numbered steps: across the page from 1080px, down it below that.
+   The first marker is filled, the rest ringed in violet, and a hairline joins each to the
+   next. The line draws step by step as the rail scrolls into view; with reduced motion or
+   without JavaScript it is simply there. */
+.rail {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.step {
+  position: relative;
+  padding-left: 3.5rem;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1.5px var(--color-brand-bright);
+  color: var(--color-brand);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.step:first-child .marker {
+  background: var(--color-brand);
+  box-shadow: 0 8px 18px -8px rgb(106 47 240 / 0.7);
+  color: var(--color-paper);
+}
+
+/* The connector from this marker to the next one. */
+.step:not(:last-child)::after {
+  position: absolute;
+  top: 3rem;
+  bottom: -1.25rem;
+  left: calc(1.25rem - 0.5px);
+  width: 1px;
+  background: linear-gradient(var(--color-brand-bright), var(--color-line-strong));
+  transform-origin: top;
+  transition: transform 420ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 220ms + 240ms);
+  content: "";
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] > .step::after {
+    transform: scaleY(0);
+  }
+}
+
+@media (min-width: 1080px) {
+  .rail {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .step {
+    padding-top: 4rem;
+    padding-left: 0;
+  }
+
+  .step:not(:last-child)::after {
+    top: 1.25rem;
+    right: calc(-1.5rem + 0.75rem);
+    bottom: auto;
+    left: 3.25rem;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-brand-bright), var(--color-line-strong));
+    transform-origin: left;
+  }
+}
+
+@media (min-width: 1080px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] > .step::after {
+    transform: scaleX(0);
+  }
+}

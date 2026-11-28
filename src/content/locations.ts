@@ -216,7 +216,7 @@ export const locations = [
         {
           title: "Online stores",
           body: "Payments, shipping, order updates and an admin your team runs without calling us.",
-          link: { label: "See Store Engine", href: "/products/store-engine" },
+          link: { label: "See Commerce OS", href: "/products/store-engine" },
         },
         {
           title: "Quotes, stock and GST invoices",
@@ -226,7 +226,7 @@ export const locations = [
         {
           title: "WhatsApp replies, day and night",
           body: "An AI agent that answers customers on WhatsApp, sends order updates and hands hard questions to a person.",
-          link: { label: "See WhatsApp Agent", href: "/products/whatsapp-agent" },
+          link: { label: "See Chat OS", href: "/products/whatsapp-agent" },
         },
       ],
     },
@@ -264,13 +264,13 @@ export const locations = [
         },
         {
           q: "Can you build an online store for my shop?",
-          a: "Yes. We have built stores for ethnic wear, silver jewellery and handcrafted gifts, with payments, offers and an admin the owner runs. Store Engine is our ready-made store if you want to start fast.",
-          link: { label: "See Store Engine", href: "/products/store-engine" },
+          a: "Yes. We have built stores for ethnic wear, silver jewellery and handcrafted gifts, with payments, offers and an admin the owner runs. Commerce OS is our ready-made store if you want to start fast.",
+          link: { label: "See Commerce OS", href: "/products/store-engine" },
         },
         {
           q: "Can my customers get answers on WhatsApp?",
-          a: "Yes. WhatsApp Agent runs on the official WhatsApp Cloud API. It answers common questions day and night, sends order updates and passes anything tricky to a person on your team.",
-          link: { label: "See WhatsApp Agent", href: "/products/whatsapp-agent" },
+          a: "Yes. Chat OS, our WhatsApp AI agent, runs on the official WhatsApp Cloud API. It answers common questions day and night, sends order updates and passes anything tricky to a person on your team.",
+          link: { label: "See Chat OS", href: "/products/whatsapp-agent" },
         },
         { q: "How much does a website cost in Ludhiana?", a: priceAnswer },
         { q: "Who owns the website and code?", a: ownershipAnswer },
@@ -325,7 +325,7 @@ export const locations = [
         {
           title: "AI agents and an AI phone receptionist",
           body: "AI that answers calls and messages, books visits and passes hard cases to a person.",
-          link: { label: "See Voice Agent", href: "/products/voice-agent" },
+          link: { label: "See Voice OS", href: "/products/voice-agent" },
         },
         {
           title: "Custom software and integrations",

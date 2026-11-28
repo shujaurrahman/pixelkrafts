@@ -1,9 +1,28 @@
 import coverImage from "@/assets/work/orosilver/cover.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/orosilver/phone.webp";
+import gallery1Image from "@/assets/work/orosilver/gallery-1.webp";
+import gallery2Image from "@/assets/work/orosilver/gallery-2.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: "OroSilver home page with two red offer banners for imitation jewellery, one starting at 299 rupees, under a menu with shop, cart, wishlist and a product search.",
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "orosilver.in on a phone: offer banners, category icons and bracelets on sale.",
+} satisfies Figure;
+
+const gallery1 = {
+  image: gallery1Image,
+  alt: "orosilver.in bracelet category: bracelets in a grid, each with its sale price beside the original.",
+} satisfies Figure;
+
+const gallery2 = {
+  image: gallery2Image,
+  alt: "An orosilver.in product page: the Butterfly Baby Bracelet with its image gallery, sale price and Add to cart button.",
 } satisfies Figure;
 
 export const orosilver = {
@@ -49,14 +68,15 @@ export const orosilver = {
     },
   ],
   whatWeBuilt: [
-    "Online store on WordPress, WooCommerce and Elementor",
-    "Offer banners on the home page",
-    "Category pages with sale pricing",
-    "Product pages with image galleries",
-    "A wishlist",
+    { icon: "cart", title: "WooCommerce store", body: "Online store on WordPress, WooCommerce and Elementor" },
+    { icon: "star", title: "Offer banners", body: "Offer banners on the home page" },
+    { icon: "rupee", title: "Sale pricing", body: "Category pages with sale pricing" },
+    { icon: "eye", title: "Product galleries", body: "Product pages with image galleries" },
+    { icon: "heart", title: "Wishlist", body: "A wishlist" },
   ],
   outcomes: [{ text: "Live at orosilver.in", selfReported: false }],
   card: { fact: "Offer banners, sale pricing and a wishlist", image: cover },
-  media: { cover, gallery: [] },
+  screens: { phone },
+  media: { cover, gallery: [gallery1, gallery2] },
   attribution: "Store built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

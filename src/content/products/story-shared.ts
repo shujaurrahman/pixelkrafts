@@ -93,6 +93,29 @@ export const productStory = {
   faq: { eyebrow: "FAQ", heading: "Short questions. Plain answers." },
   promise: { label: "Our promise" },
   related: { label: "Goes well with" },
+  // The sections added after Antino's OS pages.
+  how: { eyebrow: "How it works", heading: [muted("What happens,"), ink("step by step.")] },
+  connect: {
+    eyebrow: "How it connects",
+    heading: [muted("Where the work comes in,"), ink("and where it goes.")],
+    in: "Comes in",
+    out: "Goes out",
+    asks: "Asks these AI assistants",
+  },
+  report: { eyebrow: "What you see", sample: "Sample report" },
+  industries: {
+    eyebrow: "Who it suits",
+    heading: [muted("Built for one problem,"), ink("useful across many businesses.")],
+    link: "See the solution",
+  },
+  handover: {
+    eyebrow: "What you get",
+    heading: [muted("At handover,"), ink("everything is in your name.")],
+    lede: "The code, the settings and the accounts are yours. Pick how much help you want after launch.",
+    accounts: "Accounts in your name",
+    after: "After launch",
+  },
+  explore: { eyebrow: "More products", heading: "Explore the family", all: { label: "See all products", href: "/products" } satisfies Cta },
   // The small marks in the run-it illustrations: generic, never another company's logo.
   runIcons: { care: "shield", grow: "repeat", handover: "key", team: "users" } as const satisfies Record<string, IconName>,
 } as const;

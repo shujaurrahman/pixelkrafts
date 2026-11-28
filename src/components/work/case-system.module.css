@@ -1,0 +1,224 @@
+/* A case's system map: what comes in, the system we built, what goes out. Below 1080px
+   it stacks, with a dashed drop between the parts; from 1080px the three sit in a row and
+   each box is wired to a shared bus at the core's edge. The dashes march toward the
+   outputs while the map is on screen; with reduced motion or without JavaScript the
+   lines simply stay drawn. */
+.map {
+  --dash: var(--color-brand-bright);
+  --gutter: 4.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.head {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tone-muted);
+}
+
+.nodes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 600px) {
+  .nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.node {
+  position: relative;
+  display: flex;
+}
+
+.node > * {
+  flex: 1;
+}
+
+/* The drop between parts on phones and tablets. */
+.wire {
+  position: relative;
+  height: 2.75rem;
+}
+
+.wire::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  translate: -50% 0;
+  background: repeating-linear-gradient(180deg, var(--dash) 0 6px, transparent 6px 11px);
+  animation: march-y 900ms linear infinite;
+  content: "";
+}
+
+.wire::after {
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  content: "";
+}
+
+.core {
+  position: relative;
+}
+
+@media (min-width: 1080px) {
+  .map {
+    grid-template-columns: minmax(0, 1fr) var(--gutter) minmax(0, 1.2fr) var(--gutter) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 1rem 0;
+  }
+
+  .headIn {
+    grid-area: 1 / 1;
+  }
+
+  .headCore {
+    grid-area: 1 / 3;
+  }
+
+  .headOut {
+    grid-area: 1 / 5;
+  }
+
+  .in {
+    grid-area: 2 / 1;
+  }
+
+  .wireIn {
+    grid-area: 2 / 2;
+    --count: var(--n);
+  }
+
+  .core {
+    grid-area: 2 / 3;
+  }
+
+  .wireOut {
+    grid-area: 2 / 4;
+    --count: var(--m);
+  }
+
+  .out {
+    grid-area: 2 / 5;
+  }
+
+  /* One box to a row, the rows equal, so each box's middle sits at a known height. */
+  .nodes {
+    grid-template-columns: none;
+    grid-template-rows: repeat(var(--count), minmax(0, 1fr));
+    gap: 0;
+    height: 100%;
+  }
+
+  .in {
+    --count: var(--n);
+  }
+
+  .out {
+    --count: var(--m);
+  }
+
+  .node {
+    align-items: center;
+    padding-block: 0.3rem;
+  }
+
+  /* Each box's stub to the bus. */
+  .node::after {
+    position: absolute;
+    top: 50%;
+    width: calc(var(--gutter) / 2);
+    height: 2px;
+    translate: 0 -50%;
+    background: repeating-linear-gradient(90deg, var(--dash) 0 6px, transparent 6px 11px);
+    animation: march-x 900ms linear infinite;
+    content: "";
+  }
+
+  .in .node::after {
+    left: 100%;
+  }
+
+  .out .node::after {
+    right: 100%;
+  }
+
+  .wire {
+    height: auto;
+  }
+
+  /* The bus, from the first box's middle to the last's. */
+  .wire::before {
+    top: calc(50% / var(--count));
+    bottom: calc(50% / var(--count));
+    animation: none;
+    background: var(--dash);
+    width: 2px;
+  }
+
+  /* From the bus to the core's port. */
+  .wire::after {
+    top: 50%;
+    bottom: auto;
+    width: 50%;
+    height: 2px;
+    translate: 0 -50%;
+    border-radius: 0;
+    background: repeating-linear-gradient(90deg, var(--dash) 0 6px, transparent 6px 11px);
+    animation: march-x 900ms linear infinite;
+  }
+
+  .wireIn::after {
+    left: 50%;
+  }
+
+  .wireOut::after {
+    left: 0;
+  }
+
+  /* Ports on the core's edges. */
+  .core::before,
+  .core::after {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    translate: 0 -50%;
+    border-radius: 9999px;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 3px var(--color-paper);
+    content: "";
+  }
+
+  .core::before {
+    left: -5px;
+  }
+
+  .core::after {
+    right: -5px;
+  }
+}
+
+@keyframes march-x {
+  to {
+    background-position: 11px 0;
+  }
+}
+
+@keyframes march-y {
+  to {
+    background-position: 0 11px;
+  }
+}

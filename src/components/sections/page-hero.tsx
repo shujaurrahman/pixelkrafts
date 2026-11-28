@@ -41,7 +41,7 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   const centred = !aside;
-  // Most pages' eyebrow repeats the current crumb ("Careers" under "Home / Careers"); show it once.
+  // Most pages' eyebrow repeats the current crumb ("About" under "Home / About"); show it once.
   const showEyebrow = eyebrow !== breadcrumb?.at(-1)?.label || Boolean(eyebrowDetail);
 
   const title = headingParts?.length ? (

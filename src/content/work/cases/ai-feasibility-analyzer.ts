@@ -46,10 +46,10 @@ export const aiFeasibilityAnalyzer = {
     },
   ],
   whatWeBuilt: [
-    "A gradient-boosting classifier over 11 business signals",
-    "SHAP explanations for every verdict",
-    "Encoding and scaling saved with joblib for serving",
-    "A Flask form that returns the verdict",
+    { icon: "chart", title: "The model", body: "A gradient-boosting classifier over 11 business signals" },
+    { icon: "eye", title: "Explained verdicts", body: "SHAP explanations for every verdict" },
+    { icon: "database", title: "Ready to serve", body: "Encoding and scaling saved with joblib for serving" },
+    { icon: "browser", title: "A simple form", body: "A Flask form that returns the verdict" },
   ],
   // The label is a fixed rule on one input (potential improvement > 0.3), so hold-out scores
   // would only show the model relearning that rule. No accuracy figure is claimed.

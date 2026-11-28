@@ -1,23 +1,24 @@
-import type { Product } from "@/content/types";
+import type { ProductPage } from "./detail-types";
 import { commonFaq } from "./shared";
 import { accent, ink, muted } from "./story-shared";
 
 export const teamAssistant = {
   kind: "product",
   slug: "team-assistant",
-  name: "Team Assistant",
+  name: "Team Brain",
+  descriptor: "AI assistant for your company records",
   icon: "book",
   short: "Ask your company's records a question in plain words and get an answer with its source.",
   meta: {
-    title: "Team Assistant: private AI for company records",
+    title: "Team Brain: private AI assistant for company records",
     description:
-      "A private AI assistant that searches your orders, products and documents, answers your team in plain words and shows where each answer came from.",
+      "Team Brain is a private AI assistant for your company records. It answers your team in plain words and shows where each answer came from.",
   },
   hero: {
     eyebrow: "Product",
     heading: "Ask your business anything.",
     accent: "Get answers with proof.",
-    lede: "Team Assistant reads your own records, like orders, products and invoices, and answers your team's questions in plain words, with a link to where the answer came from.",
+    lede: "Team Brain reads your own records, like orders, products and invoices, and answers your team's questions in plain words, with a link to where the answer came from.",
   },
   screen: "assistant",
   problem: {
@@ -92,7 +93,7 @@ export const teamAssistant = {
   story: {
     hero: {
       eyebrow: "Records become answers",
-      heading: [ink("Team Assistant,"), accent("ask anything, get answers with proof.")],
+      heading: [ink("Team Brain,"), muted("the AI assistant for your company records."), accent("Ask anything. Get answers with proof.")],
     },
     workspace: {
       nav: [
@@ -176,7 +177,7 @@ export const teamAssistant = {
     think: {
       heading: [
         muted("Think of the colleague who knows where every file is, and always shows you the page they read it on."),
-        ink("Team Assistant is that colleague, for everyone on your team."),
+        ink("Team Brain is that colleague, for everyone on your team."),
       ],
       aside: "If it does not know, it says so. It never guesses.",
       label: "Searches · Checks access · Cites",
@@ -212,20 +213,20 @@ export const teamAssistant = {
       ],
       statement: [
         muted("A search box finds files."),
-        ink("Team Assistant reads them, answers in a sentence, and shows you exactly where the answer came from."),
+        ink("Team Brain reads them, answers in a sentence, and shows you exactly where the answer came from."),
       ],
     },
     sees: { heading: [muted("In plain words:"), ink("a librarian who has read every record.")] },
     blocks: {
-      heading: [ink("Six building blocks,"), muted("one Team Assistant.")],
-      lede: "Every Team Assistant is made from the same six pieces, set up with your records and your team's roles.",
+      heading: [ink("Six building blocks,"), muted("one Team Brain.")],
+      lede: "Every Team Brain is made from the same six pieces, set up with your records and your team's roles.",
       visuals: [
         { kind: "chat", ask: "Which Pune orders are unpaid?", reply: "Three: SO-298, SO-305 and SO-311." },
         { kind: "scan", source: "Sources for this answer", fields: ["SO-298", "INV-571", "INV-588"] },
         { kind: "guard", allow: ["Sales sees orders", "Accounts sees invoices"], block: "Sales opens salaries" },
         { kind: "notice", icon: "lock", title: "Stays in your account", note: "Not used to train public AI", status: "Private" },
         { kind: "failover", ask: "Your question", first: "Gemini", second: "OpenAI GPT" },
-        { kind: "flow", from: ["Team Assistant"], to: ["Your ERP", "Your CRM", "Chat window"] },
+        { kind: "flow", from: ["Team Brain"], to: ["Your ERP", "Your CRM", "Chat window"] },
       ],
     },
     watch: {
@@ -371,11 +372,81 @@ export const teamAssistant = {
     ],
     promise: {
       text: "It answers from your records and shows where each answer came from. If it does not know, it says so.",
-      note: "Built into every Team Assistant",
+      note: "Built into every Team Brain",
     },
     cta: {
       heading: [ink("Ready to ask your business"), muted("anything?")],
       lede: "We start with your team's most asked questions. You own the code, the accounts and all your data.",
     },
   },
-} as const satisfies Product;
+  detail: {
+    problem: [
+      { icon: "users", label: "In people's heads" },
+      { icon: "search", label: "Slow to find" },
+      { icon: "close", label: "Made-up answers" },
+    ],
+    how: [
+      { icon: "chat", title: "Someone asks", body: "In plain words, the way they would ask a colleague." },
+      { icon: "lock", title: "It checks their role", body: "They only see what their job allows." },
+      { icon: "database", title: "It searches your records", body: "Orders, products, invoices and documents." },
+      { icon: "spark", title: "It answers in a line", body: "Short and plain. If it does not know, it says so." },
+      { icon: "document", title: "It shows the source", body: "Every answer links to the records behind it." },
+    ],
+    flow: {
+      lede: "Your records stay where they are. Team Brain reads only what you allow, and each person gets the answers their role may see.",
+      inputs: [
+        { icon: "layers", label: "Your ERP or CRM" },
+        { icon: "document", label: "Documents and PDFs" },
+        { icon: "book", label: "Price lists and policies" },
+        { icon: "lock", label: "Your team's roles" },
+      ],
+      outputs: [
+        { icon: "chat", label: "Answers in plain words" },
+        { icon: "document", label: "The source of each answer" },
+        { icon: "browser", label: "In a chat window or your tools" },
+        { icon: "shield", label: "Nothing outside a role" },
+      ],
+    },
+    report: {
+      heading: [muted("What your team asked,"), ink("and where the answers came from.")],
+      lede: "A sample week: the questions, the records behind the answers, and when it said it did not know.",
+      title: "Questions this week",
+      period: "This week · sample business",
+      stats: [
+        { label: "Questions", value: "186", note: "From 14 people" },
+        { label: "Answered with a source", value: "171", note: "Linked to records" },
+        { label: "Said it did not know", value: "15", note: "Never guessed" },
+      ],
+      bars: {
+        label: "Asked about",
+        items: [
+          { label: "Orders", value: 64, text: "64" },
+          { label: "Products", value: 51, text: "51" },
+          { label: "Suppliers", value: 38, text: "38" },
+          { label: "Policies", value: 33, text: "33" },
+        ],
+      },
+      next: {
+        label: "Asked most",
+        items: ["Which Pune orders are still unpaid?", "Who supplies our steel frames?", "What did Nova Interiors order last?"],
+      },
+    },
+    industries: [
+      { id: "manufacturing", body: "Ask about stock, suppliers and orders without digging through files." },
+      { id: "education", body: "Staff ask about rules, fees and records, and see only their part." },
+      { id: "support", body: "Your support team finds the right answer, with the record to prove it." },
+      { id: "operations", body: "Answers from your own ERP, not from someone's memory." },
+    ],
+    handover: {
+      tree: [
+        { name: "app/", description: "The assistant and its chat window, as source code" },
+        { name: "sources", description: "Which records and documents it may read" },
+        { name: "roles", description: "Who can see what, following your roles" },
+        { name: "prompts/", description: "How it answers, and when it says it does not know" },
+        { name: "runbook.md", description: "How to add a source or a role" },
+        { name: "credentials", description: "AI model and database keys, in your name" },
+      ],
+      accounts: ["Your AI model keys, on business plans", "Your database and hosting", "Your access rules"],
+    },
+  },
+} as const satisfies ProductPage;

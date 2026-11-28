@@ -6,9 +6,11 @@ export type ServiceSlug =
   | "ai-search-visibility"
   | "web-platforms"
   | "mobile-apps"
-  | "custom-software";
+  | "custom-software"
+  | "tech-consulting";
 
 export type ProductSlug =
+  | "ai-visibility"
   | "whatsapp-agent"
   | "voice-agent"
   | "lead-desk"
@@ -108,11 +110,15 @@ type InsightSlug =
 // The office cities with a page under /locations.
 export type LocationSlug = "new-delhi" | "ludhiana" | "saint-john";
 
+// The industries with a page under /industries.
+export type IndustrySlug = "retail" | "real-estate" | "manufacturing" | "exports" | "education" | "healthcare";
+
 // Next.js types a dynamic route only through its literal path, so each
 // service, case, article and location page is spelled out by slug.
 type InternalHref =
   | Route
   | Route<`/locations/${LocationSlug}`>
+  | Route<`/industries/${IndustrySlug}`>
   | Route<`/services/${ServiceSlug}`>
   | Route<`/products/${ProductSlug}`>
   | Route<`/work/${CaseSlug}`>
@@ -316,7 +322,9 @@ export type ScreenKey =
   | "agents"
   | "web"
   | "mobile"
-  | "software";
+  | "software"
+  | "consulting"
+  | "visibility";
 
 export type OfferingSlug = ProductSlug | ServiceSlug;
 

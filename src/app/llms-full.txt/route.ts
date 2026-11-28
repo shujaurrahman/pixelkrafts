@@ -27,6 +27,7 @@ function build() {
     "",
     ...company.stats.map((stat) => `- ${stat.value} ${stat.label}. ${stat.meaning}`),
     `- ${company.msme.label}: ${company.msme.number}`,
+    `- Part of: ${company.name} is a vertical of ${company.parent.legalName} (${company.parent.url}), ${company.parent.description}. Quotes, agreements and invoices may be issued by either company; each quote names the one the client contracts with.`,
     `- Email: ${company.email.general}`,
     `- Phone and WhatsApp: ${company.phone.display}`,
     `- Hours: ${company.hours}`,

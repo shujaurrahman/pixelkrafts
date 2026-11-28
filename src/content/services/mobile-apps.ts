@@ -1,5 +1,6 @@
-import type { Offering } from "@/content/types";
 import { commonFaq } from "@/content/products/shared";
+import { buildEngage, handoverBase } from "./shared";
+import type { Service } from "./types";
 
 export const mobileApps = {
   kind: "service",
@@ -23,16 +24,22 @@ export const mobileApps = {
     heading: "Sound familiar?",
     items: [
       {
+        icon: "chat",
         title: "Orders come in by phone and chat",
         body: "Customers call and message to order, and your team writes it all down by hand.",
+        fix: "An app where customers order, pay and track on their own.",
       },
       {
+        icon: "layers",
         title: "Two apps cost twice as much",
         body: "Separate iPhone and Android apps mean double the building and double the fixing.",
+        fix: "One Flutter codebase that runs on iPhone and Android.",
       },
       {
+        icon: "clock",
         title: "Your last app never shipped",
         body: "Months went by and you never held a working app in your hand.",
+        fix: "A test build on your own phone from Day 2.",
       },
     ],
   },
@@ -72,6 +79,66 @@ export const mobileApps = {
     ],
   },
   worksWith: ["Flutter", "React Native", "Firebase", "Supabase", "Razorpay", "Google Maps"],
+  flow: {
+    heading: "How the app connects to your business",
+    lede: "One app on both kinds of phone, talking to one backend that your team runs.",
+    inputs: {
+      label: "Who uses it",
+      items: [
+        { icon: "phone", label: "Customers on iPhone" },
+        { icon: "phone", label: "Customers on Android" },
+        { icon: "users", label: "Staff in the field" },
+      ],
+    },
+    core: {
+      label: "Your app",
+      title: "One codebase, both stores",
+      tiles: [
+        { icon: "lock", label: "Sign-in and payments" },
+        { icon: "pin", label: "Maps and tracking" },
+        { icon: "bolt", label: "Notifications" },
+        { icon: "database", label: "One backend" },
+      ],
+    },
+    outputs: {
+      label: "What you get",
+      items: [
+        { icon: "cart", label: "Orders in your admin" },
+        { icon: "truck", label: "Delivery status for customers" },
+        { icon: "mail", label: "Offers and reminders sent" },
+        { icon: "chart", label: "Sales on one screen" },
+      ],
+    },
+  },
+  audience: {
+    heading: "Who it is for",
+    lede: "Businesses whose customers or teams live on their phones.",
+    items: [
+      { icon: "bag", title: "Shops and D2C brands", body: "Repeat orders, offers and loyalty in your own app." },
+      { icon: "users", title: "Field and sales teams", body: "Visits, orders and photos captured on the move." },
+      { icon: "graduation", title: "Schools and coaching", body: "Classes, homework and notices for students and parents." },
+      { icon: "heart", title: "Clinics and wellness", body: "Bookings, reports and reminders for patients." },
+      { icon: "truck", title: "Logistics and delivery", body: "Driver apps with routes, proof of delivery and status." },
+      { icon: "compass", title: "Founders with an app idea", body: "A first version you can put in the stores and test." },
+    ],
+  },
+  handover: {
+    ...handoverBase,
+    tree: [
+      { name: "repository/", description: "One codebase for iPhone and Android" },
+      { name: "app-store", description: "Your listing, in your Apple developer account" },
+      { name: "google-play", description: "Your listing, in your Google Play account" },
+      { name: "signing-keys", description: "The keys that publish updates, moved to you" },
+      { name: "backend", description: "Running on hosting in your name" },
+      { name: "docs/", description: "How to build, test and release an update" },
+    ],
+    list: [
+      { title: "Store submission handled for you" },
+      { title: "Test results on iPhone and Android phones" },
+      { title: "A walkthrough of the admin for your team" },
+    ],
+  },
+  engage: buildEngage,
   proof: ["abhimgaao", "malila"],
   faq: [
     {
@@ -87,4 +154,4 @@ export const mobileApps = {
     commonFaq.ownership,
   ],
   related: ["web-platforms", "custom-software", "store-engine"],
-} as const satisfies Offering;
+} as const satisfies Service;

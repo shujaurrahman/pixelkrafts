@@ -1,14 +1,45 @@
+import phoneMaterialMatters from "@/assets/home/phone-material-matters.webp";
+import phonePowertrack from "@/assets/home/phone-powertrack.webp";
+import phoneSaga from "@/assets/home/phone-saga.webp";
+import phoneTheBoxCo from "@/assets/home/phone-the-box-co.webp";
+import type { AiEngineId } from "@/components/brand/ai-engines";
 import { ctas, nextSteps } from "@/content/global";
 import { offerings } from "@/content/offerings";
 import { commonFaq } from "@/content/products/shared";
 import { company } from "@/content/site";
 import { allSolutions } from "@/content/solutions";
-import type { CaseSlug, Cta, FaqItem, IconName, OfferingSlug, PageMeta, ProductSlug } from "@/content/types";
+import { industries } from "@/content/industries";
+import type {
+  CaseSlug,
+  Cta,
+  FaqItem,
+  Figure,
+  Href,
+  IconName,
+  OfferingSlug,
+  PageMeta,
+  ProductSlug,
+  ServiceSlug,
+} from "@/content/types";
+
+const industryIds = new Set<string>(industries.map(({ slug }) => slug));
 
 // The line drawing above each home figure.
 export type StatArtName = "delivered" | "industries" | "clients" | "offerings";
 
-type Pillar = { icon: IconName; eyebrow: string; title: string; body: string; links: readonly OfferingSlug[] };
+// The small animated picture on each problem card.
+export type ProblemScene = "night" | "scatter" | "sheets" | "bounce" | "rivals" | "copy";
+
+// An offer with no page in the services index, numbered with the services.
+type ExtraOffer = { name: string; icon: IconName; short: string; href: Href };
+
+// A case in the showcase: its card and flagship figures come from the work content;
+// phone is the same site captured at phone width, beside the browser view. Sites take
+// the wide tile and apps the narrow one, so the order alternates them row by row.
+type ShowcaseCase = { slug: CaseSlug; phone?: Figure };
+
+// A practice we follow on every project, with the page that sets it out in full.
+type Assurance = { icon: IconName; title: string; body: string; link?: Cta };
 
 export const homePage = {
   meta: {
@@ -34,15 +65,17 @@ export const homePage = {
     ] as const satisfies readonly OfferingSlug[],
     orbitLabel: "What we build",
     // Short names for the globe's labels, in the same order as the orbit.
-    tags: ["AI agents", "WhatsApp Agent", "Websites", "Mobile apps", "Business OS", "AI search"],
+    tags: ["AI agents", "Chat OS", "Websites", "Mobile apps", "Business OS", "AI search"],
     // Words the stage's plus marks reveal under the pointer: what we build, and for whom.
     words: [
       "AI agents",
-      "WhatsApp Agent",
-      "Lead Desk",
+      "Visibility OS",
+      "Chat OS",
+      "Voice OS",
+      "Lead OS",
       "Business OS",
-      "Store Engine",
-      "Team Assistant",
+      "Commerce OS",
+      "Team Brain",
       "Websites",
       "Web apps",
       "Mobile apps",
@@ -84,72 +117,44 @@ export const homePage = {
     ] as const satisfies readonly { art: StatArtName; value: string; label: string }[],
   },
 
+  // Each problem as a small animated picture, its name, and the fix as a link to the offer.
   problems: {
     eyebrow: "Sound familiar?",
-    heading: "Every business has a few problems",
-    accent: "that steal time and customers.",
-    lede: "Find the one that sounds like you. Each has a fix we have already built for someone else.",
-    labels: { problem: "The problem", fix: "Our fix" },
+    heading: "Six problems that steal",
+    accent: "time and customers.",
+    lede: "Find yours. Each one has a fix we have already built.",
+    fixLabel: "Fix",
     items: [
-      {
-        problem: "Customers message at night, and nobody replies until morning.",
-        fix: "A WhatsApp Agent answers in seconds, day and night, and calls a person for hard questions.",
-        offering: "whatsapp-agent",
-      },
-      {
-        problem: "Enquiries get lost across email, WhatsApp and phone calls.",
-        fix: "Lead Desk puts every enquiry in one list. AI fills in the details and reminds you to follow up.",
-        offering: "lead-desk",
-      },
-      {
-        problem: "We run the business on spreadsheets that never match.",
-        fix: "Business OS keeps quotes, orders, stock and invoices on one screen, always up to date.",
-        offering: "business-os",
-      },
-      {
-        problem: "People visit our website, then leave without calling.",
-        fix: "A fast website that says what you do in one line and makes it easy to get in touch.",
-        offering: "web-platforms",
-      },
-      {
-        problem: "ChatGPT recommends our competitors, not us.",
-        fix: "We publish the answers and facts AI tools look for, so they start naming you.",
-        offering: "ai-search-visibility",
-      },
-      {
-        problem: "My team copies the same data from one place to another all day.",
-        fix: "An AI agent does the copying and typing. Your team checks and decides.",
-        offering: "ai-agents",
-      },
-    ] as const satisfies readonly { problem: string; fix: string; offering: OfferingSlug }[],
+      { scene: "night", title: "Night messages go unanswered", fix: "Chat OS replies in seconds", offering: "whatsapp-agent" },
+      { scene: "scatter", title: "Enquiries lost across channels", fix: "Lead OS keeps every enquiry in one list", offering: "lead-desk" },
+      { scene: "sheets", title: "Spreadsheets that never match", fix: "Business OS keeps one set of numbers", offering: "business-os" },
+      { scene: "bounce", title: "Visitors leave without calling", fix: "A fast site that makes calling easy", offering: "web-platforms" },
+      { scene: "rivals", title: "AI names your competitors", fix: "We publish what AI looks for", offering: "ai-search-visibility" },
+      { scene: "copy", title: "Copying data all day", fix: "An AI agent does the typing", offering: "ai-agents" },
+    ] as const satisfies readonly { scene: ProblemScene; title: string; fix: string; offering: OfferingSlug }[],
   },
-  pillars: {
+  // Every service, then white-label work, numbered 01 to 07 after Antino's offerings.
+  // Names, icons and lines come from each service's own page.
+  offerings: {
     eyebrow: "What we do",
-    heading: "Three ways we help",
-    accent: "your business grow.",
-    items: [
-      {
-        icon: "code",
-        eyebrow: "01 · Build",
-        title: "We build what you need",
-        body: "Websites, online stores, mobile apps and business software, made around how you work.",
-        links: ["web-platforms", "mobile-apps", "custom-software", "store-engine"],
-      },
-      {
-        icon: "spark",
-        eyebrow: "02 · Automate",
-        title: "We hand boring work to AI",
-        body: "AI helpers that answer customers, sort enquiries and find information, with people in charge.",
-        links: ["ai-agents", "whatsapp-agent", "lead-desk", "team-assistant", "business-os"],
-      },
-      {
-        icon: "ai-search",
-        eyebrow: "03 · Get found",
-        title: "We help customers find you",
-        body: "When people ask ChatGPT, Gemini or Google AI for a business like yours, we work to get you named.",
-        links: ["ai-search-visibility"],
-      },
-    ] as const satisfies readonly Pillar[],
+    eyebrowDetail: "Services",
+    heading: "Seven ways we help,",
+    accent: "from one team.",
+    link: { label: "See all services", href: "/services" } satisfies Cta,
+    services: [
+      "ai-search-visibility",
+      "ai-agents",
+      "tech-consulting",
+      "web-platforms",
+      "mobile-apps",
+      "custom-software",
+    ] as const satisfies readonly ServiceSlug[],
+    extra: {
+      name: "White-label & dedicated teams",
+      icon: "handshake",
+      short: "We build under your brand and NDA: one project, overflow work, or as your own team.",
+      href: "/white-label",
+    } satisfies ExtraOffer,
   },
   products: {
     eyebrow: "Our products",
@@ -159,6 +164,16 @@ export const homePage = {
     // The home panel for each product, after Antino's: a name with a short
     // line under it, a sentence, and three points, each from the product page.
     items: [
+      {
+        slug: "ai-visibility",
+        subtitle: "See what AI tells your buyers",
+        body: "Asks ChatGPT, Claude, Gemini, Perplexity and other AI assistants the questions your buyers ask, and shows who they name and why. Our team does the fixes.",
+        points: [
+          { title: "Seven AI assistants", body: "ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews, Meta AI and DeepSeek." },
+          { title: "Share of answers", body: "How often you are named, next to your competitors." },
+          { title: "Fixes done for you", body: "Answer pages and listings, published after your OK, with a report every month." },
+        ],
+      },
       {
         slug: "whatsapp-agent",
         subtitle: "The front desk that never sleeps",
@@ -221,27 +236,35 @@ export const homePage = {
       },
     ] as const satisfies readonly { slug: ProductSlug; subtitle: string; body: string; points: readonly { title: string; body: string }[] }[],
   },
+  // The first section after the figures, after Cintra's hero: one question goes out to the
+  // AI assistants, and the answers come back naming the shop or not.
   aiSearch: {
-    eyebrow: "New",
-    eyebrowDetail: "AI search visibility · AEO & GEO",
-    heading: "When customers ask AI,",
+    eyebrow: "AI search visibility",
+    eyebrowDetail: "AEO & GEO",
+    // The heading reads "When customers ask AI, will it name you?"; on screen the
+    // assistants' names turn in place of "AI".
+    heading: "When customers ask",
+    spoken: "AI",
     accent: "will it name you?",
-    lede: "More people now ask ChatGPT, Gemini and Google AI which business to choose, instead of scrolling through search results. If the AI does not know you, it names someone else.",
-    // The engines the service page already says we check.
+    lede: "More buyers now ask AI which business to choose. If the AI does not know you, it names someone else.",
+    // The assistants the service page says we check. Grok has no mark here, so it is named in text.
     engines: {
       label: "We check",
-      items: ["ChatGPT", "Gemini", "Perplexity", "Claude", "Grok", "Google AI Overviews"],
+      marks: ["chatgpt", "gemini", "claude", "perplexity", "google-ai"] as const satisfies readonly AiEngineId[],
+      more: ["Grok"],
     },
-    // Four steps, played out in one chat with a made-up shop.
+    // Four steps, played out for a made-up shop asked about in four assistants.
     demo: [
-      { title: "A buyer asks AI", body: "Someone asks an AI tool the question your customers ask." },
-      { title: "You are missing", body: "The answer names your competitors. Your business is not in it." },
-      { title: "We publish", body: "Clear answer pages, product facts and listings, in your voice, after your approval." },
-      { title: "AI can name you", body: "Now the AI has clear reasons to name you, with a link to your site." },
+      { title: "A buyer asks", body: "One buyer's question goes to four AI assistants." },
+      { title: "You are missing", body: "Every answer names a competitor. None of them names you." },
+      { title: "We publish", body: "Answer pages, product facts and listings go live after you approve." },
+      { title: "AI names you", body: "Three of the four answers now name the shop and link to it." },
     ],
+    meter: "Share of answers",
+    caption: "Illustrative screen · made-up shop and sample data",
     note: "No one can promise a place in AI answers. We promise the work, and show you the results every month.",
     cta: { label: "How AI search visibility works", href: "/services/ai-search-visibility" } satisfies Cta,
-    secondary: { label: "Ask what AI says about you", href: "/contact" } satisfies Cta,
+    secondary: { label: "See the AI visibility tracker", href: "/products/ai-visibility" } satisfies Cta,
   },
   // The AI search work as five stacked cards, after Cintra's "how it works".
   // Each card's screen acts out its step for the made-up shop in the demo above.
@@ -280,60 +303,96 @@ export const homePage = {
     ],
     caption: "Illustrative screen · made-up shop and sample data",
   },
-  stack: {
-    heading: "Our Technology",
-    accent: "Stack",
-    sub: "Engineering the systems growing businesses need to scale.",
-    // Six layers, after Antino's. Every chip is something we already use or
-    // claim elsewhere on this site, in the cases or the services.
-    layers: [
-      {
-        title: "Agentic AI & Workflow Automation",
-        tags: [
-          "AI agents",
-          "Tool calling",
-          "WhatsApp agents",
-          "Document reading (OCR)",
-          "Human approval steps",
-          "OpenAI · Gemini · DeepSeek",
-        ],
-      },
-      {
-        title: "AI Search Visibility (AEO & GEO)",
-        tags: ["AI answer audits", "Schema markup", "llms.txt", "Answer-ready pages", "Monthly AI answer tracking"],
-      },
-      {
-        title: "AI-Accelerated Engineering",
-        tags: ["Spec to code", "AI-drafted tests and docs", "Code review by engineers", "Automated tests on every change"],
-      },
-      {
-        title: "Websites, Apps & Custom Software",
-        tags: ["Next.js & React", "Flutter & React Native", "ERP & CRM", "Online stores", "Custom admin panels"],
-      },
-      {
-        title: "Connectors & Data",
-        tags: ["WhatsApp Cloud API", "Razorpay payments", "REST APIs", "PostgreSQL & Supabase", "Firebase", "Backup AI models"],
-      },
-      {
-        title: "Cloud, Security & Launch",
-        tags: ["Vercel", "Bunny CDN", "Role-based access", "Security scans", "Backups and monitoring"],
-      },
-    ],
-  },
-  work: {
+  // The strongest delivered work, each shown on a laptop screen and a phone, after Antino's
+  // case rows. Names, lines, figures and links come from the work content.
+  showcase: {
     eyebrow: "Proof",
     eyebrowDetail: "Case studies",
-    heading: "Real work for real businesses",
+    heading: "Real work,",
+    accent: "in daily use.",
     link: { label: "See all work", href: "/work" } satisfies Cta,
-    slugs: ["material-matters", "powertrack", "whatsapp-assistant"] as const satisfies readonly CaseSlug[],
+    readLabel: "Read the case",
+    selfReported: "Self-reported",
+    items: [
+      {
+        slug: "material-matters",
+        phone: {
+          image: phoneMaterialMatters,
+          alt: "The materialmatters.in home page on a phone: “Build to Matter”, a product search and popular categories such as ergonomic chairs.",
+        },
+      },
+      { slug: "abhimgaao" },
+      { slug: "whatsapp-assistant" },
+      {
+        slug: "powertrack",
+        phone: {
+          image: phonePowertrack,
+          alt: "The PowerTrack store on a phone: a lit power track under “Designed in UAE”, then “Power that moves with your space”.",
+        },
+      },
+      {
+        slug: "the-box-co",
+        phone: {
+          image: phoneTheBoxCo,
+          alt: "The Box Co store on a phone: “Boxes cut to your size. And everything that fills them.”, with buttons to browse the catalogue or get a quote.",
+        },
+      },
+      {
+        slug: "saga",
+        phone: {
+          image: phoneSaga,
+          alt: "The SAGA brand site on a phone: a film frame with the line “Designed in UAE to Empower the World”.",
+        },
+      },
+    ] as const satisfies readonly ShowcaseCase[],
+  },
+  // Practices, not certificates: each is in our terms or policies, and links to them.
+  assurance: {
+    eyebrow: "Peace of mind",
+    heading: "Practices we follow",
+    accent: "on every project.",
+    items: [
+      {
+        icon: "document",
+        title: "NDA on request",
+        body: "We sign a formal NDA before you share anything private.",
+        link: { label: "NDA policy", href: "/nda" },
+      },
+      {
+        icon: "lock",
+        title: "Need-to-know access",
+        body: "Only the people working on your project can see your data.",
+        link: { label: "Security", href: "/security" },
+      },
+      {
+        icon: "key",
+        title: "You own the code",
+        body: "The rights to the work move to you once you have paid in full.",
+        link: { label: "Terms", href: "/terms" },
+      },
+      {
+        icon: "shield",
+        title: "Tested and reviewed",
+        body: "Automated tests on every change, and a person reads it before it is accepted.",
+        link: { label: "How we work", href: "/process" },
+      },
+      { icon: "building", title: company.msme.label, body: company.msme.number },
+    ] as const satisfies readonly Assurance[],
   },
   industries: {
-    eyebrow: "Solutions",
+    eyebrow: "Industries",
     heading: "Made for your industry",
     accent: "and your team.",
     lede: "Pick yours to see the problem we hear most, and what we would build first.",
-    link: { label: "See all solutions", href: "/solutions" } satisfies Cta,
-    items: allSolutions.map(({ id, label, icon, problem }) => ({ id, label, icon, problem })),
+    link: { label: "See all industries", href: "/industries" } satisfies Cta,
+    // An industry opens its own page; a team opens its card on the industries hub.
+    items: allSolutions.map(({ id, label, icon, problem }) => ({
+      id,
+      label,
+      icon,
+      problem,
+      href: (industryIds.has(id) ? `/industries/${id}` : `/industries#${id}`) as Href,
+    })),
   },
   process: {
     eyebrow: "How we work",

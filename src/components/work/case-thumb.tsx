@@ -81,7 +81,7 @@ export function CaseThumb({ slug, image, name, sizes, preload = false, className
   );
 }
 
-function ScreenImage({ figure, sizes, preload }: { figure: Figure; sizes: string; preload: boolean }) {
+export function ScreenImage({ figure, sizes, preload }: { figure: Figure; sizes: string; preload: boolean }) {
   return (
     <Image
       src={figure.image}
@@ -112,7 +112,7 @@ const barIcons = {
   prototype: <path d="M6 2.5h4M6.75 2.5v4L3 13.5h10L9.25 6.5v-4M4.6 10.5h6.8" />,
 } as const satisfies Record<ThumbBar["icon"], ReactNode>;
 
-function BarIcon({ icon }: { icon: ThumbBar["icon"] }) {
+export function BarIcon({ icon }: { icon: ThumbBar["icon"] }) {
   return (
     <svg
       viewBox="0 0 16 16"

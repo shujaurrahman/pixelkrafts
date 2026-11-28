@@ -1,10 +1,23 @@
 import coverImage from "@/assets/work/gler/cover.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/gler/phone.webp";
+import gallery1Image from "@/assets/work/gler/gallery-1.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: "61gler.com on a dark background: an exploded product render under a GLER PowerTrack hero, a series menu on the right and an EN/RU language switch.",
   caption: "Product award shown on the client's site",
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "61gler.com on a phone: the GLER PowerTrack hero video, then \"What is GLER PowerTrack?\".",
+} satisfies Figure;
+
+const gallery1 = {
+  image: gallery1Image,
+  alt: "61gler.com Linear Series page: a full-height film hero, with the menu of series and contact links down the right.",
 } satisfies Figure;
 
 export const gler = {
@@ -51,10 +64,10 @@ export const gler = {
     },
   ],
   whatWeBuilt: [
-    "A brand site whose series rail becomes a full-height drawer on mobile",
-    "Six series pages on one shared template",
-    "English and Russian versions: 481 text items per language",
-    "Hand-offs to the PowerTrack store, the catalog PDF and WhatsApp",
+    { icon: "phone", title: "A mobile-first rail", body: "A brand site whose series rail becomes a full-height drawer on mobile" },
+    { icon: "layers", title: "Series pages", body: "Six series pages on one shared template" },
+    { icon: "globe", title: "Two languages", body: "English and Russian versions: 481 text items per language" },
+    { icon: "arrow-up-right", title: "Clear hand-offs", body: "Hand-offs to the PowerTrack store, the catalog PDF and WhatsApp" },
   ],
   outcomes: [
     { text: "Live in two languages, with six series pages on one template", selfReported: false },
@@ -62,7 +75,8 @@ export const gler = {
   ],
   // The whole cover fits the card's window with the PowerTrack title in view.
   card: { fact: "481 text items, each in English and Russian", image: cover },
-  media: { cover, gallery: [] },
+  screens: { phone },
+  media: { cover, gallery: [gallery1] },
   attribution:
     "Built for GLER through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead. Product, film and photography are GLER's own.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

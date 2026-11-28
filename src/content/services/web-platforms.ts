@@ -1,5 +1,6 @@
-import type { Offering } from "@/content/types";
 import { commonFaq } from "@/content/products/shared";
+import { buildEngage, handoverBase } from "./shared";
+import type { Service } from "./types";
 
 export const webPlatforms = {
   kind: "service",
@@ -23,16 +24,22 @@ export const webPlatforms = {
     heading: "Sound familiar?",
     items: [
       {
+        icon: "phone",
         title: "Your site is slow on phones",
         body: "Most visitors arrive on a phone. If the page takes too long, they leave before it loads.",
+        fix: "We build it light, so pages open fast on a mid-range phone.",
       },
       {
+        icon: "eye",
         title: "Visitors do not get what you do",
         body: "Fancy words, no clear answer. People leave without calling or buying.",
+        fix: "Plain words and one clear next step on every page.",
       },
       {
+        icon: "pen",
         title: "Every change needs a developer",
         body: "Updating a price, a photo or a page means waiting and paying every time.",
+        fix: "An editor your team uses to change text, photos and pages.",
       },
     ],
   },
@@ -73,6 +80,67 @@ export const webPlatforms = {
     ],
   },
   worksWith: ["Next.js", "React", "Tailwind CSS", "Sanity", "WordPress", "WooCommerce", "Vercel"],
+  flow: {
+    heading: "How your site turns visits into enquiries",
+    lede: "Visitors arrive from search, AI answers and links. The site explains what you do and hands every lead to your team.",
+    inputs: {
+      label: "Where visitors come from",
+      items: [
+        { icon: "search", label: "Google search" },
+        { icon: "ai-search", label: "AI answers" },
+        { icon: "whatsapp", label: "WhatsApp and social links" },
+        { icon: "mail", label: "Emails and ads" },
+      ],
+    },
+    core: {
+      label: "Your website",
+      title: "Fast, clear, easy to edit",
+      tiles: [
+        { icon: "bolt", label: "Fast on phones" },
+        { icon: "pen", label: "Edited by your team" },
+        { icon: "code", label: "Readable by Google and AI" },
+        { icon: "lock", label: "Secure forms and checkout" },
+      ],
+    },
+    outputs: {
+      label: "What you get",
+      items: [
+        { icon: "call", label: "Calls and enquiries" },
+        { icon: "cart", label: "Orders and payments" },
+        { icon: "inbox", label: "Leads in your inbox or CRM" },
+        { icon: "globe", label: "A site in your name" },
+      ],
+    },
+  },
+  audience: {
+    heading: "Who it is for",
+    lede: "Businesses whose website should bring in work, not just sit there.",
+    items: [
+      { icon: "building", title: "Builders and real estate", body: "Projects, floor plans and enquiries in one place." },
+      { icon: "factory", title: "Manufacturers and exporters", body: "A product catalogue buyers can trust and search." },
+      { icon: "bag", title: "Shops and D2C brands", body: "A store that loads fast and checks out cleanly." },
+      { icon: "graduation", title: "Schools and coaching", body: "Courses, admissions and fees online." },
+      { icon: "heart", title: "Clinics and healthcare", body: "Doctors, timings and bookings that are easy to find." },
+      { icon: "users", title: "Service firms", body: "A clear site that turns visits into calls." },
+    ],
+  },
+  handover: {
+    ...handoverBase,
+    tree: [
+      { name: "repository/", description: "Full source code and its history" },
+      { name: "site", description: "Live on hosting in your name" },
+      { name: "editor", description: "Where your team changes text, photos and pages" },
+      { name: "domain", description: "Registered to you, with every setting listed" },
+      { name: "credentials", description: "Every login and key, moved to you" },
+      { name: "docs/", description: "How to edit pages and add new ones" },
+    ],
+    list: [
+      { title: "A walkthrough for the people who will edit the site" },
+      { title: "A page speed check on a mid-range phone" },
+      { title: "A launch checklist: domain, backups, monitoring and access" },
+    ],
+  },
+  engage: buildEngage,
   proof: ["eubiq", "edificio-construction", "xterra-edze"],
   faq: [
     {
@@ -97,4 +165,4 @@ export const webPlatforms = {
     commonFaq.ownership,
   ],
   related: ["ai-search-visibility", "store-engine", "mobile-apps"],
-} as const satisfies Offering;
+} as const satisfies Service;

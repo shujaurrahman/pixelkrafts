@@ -1,23 +1,24 @@
-import type { Product } from "@/content/types";
+import type { ProductPage } from "./detail-types";
 import { commonFaq } from "./shared";
 import { accent, ink, muted } from "./story-shared";
 
 export const storeEngine = {
   kind: "product",
   slug: "store-engine",
-  name: "Store Engine",
+  name: "Commerce OS",
+  descriptor: "Online store platform",
   icon: "cart",
   short: "An online store with payments, shipping, reminders and an admin you can run yourself.",
   meta: {
-    title: "Store Engine: a custom online store platform",
+    title: "Commerce OS: a custom online store platform",
     description:
-      "A fast online store with checkout, payments, abandoned-cart emails, barcode labels, a Google Merchant feed and an admin your team runs.",
+      "Commerce OS is an online store platform with checkout, payments, abandoned-cart emails, barcode labels, a Google Merchant feed and an admin your team runs.",
   },
   hero: {
     eyebrow: "Product",
     heading: "Your own online store.",
     accent: "That sells while you sleep.",
-    lede: "Store Engine is a fast, tested online store with payments, shipping and reminders built in, plus an admin your team can run without calling a developer.",
+    lede: "Commerce OS is a fast, tested online store with payments, shipping and reminders built in, plus an admin your team can run without calling a developer.",
   },
   screen: "store",
   problem: {
@@ -77,7 +78,7 @@ export const storeEngine = {
   faq: [
     {
       q: "Why not just use Shopify?",
-      a: "Shopify is great for many shops, and we will tell you if it fits. Store Engine suits stores that need custom bundles, B2B pricing or features Shopify apps cannot do well.",
+      a: "Shopify is great for many shops, and we will tell you if it fits. Commerce OS suits stores that need custom bundles, B2B pricing or features Shopify apps cannot do well.",
     },
     {
       q: "Can I add and edit products myself?",
@@ -91,7 +92,7 @@ export const storeEngine = {
   story: {
     hero: {
       eyebrow: "Visitors become orders",
-      heading: [ink("Store Engine,"), accent("your own shop that sells while you sleep.")],
+      heading: [ink("Commerce OS,"), muted("the online store platform."), accent("Your own shop that sells while you sleep.")],
     },
     workspace: {
       nav: [
@@ -175,7 +176,7 @@ export const storeEngine = {
     think: {
       heading: [
         muted("Think of your best shop: everything easy to find, a quick till, and someone who reminds people what they left behind."),
-        ink("Store Engine is that shop, open all night on every phone."),
+        ink("Commerce OS is that shop, open all night on every phone."),
       ],
       aside: "You change prices and photos yourself, without calling a developer.",
       label: "Browse · Pay · Ship · Remind",
@@ -216,8 +217,8 @@ export const storeEngine = {
     },
     sees: { heading: [muted("In plain words:"), ink("your own shop on the internet.")] },
     blocks: {
-      heading: [ink("Six building blocks,"), muted("one Store Engine.")],
-      lede: "Every Store Engine is made from the same six pieces, set up with your products, your payments and your brand.",
+      heading: [ink("Six building blocks,"), muted("one Commerce OS.")],
+      lede: "Every Commerce OS is made from the same six pieces, set up with your products, your payments and your brand.",
       visuals: [
         { kind: "notice", icon: "rupee", title: "₹1,298 paid by UPI", note: "Order #1093 · checked with the bank", status: "Paid" },
         { kind: "track", stages: ["Left 2 items", "Reminder sent", "Came back"] },
@@ -376,11 +377,76 @@ export const storeEngine = {
     ],
     promise: {
       text: "Every release runs the checkout tests first. If one fails, the release waits, not your customers.",
-      note: "Built into every Store Engine",
+      note: "Built into every Commerce OS",
     },
     cta: {
       heading: [ink("Ready to open a store"), muted("that sells while you sleep?")],
       lede: "We start with your best sellers and one payment method. You own the code, the accounts and every order.",
     },
   },
-} as const satisfies Product;
+  detail: {
+    problem: [
+      { icon: "cart", label: "Carts left behind" },
+      { icon: "shield", label: "Checkout breaks" },
+      { icon: "code", label: "A developer for every change" },
+    ],
+    how: [
+      { icon: "search", title: "A shopper finds you", body: "Fast pages, and your products on Google Shopping." },
+      { icon: "cart", title: "They build an order", body: "Single items, bundles or their own combo." },
+      { icon: "rupee", title: "They pay safely", body: "UPI, cards and wallets, through Razorpay." },
+      { icon: "mail", title: "Carts come back", body: "Reminder emails for people who left before paying." },
+      { icon: "truck", title: "You pack and ship", body: "Barcode labels and tracking for every order." },
+    ],
+    flow: {
+      lede: "Shoppers arrive from Google and shared links. Commerce OS takes the order and the payment. Your team packs and ships from one admin.",
+      inputs: [
+        { icon: "search", label: "Google search" },
+        { icon: "cart", label: "Google Shopping" },
+        { icon: "whatsapp", label: "Links shared on WhatsApp" },
+        { icon: "mail", label: "Cart reminders" },
+      ],
+      outputs: [
+        { icon: "rupee", label: "Payments via Razorpay" },
+        { icon: "layers", label: "Orders in your admin" },
+        { icon: "truck", label: "Labels and tracking" },
+        { icon: "document", label: "Order emails" },
+      ],
+    },
+    report: {
+      heading: [muted("Today's orders,"), ink("on one screen.")],
+      lede: "What sold, what to pack and which carts were reminded, in your own admin.",
+      title: "Store overview",
+      period: "Today · sample store",
+      stats: [
+        { label: "Orders", value: "23", note: "6 to pack" },
+        { label: "Carts reminded", value: "9", note: "By email" },
+        { label: "Labels printed", value: "17", note: "Ready to ship" },
+      ],
+      bars: {
+        label: "How shoppers paid",
+        items: [
+          { label: "UPI", value: 14, text: "14" },
+          { label: "Cards", value: 6, text: "6" },
+          { label: "Wallets", value: 3, text: "3" },
+        ],
+      },
+      next: { label: "Pack next", items: ["#1093 · Ananya, Kochi", "#1092 · Rohit, Jaipur", "#1091 · Fatima, Lucknow"] },
+    },
+    industries: [
+      { id: "retail", body: "Your own store with UPI checkout, bundles and cart reminders." },
+      { id: "manufacturing", body: "Trade prices and bulk orders for dealers, beside your shop." },
+      { id: "marketing", body: "A Google Shopping feed and fast product pages for every campaign." },
+    ],
+    handover: {
+      tree: [
+        { name: "store/", description: "The shop and admin, as source code" },
+        { name: "products", description: "Your catalogue, in a CMS you edit" },
+        { name: "checkout/", description: "Razorpay settings and payment tests" },
+        { name: "emails/", description: "Cart and order email templates" },
+        { name: "feed", description: "Your Google Merchant Center feed" },
+        { name: "runbook.md", description: "How to add a product or an offer" },
+      ],
+      accounts: ["Your domain and hosting", "Your Razorpay account", "Your Google Merchant Center"],
+    },
+  },
+} as const satisfies ProductPage;

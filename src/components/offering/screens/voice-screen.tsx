@@ -78,7 +78,7 @@ export function VoiceScreen() {
 
   return (
     <ScreenFrame
-      title="Voice Agent"
+      title="Voice OS"
       description="A caller rings a dental clinic after closing time and asks in Hindi for a Friday evening appointment. The AI voice agent checks the diary, books 6 p.m., and sends the clinic a short note of the call on WhatsApp."
       bodyClassName="flex flex-col bg-panel-2"
     >

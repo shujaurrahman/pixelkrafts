@@ -99,8 +99,9 @@ type ContactPage = {
     heading: string;
     items: readonly Detail[];
     cta: Cta;
-    careers: LinkedLine;
     registration: string;
+    /** Under the registration: PixelKrafts is a vertical of Xterra Edze, which may invoice. `after` starts with its own punctuation. */
+    parent: LinkedLine;
     variants: { "white-label": { note: string } };
   };
 };
@@ -350,13 +351,13 @@ export const contactPage = {
       companyFacts.hours,
     ],
     cta: ctas.call,
-    careers: {
-      text: "Looking for a job? Email",
-      label: company.email.careers,
-      href: `mailto:${company.email.careers}`,
-      after: "instead.",
-    },
     registration: companyFacts.registration.value,
+    parent: {
+      text: `${company.name} is a vertical of`,
+      label: company.parent.legalName,
+      href: company.parent.url,
+      after: ", which may issue your quote and invoice.",
+    },
     variants: {
       "white-label": {
         note: "Prefer to talk first? We can sign your NDA before the call.",

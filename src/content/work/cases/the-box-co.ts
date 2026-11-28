@@ -1,11 +1,18 @@
 import coverImage from "@/assets/work/the-box-co/cover.webp";
 import gallery1 from "@/assets/work/the-box-co/gallery-1.webp";
 import gallery2 from "@/assets/work/the-box-co/gallery-2.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/the-box-co/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: 'The Box Co home page, headed "Boxes cut to your size. And everything that fills them.", with a catalogue search bar, Browse the catalogue and Get a quote buttons, and two box photos set into the heading.',
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "theboxco.co.in on a phone: \"Boxes cut to your size\", with buttons to browse the catalogue or get a quote.",
 } satisfies Figure;
 
 export const theBoxCo = {
@@ -52,16 +59,17 @@ export const theBoxCo = {
     },
   ],
   whatWeBuilt: [
-    "An online store in PHP, with accounts, orders, a wishlist and a cart",
-    "A catalogue in six ranges, with filters for group, price per piece and stock, and sorting",
-    "Product pages with a rate for every size, minimum order, stock count, and options for colour, paper and finish",
-    "A shipping estimate by weight on each product page, by courier or by transport",
-    "Search by name, size or cavity",
-    "Checkout through Razorpay, with signed-in accounts",
-    "A bespoke range quoted per job, with quote requests by form or WhatsApp",
+    { icon: "cart", title: "The store", body: "An online store in PHP, with accounts, orders, a wishlist and a cart" },
+    { icon: "layers", title: "Six ranges", body: "A catalogue in six ranges, with filters for group, price per piece and stock, and sorting" },
+    { icon: "document", title: "Rates by size", body: "Product pages with a rate for every size, minimum order, stock count, and options for colour, paper and finish" },
+    { icon: "truck", title: "Shipping estimates", body: "A shipping estimate by weight on each product page, by courier or by transport" },
+    { icon: "search", title: "Search by size", body: "Search by name, size or cavity" },
+    { icon: "rupee", title: "Razorpay checkout", body: "Checkout through Razorpay, with signed-in accounts" },
+    { icon: "whatsapp", title: "Bespoke quotes", body: "A bespoke range quoted per job, with quote requests by form or WhatsApp" },
   ],
   outcomes: [{ text: "Live at theboxco.co.in", selfReported: false }],
   card: { fact: "Per-piece rates, minimums and stock shown for every size", image: cover },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -76,4 +84,4 @@ export const theBoxCo = {
     ],
   },
   attribution: "Store built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

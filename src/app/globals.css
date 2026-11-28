@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Styles that apply only while a demo screen plays (data-play="running"), such as the typing cursor's blink. */
+@custom-variant play-running (&:where([data-play="running"], [data-play="running"] *));
+
 /* Design tokens. Each name becomes Tailwind utilities: --color-panel gives
    bg-panel, --text-display gives text-display, --radius-card gives rounded-card.
    The palette is warm neutrals with one electric violet, used sparingly. */

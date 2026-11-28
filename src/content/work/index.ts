@@ -27,11 +27,19 @@ import { xterraEdze } from "./cases/xterra-edze";
 import { zivaana } from "./cases/zivaana";
 import { workPage, type WorkCard } from "./work-page";
 
-export { casePage, caseStatusLabels, type CaseState, type WorkCase } from "./case-page";
+export {
+  casePage,
+  caseStatusLabels,
+  groupStack,
+  type BuiltItem,
+  type CaseState,
+  type CaseSystem,
+  type WorkCase,
+} from "./case-page";
 export { workPage, type WorkCard } from "./work-page";
 
 // Strongest evidence first: work in production and live, then launches to come, archived
-// work and our own prototypes. The sitemap and "More work" follow this order.
+// work and our own prototypes. The sitemap and "Related work" follow this order.
 // work-page.ts lists its cards in the same order, so the grid and the pager agree with it.
 export const cases = [
   materialMatters,
@@ -61,10 +69,22 @@ export const cases = [
   aiFeasibilityAnalyzer,
 ] as const satisfies readonly WorkCase[];
 
-// "More work" on a case page: the cases after the one the pager's "Next case" links to, in order,
-// wrapping to the start of the list, so the two never repeat a case.
-export function moreWork(slug: CaseSlug, count = 3): readonly WorkCard[] {
-  const cards = workPage.explorer.items;
-  const start = cards.findIndex((card) => card.slug === slug);
-  return Array.from({ length: count }, (_, i) => cards[(start + 2 + i) % cards.length]);
+// "Related work" on a case page: the cases nearest this one, by sector first and then by the
+// services they share, leaving out the two the pager already links to. Ties keep the list's order,
+// so live work comes before archived work and prototypes.
+export function relatedWork(slug: CaseSlug, count = 3): readonly WorkCard[] {
+  const cards: readonly WorkCard[] = workPage.explorer.items;
+  const at = cards.findIndex((card) => card.slug === slug);
+  const self = cards[at];
+  const skip = new Set([slug, cards[(at + 1) % cards.length].slug, cards[(at - 1 + cards.length) % cards.length].slug]);
+  const score = (card: WorkCard) =>
+    (self.sector && card.sector === self.sector ? 2 : 0) +
+    card.filters.filter((filter) => self.filters.includes(filter)).length;
+
+  return cards
+    .filter((card) => !skip.has(card.slug))
+    .map((card, order) => ({ card, order, score: score(card) }))
+    .sort((a, b) => b.score - a.score || a.order - b.order)
+    .slice(0, count)
+    .map(({ card }) => card);
 }

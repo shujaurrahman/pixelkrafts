@@ -1,3 +1,4 @@
+import { InlineLink } from "@/components/ui/inline-link";
 import type { Detail } from "@/content/types";
 
 type CompanyDetailsProps = { heading: string; items: readonly Detail[] };
@@ -16,8 +17,9 @@ function keepNumbersWhole(text: string) {
 }
 
 /**
- * The company's registered record as a white spec card: legal name,
- * registration, office and hours, a mono label beside each value.
+ * The company's registered record as a white spec card: legal name, the
+ * company it is a vertical of, registration, office and hours, a mono label
+ * beside each value. A value with an href is a link.
  */
 export function CompanyDetails({ heading, items }: CompanyDetailsProps) {
   return (
@@ -35,7 +37,15 @@ export function CompanyDetails({ heading, items }: CompanyDetailsProps) {
             <dt className="pt-[0.3125rem] font-mono text-micro text-muted uppercase">
               {item.label}
             </dt>
-            <dd className="text-small text-pretty tabular-nums">{keepNumbersWhole(item.value)}</dd>
+            <dd className="text-small text-pretty tabular-nums">
+              {item.href ? (
+                <InlineLink href={item.href} className="-my-3">
+                  {item.value}
+                </InlineLink>
+              ) : (
+                keepNumbersWhole(item.value)
+              )}
+            </dd>
           </div>
         ))}
       </dl>

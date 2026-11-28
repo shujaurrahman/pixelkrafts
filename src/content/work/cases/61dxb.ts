@@ -2,11 +2,18 @@ import coverImage from "@/assets/work/61dxb/cover.webp";
 import gallery1 from "@/assets/work/61dxb/gallery-1.webp";
 import gallery2 from "@/assets/work/61dxb/gallery-2.webp";
 import gallery3 from "@/assets/work/61dxb/gallery-3.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/61dxb/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: '61DXB website hero on black: "Power. Reimagined." in neon green, with copy about modular power track.',
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "61dxb.com on a phone: the dark, type-led home page headed \"Power reimagined\".",
 } satisfies Figure;
 
 export const sixtyOneDxb = {
@@ -53,10 +60,10 @@ export const sixtyOneDxb = {
     },
   ],
   whatWeBuilt: [
-    "A static multi-page site in hand-written HTML, CSS and JavaScript",
-    "A SAGA, GLER and Eubiq brand switcher on one layout",
-    "Scroll reveals, animated counters, a scroll-progress bar, sticky navigation and a custom cursor",
-    "Hosting on Vercel behind Bunny CDN",
+    { icon: "code", title: "Hand-written site", body: "A static multi-page site in hand-written HTML, CSS and JavaScript" },
+    { icon: "repeat", title: "Brand switcher", body: "A SAGA, GLER and Eubiq brand switcher on one layout" },
+    { icon: "bolt", title: "Motion on scroll", body: "Scroll reveals, animated counters, a scroll-progress bar, sticky navigation and a custom cursor" },
+    { icon: "cloud", title: "Fast hosting", body: "Hosting on Vercel behind Bunny CDN" },
   ],
   outcomes: [
     { text: "Live at 61dxb.com, with no framework code to download", selfReported: false },
@@ -67,6 +74,7 @@ export const sixtyOneDxb = {
     // our results, so the card reuses the cover.
     image: cover,
   },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -86,4 +94,4 @@ export const sixtyOneDxb = {
   },
   attribution:
     "Built for The Sixty One (61 FZCO), Dubai. Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;

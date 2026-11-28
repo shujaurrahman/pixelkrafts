@@ -64,9 +64,9 @@ export const arzi = {
   ],
   // What runs today first; the rest of the product is designed, not built, and says so.
   whatWeBuilt: [
-    "A private web beta: pick a form, add a photo or a signature, and it is fitted on the device",
-    "The design of the preset library, the on-device fitting engine and the checker report",
-    "The plan, in order: the engine and web app; then WhatsApp, a browser extension, an Android app, Hindi and a desk mode for cyber cafés; then an API and SDK for institutions",
+    { icon: "document", title: "Private web beta", body: "A private web beta: pick a form, add a photo or a signature, and it is fitted on the device" },
+    { icon: "layers", title: "Engine and checker", body: "The design of the preset library, the on-device fitting engine and the checker report" },
+    { icon: "compass", title: "The road ahead", body: "The plan, in order: the engine and web app; then WhatsApp, a browser extension, an Android app, Hindi and a desk mode for cyber cafés; then an API and SDK for institutions" },
   ],
   outcomes: [
     { text: "A private web beta is running; anyone can ask for a passcode", selfReported: false },

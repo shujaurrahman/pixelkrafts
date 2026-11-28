@@ -2,11 +2,18 @@ import coverImage from "@/assets/work/edificio-construction/cover.webp";
 import gallery1 from "@/assets/work/edificio-construction/gallery-1.webp";
 import gallery2 from "@/assets/work/edificio-construction/gallery-2.webp";
 import gallery3 from "@/assets/work/edificio-construction/gallery-3.webp";
-import type { CaseStudy, Figure } from "@/content/types";
+import phoneImage from "@/assets/work/edificio-construction/phone.webp";
+import type { Figure } from "@/content/types";
+import type { WorkCase } from "../case-page";
 
 const cover = {
   image: coverImage,
   alt: 'edificiocmi.com home page with a construction-site photo, the headline "Building the Future" and orange accents.',
+} satisfies Figure;
+
+const phone = {
+  image: phoneImage,
+  alt: "edificiocmi.com on a phone: the \"Building the Future\" hero over a project photo.",
 } satisfies Figure;
 
 export const edificioConstruction = {
@@ -53,16 +60,17 @@ export const edificioConstruction = {
     },
   ],
   whatWeBuilt: [
-    "edificiocmi.com in PHP 8.2 and Bootstrap 5, with clean URLs and redirects from the old addresses",
-    "A page for each featured job, from one template",
-    "A 44-photo gallery and a PDF catalog",
-    "Photos, hero film and catalog served from Bunny CDN, with each page loading only the scripts and styles it uses",
+    { icon: "code", title: "A rebuilt site", body: "edificiocmi.com in PHP 8.2 and Bootstrap 5, with clean URLs and redirects from the old addresses" },
+    { icon: "building", title: "Project pages", body: "A page for each featured job, from one template" },
+    { icon: "book", title: "Gallery and catalog", body: "A 44-photo gallery and a PDF catalog" },
+    { icon: "bolt", title: "Fast media", body: "Photos, hero film and catalog served from Bunny CDN, with each page loading only the scripts and styles it uses" },
   ],
   outcomes: [
     { text: "57 of the home page's 59 images load only as visitors scroll", selfReported: false },
     { text: "Live, with ongoing IT partner support (as of March 2026)", selfReported: false },
   ],
   card: { fact: "57 of 59 home-page images load only as you scroll", image: cover },
+  screens: { phone },
   media: {
     cover,
     gallery: [
@@ -82,4 +90,4 @@ export const edificioConstruction = {
   },
   attribution:
     "Delivered by PixelKrafts, with ongoing IT partner support. Built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
-} as const satisfies CaseStudy;
+} as const satisfies WorkCase;
