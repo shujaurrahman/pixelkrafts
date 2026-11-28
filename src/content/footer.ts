@@ -2,7 +2,7 @@ import { navigation, type NavMenu } from "@/content/navigation";
 import { company } from "@/content/site";
 import type { Cta } from "@/content/types";
 
-const [products, services, solutions] = navigation.menus;
+const [products, services, solutions, work, companyMenu] = navigation.menus;
 
 // A menu's links as one footer column, without the icons and descriptions.
 const column = (title: string, menu: NavMenu, take?: (heading: string) => boolean): FooterColumn => ({
@@ -31,8 +31,8 @@ export const footer = {
     {
       title: "Company",
       links: [
-        ...navigation.company.groups.flatMap((group) => group.items.map(({ label, href }) => ({ label, href }))),
-        navigation.work,
+        ...companyMenu.groups.flatMap((group) => group.items.map(({ label, href }) => ({ label, href }))),
+        { label: work.label, href: work.href },
         { label: "Contact", href: "/contact" },
       ],
     },

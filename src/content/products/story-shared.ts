@@ -17,7 +17,7 @@ export const productStory = {
   // The words around the product's own screen in the hero.
   workspace: { badge: "SW", name: "Sample workspace", search: "Search", sources: "Sources" },
   problem: { eyebrow: "The problem" },
-  sees: { eyebrow: "The solution" },
+  sees: { eyebrow: "The solution", screenLabel: "Illustrative screen" },
   blocks: { eyebrow: "Building blocks" },
   watch: {
     eyebrow: "See it work",
@@ -92,6 +92,7 @@ export const productStory = {
   },
   faq: { eyebrow: "FAQ", heading: "Short questions. Plain answers." },
   promise: { label: "Our promise" },
+  related: { label: "Goes well with" },
   // The small marks in the run-it illustrations: generic, never another company's logo.
   runIcons: { care: "shield", grow: "repeat", handover: "key", team: "users" } as const satisfies Record<string, IconName>,
 } as const;

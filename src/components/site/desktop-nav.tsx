@@ -1,14 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { navigation } from "@/content/navigation";
 import { cx } from "@/lib/cx";
 import { NavPanel } from "./nav-panel";
 
-const menus = [...navigation.menus, navigation.company];
-// Company sits after Work, so Work is drawn before the last menu.
-const workIndex = navigation.menus.length;
+const menus = navigation.menus;
 
 const triggerClass =
   "inline-flex h-10 items-center gap-1.5 rounded-sm px-3 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-panel aria-expanded:bg-panel";
@@ -102,19 +99,7 @@ export function DesktopNav() {
       }}
     >
       <ul className="flex items-center gap-0.5">
-        {menus.slice(0, workIndex).map((_, index) => trigger(index))}
-        <li>
-          <Link
-            href={navigation.work.href}
-            className={triggerClass}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") hoverTo(null, 0);
-            }}
-          >
-            {navigation.work.label}
-          </Link>
-        </li>
-        {trigger(workIndex)}
+        {menus.map((_, index) => trigger(index))}
       </ul>
 
       {menus.map((menu, index) => (

@@ -56,12 +56,6 @@ export function MobileNav() {
             {navigation.menus.map((menu) => (
               <MenuAccordion key={menu.label} menu={menu} />
             ))}
-            <li>
-              <Link href={navigation.work.href} className="flex min-h-15 items-center font-display text-title">
-                {navigation.work.label}
-              </Link>
-            </li>
-            <MenuAccordion menu={navigation.company} />
           </ul>
 
           <ButtonLink href={navigation.cta.href} fullWidth className="mt-8">
@@ -110,14 +104,6 @@ function MenuAccordion({ menu }: { menu: NavMenu }) {
                 {group.items.map((item) => (
                   <li key={item.href}>
                     <SmartLink href={item.href} className="flex min-h-11 items-center gap-3 py-1.5">
-                      {item.icon ? (
-                        <span
-                          aria-hidden="true"
-                          className="grid size-8 shrink-0 place-items-center rounded-sm border border-line text-[1.0625rem]"
-                        >
-                          <Icon name={item.icon} />
-                        </span>
-                      ) : null}
                       <span className="font-medium">{item.label}</span>
                       {item.badge ? (
                         <span className="rounded-pill bg-brand px-1.5 py-0.5 font-mono text-[0.625rem] leading-none text-paper uppercase">
@@ -130,12 +116,17 @@ function MenuAccordion({ menu }: { menu: NavMenu }) {
               </ul>
             </div>
           ))}
-          <SmartLink
-            href={menu.intro.link.href}
-            className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-brand"
-          >
-            {menu.intro.link.label} <span aria-hidden="true">→</span>
-          </SmartLink>
+          {menu.groups.map((group) =>
+            group.all ? (
+              <SmartLink
+                key={group.heading}
+                href={group.all.href}
+                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-small font-medium text-brand"
+              >
+                {group.all.label} <span aria-hidden="true">→</span>
+              </SmartLink>
+            ) : null,
+          )}
         </div>
       </details>
     </li>
