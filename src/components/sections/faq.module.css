@@ -1,0 +1,31 @@
+/* Answers open and close by height where the browser can animate to auto;
+   elsewhere they simply appear. */
+@supports (interpolate-size: allow-keywords) {
+  .list {
+    interpolate-size: allow-keywords;
+  }
+
+  .list details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 320ms var(--ease-out),
+      content-visibility 320ms allow-discrete;
+  }
+
+  .list details[open]::details-content {
+    block-size: auto;
+  }
+
+  /* The closing transition keeps the answer focusable for 320ms; hiding its
+     links at once sends Tab on to the next question. */
+  .list details:not([open]) :is(a, button) {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list details::details-content {
+    transition: none;
+  }
+}

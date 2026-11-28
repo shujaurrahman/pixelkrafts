@@ -1,0 +1,31 @@
+/* A faint grid on the cover that echoes the page grid. It fades out away from
+   the top right, behind the outline, so the topic sits on clean colour, and it
+   brightens while the card is hovered. */
+.cover {
+  isolation: isolate;
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(var(--tone-wash) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tone-wash) 1px, transparent 1px);
+  background-position: -1px -1px;
+  background-size: 2rem 2rem;
+  mask-image: radial-gradient(120% 110% at 100% 0%, black 15%, transparent 70%);
+  opacity: 0.7;
+}
+
+.card:hover .cover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover::before {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+}

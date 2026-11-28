@@ -1,0 +1,212 @@
+/* Every case's picture sits in the same 16:10 well, on the same violet wash and dot
+   field. Sizes inside are container units, so a frame keeps its proportions from a
+   300 px card to a 760 px feature. */
+.well {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 1px 1px, rgb(106 47 240 / 0.22) 0.9px, transparent 1.4px);
+  background-size: max(9px, 2.5cqw) max(9px, 2.5cqw);
+  mask-image: radial-gradient(110% 90% at 50% 0%, black 25%, transparent 80%);
+}
+
+/* A browser window, cut off by the foot of the well. The chrome is drawn a little larger
+   than life, so the address stays readable on a small card. */
+.browser {
+  position: absolute;
+  inset-inline: 8%;
+  top: 9.5%;
+  bottom: -5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: clamp(8px, 2.35cqw, 12.5px);
+  border-radius: 0.8em 0.8em 0 0;
+  background: var(--color-paper);
+  box-shadow:
+    0 0 0 1px rgb(31 32 34 / 0.07),
+    0 1.8em 3.4em -1.6em rgb(59 20 145 / 0.42),
+    0 0.3em 0.8em -0.3em rgb(31 32 34 / 0.12);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 2.5em;
+  padding-inline: 0.95em;
+  border-bottom: 1px solid var(--color-line-soft);
+  background: #fbfaff;
+}
+
+.lights {
+  display: flex;
+  gap: 0.42em;
+}
+
+.lights span {
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 9999px;
+  background: var(--color-line-strong);
+}
+
+.address {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  max-width: 62%;
+  height: 1.65em;
+  padding-inline: 1em;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: #f1edfa;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 1.04em;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.address span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.address svg {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  color: var(--color-brand);
+}
+
+.screen {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: var(--color-panel);
+}
+
+/* Two phones side by side, the second a step lower, both running off the foot. */
+.phone {
+  position: absolute;
+  width: 24.5%;
+  aspect-ratio: 9 / 19.5;
+  padding: 0.75cqw;
+  border-radius: 3.7cqw;
+  background: #1b1a1f;
+  box-shadow:
+    0 0 0 1px rgb(31 32 34 / 0.2),
+    0 4cqw 7cqw -3.5cqw rgb(59 20 145 / 0.5);
+}
+
+.phoneA {
+  top: 8%;
+  left: 24%;
+}
+
+.phoneB {
+  top: 19%;
+  left: 51.5%;
+}
+
+.phoneScreen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3cqw;
+  background: var(--color-paper);
+}
+
+/* The camera island, over the screen's own status bar. */
+.phoneScreen::after {
+  position: absolute;
+  top: 0.9cqw;
+  left: 50%;
+  width: 6.5cqw;
+  height: 1.7cqw;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: #1b1a1f;
+  content: "";
+}
+
+/* The card is the hover target, so the picture moves wherever the pointer is on it, and
+   when its link has keyboard focus. */
+.browser,
+.phone {
+  transition:
+    translate var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .browser {
+    translate: 0 -3.5%;
+  }
+
+  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .phoneA {
+    translate: 0 -4%;
+  }
+
+  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .phoneB {
+    translate: 0 -6.5%;
+  }
+}
+
+/* The empty window on the grid's last tile: drawn in dashes, waiting for a site. */
+.draft {
+  border: 1px dashed rgb(106 47 240 / 0.45);
+  border-bottom: 0;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: none;
+}
+
+.draft .bar {
+  border-bottom-style: dashed;
+  border-bottom-color: rgb(106 47 240 / 0.3);
+  background: transparent;
+}
+
+.draft .screen {
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  width: 4.6em;
+  height: 4.6em;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  color: var(--color-paper);
+  box-shadow: 0 1.2em 2.4em -1em rgb(106 47 240 / 0.7);
+  translate: 0 -0.8em;
+  transition: scale var(--duration-slow) var(--ease-out);
+}
+
+.plus svg {
+  width: 1.9em;
+  height: 1.9em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .plus {
+    scale: 1.08;
+  }
+}

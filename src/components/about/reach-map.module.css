@@ -1,0 +1,437 @@
+/* The About map. At rest every line is drawn and every country lit, which is
+   what reduced motion, no script and a finished demo show. While it plays the
+   office pulses, a line draws out to each city, the city's pin and label pop
+   in as its country lights, and then a spark runs along each line in turn and
+   rings the city it reaches. */
+
+.figure {
+  /* SVG user units per CSS pixel at each width, so lines and dots keep a
+     steady size in pixels as the map scales. */
+  --px: 0.55;
+  --dot: 1;
+  --land: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  --lit: color-mix(in srgb, var(--color-brand-vivid) 70%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+  padding: 14px 12px 14px;
+}
+
+@media (width >= 47.5rem) {
+  .figure {
+    --px: 0.28;
+    --dot: 1.8;
+    padding: 22px 22px 18px;
+  }
+}
+
+@media (width >= 67.5rem) {
+  .figure {
+    --px: 0.18;
+    --dot: 2.4;
+    padding: 30px 32px 24px;
+  }
+}
+
+@media (width >= 90rem) {
+  .figure {
+    --px: 0.145;
+    --dot: 2.7;
+  }
+}
+
+.canvas,
+.stage {
+  position: relative;
+}
+
+.map {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* One dot every unit along each run of land. */
+.land,
+.country {
+  fill: none;
+  stroke-width: calc(var(--dot) * var(--px));
+  stroke-linecap: round;
+  stroke-dasharray: 0 1;
+}
+
+.land {
+  stroke: var(--land);
+}
+
+.country {
+  stroke: var(--lit);
+}
+
+.arc,
+.spark {
+  fill: none;
+  stroke: var(--color-brand-vivid);
+  stroke-linecap: round;
+}
+
+.arc {
+  stroke-opacity: 0.55;
+  stroke-width: calc(1.25 * var(--px));
+  stroke-dasharray: 1 1;
+}
+
+.spark {
+  stroke-width: calc(3.5 * var(--px));
+  stroke-dasharray: 0.07 2;
+  stroke-dashoffset: 0.07;
+  opacity: 0;
+}
+
+.glow {
+  position: absolute;
+  z-index: -1;
+  width: 38%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(123 47 247 / 0.17),
+    rgb(123 47 247 / 0.06) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-paper);
+}
+
+/* The ring a spark sets off when it lands, and the office's pulse. */
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1.5px solid var(--color-brand-vivid);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.office {
+  width: 13px;
+  height: 13px;
+  margin: -6.5px 0 0 -6.5px;
+  background: var(--color-brand-vivid);
+  box-shadow:
+    0 0 0 3px var(--color-paper),
+    0 6px 14px -2px rgb(123 47 247 / 0.55);
+}
+
+.office::after {
+  inset: -9px;
+}
+
+/* Labels: a wrapping list under the map on phones, pinned beside each city from 760px. */
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  padding: 4px 11px 4px 9px;
+  font-size: var(--text-caption);
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: var(--shadow-lift);
+}
+
+/* The pin, repeated in the label on phones, where the label is not beside it. */
+.chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+.city {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.note {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.label[data-kind="office"] .chip {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+}
+
+.label[data-kind="office"] .chip::before {
+  background: var(--color-paper);
+}
+
+.label[data-kind="office"] .city,
+.label[data-kind="office"] .note {
+  color: var(--color-paper);
+}
+
+.label[data-kind="office"] .note {
+  opacity: 0.8;
+}
+
+@media (width >= 47.5rem) {
+  .labels {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .label {
+    position: absolute;
+  }
+
+  .chip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    translate: 16px -50%;
+  }
+
+  .chip::before {
+    display: none;
+  }
+
+  .label[data-side="left"] .chip {
+    translate: calc(-100% - 16px) -50%;
+  }
+
+  .label[data-side="below"] .chip {
+    translate: -50% 14px;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-top: 14px;
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+}
+
+@media (width >= 47.5rem) {
+  .legend {
+    justify-content: flex-start;
+    margin-top: 18px;
+  }
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keyOffice {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-brand-vivid);
+  box-shadow:
+    0 0 0 2px var(--color-paper),
+    0 0 0 3px rgb(123 47 247 / 0.35);
+}
+
+/* Three by two lit dots. */
+.keyCountry {
+  width: 14px;
+  height: 9px;
+  background: radial-gradient(circle, var(--lit) 1.4px, transparent 1.6px) 0 0 / 5px 4.5px;
+}
+
+/* Playing. Declared for paused too, so a map scrolled away part-way holds its
+   place rather than starting over. */
+:global([data-play="running"]) .arc,
+:global([data-play="paused"]) .arc {
+  animation: draw 1.4s var(--ease-out) calc(0.3s + var(--i) * 0.22s) both;
+}
+
+:global([data-play="running"]) .spark,
+:global([data-play="paused"]) .spark {
+  animation: spark 4.4s linear calc(2.4s + var(--i) * 1.1s) infinite;
+}
+
+:global([data-play="running"]) .country,
+:global([data-play="paused"]) .country {
+  animation: light 0.9s var(--ease-out) var(--at) both;
+}
+
+:global([data-play="running"]) .pin:not(.office),
+:global([data-play="paused"]) .pin:not(.office) {
+  animation: pop 0.55s var(--ease-out) var(--at) both;
+}
+
+:global([data-play="running"]) .pin:not(.office)::after,
+:global([data-play="paused"]) .pin:not(.office)::after {
+  animation: ring 4.4s var(--ease-out) calc(2.4s + var(--i) * 1.1s) infinite;
+}
+
+:global([data-play="running"]) .office::after,
+:global([data-play="paused"]) .office::after {
+  animation: halo 2.4s var(--ease-out) infinite;
+}
+
+:global([data-play="running"]) .label,
+:global([data-play="paused"]) .label {
+  animation: label 0.5s var(--ease-out) var(--at) both;
+}
+
+:global([data-play="running"]) .glow,
+:global([data-play="paused"]) .glow {
+  animation: breathe 4.8s var(--ease-in-out) infinite alternate;
+}
+
+/* Before it first plays, with script and motion allowed: only the map, the office and India show. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :global([data-play="idle"]) .arc {
+    stroke-dashoffset: 1;
+  }
+
+  :global([data-play="idle"]) .pin:not(.office) {
+    scale: 0;
+  }
+
+  :global([data-play="idle"]) .label {
+    opacity: 0;
+  }
+
+  :global([data-play="idle"]) .country {
+    stroke: var(--land);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Out along the line in the first 46%, then gone until the next turn. */
+@keyframes spark {
+  0% {
+    stroke-dashoffset: 0.07;
+    opacity: 0;
+  }
+  4%,
+  40% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+@keyframes ring {
+  0%,
+  42% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  46% {
+    opacity: 0.9;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+@keyframes halo {
+  from {
+    opacity: 0.7;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+@keyframes light {
+  from {
+    stroke: var(--land);
+  }
+  to {
+    stroke: var(--lit);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0;
+  }
+  60% {
+    scale: 1.35;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes label {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.75;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1.06;
+  }
+}

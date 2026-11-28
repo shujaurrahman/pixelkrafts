@@ -1,0 +1,55 @@
+import { ctas } from "@/content/global";
+import type { Hero, PageMeta } from "@/content/types";
+
+export const productsHub = {
+  meta: {
+    title: "Products: ready-made AI systems, set up for your business",
+    description:
+      "WhatsApp Agent, Lead Desk, Business OS, Store Engine and Team Assistant: systems we have already built and run for clients, set up for you in weeks.",
+  },
+  hero: {
+    breadcrumb: [
+      { label: "Home", href: "/" },
+      { label: "Products", href: "/products" },
+    ],
+    eyebrow: "Products",
+    eyebrowDetail: "Five ready-made systems",
+    heading: "Tools we already built.",
+    accent: "Set up for your business.",
+    lede: "Each product started as a real system for a real client. We set it up with your data, your brand and your rules, so you skip months of building from scratch.",
+    cta: ctas.primary,
+    secondaryCta: ctas.call,
+  },
+  list: {
+    eyebrow: "The products",
+    heading: "Pick the problem you want gone",
+    lede: "Every product works alone, and they work even better together.",
+  },
+  compare: {
+    eyebrow: "Product or service?",
+    heading: "Two ways to work with us",
+    items: [
+      {
+        title: "A product",
+        body: "Something we have built and run before. We set it up for you, so it is faster and costs less. Best when your problem looks like one on this page.",
+        points: ["Live in weeks, not months", "Proven in real businesses", "Shaped to your brand and rules"],
+        link: { label: "You are on the right page", href: "/products" },
+      },
+      {
+        title: "A service",
+        body: "Something we build from scratch, just for you. Best when your problem is unusual, or you need a website, app or system that does not exist yet.",
+        points: ["Built around how you work", "AI, web, mobile and software", "Shipped one piece at a time"],
+        link: { label: "See our services", href: "/services" },
+      },
+    ],
+  },
+} as const satisfies {
+  meta: PageMeta;
+  hero: Hero;
+  list: { eyebrow: string; heading: string; lede: string };
+  compare: {
+    eyebrow: string;
+    heading: string;
+    items: readonly { title: string; body: string; points: readonly string[]; link: { label: string; href: "/products" | "/services" } }[];
+  };
+};

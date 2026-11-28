@@ -1,0 +1,183 @@
+/* The AI search band. The demo's step line, and the small loops in the
+   service cards. Every loop runs only while its PlayGate runs; otherwise the
+   card shows its finished state, which is also what reduced motion sees. */
+
+.progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-brand-bright);
+  transform-origin: 0 50%;
+  animation: progress 4s linear forwards;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.shimmer {
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* The service cards' loops: 6.4s each, staggered by inline delays. */
+
+:global([data-play="running"]) .pop {
+  animation: pop 6.4s var(--ease-out) infinite both;
+}
+
+:global([data-play="running"]) .grow {
+  animation: grow 6.4s var(--ease-out) infinite both;
+}
+
+:global([data-play="running"]) .rise {
+  animation: rise 6.4s var(--ease-out) infinite both;
+}
+
+:global([data-play="running"]) .before {
+  animation: before 6.4s var(--ease-out) infinite both;
+}
+
+:global([data-play="running"]) .after {
+  animation: after 6.4s var(--ease-out) infinite both;
+}
+
+:global([data-play="running"]) .draw {
+  animation: draw 6.4s var(--ease-in-out) infinite both;
+}
+
+:global([data-play="running"]) .caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+.grow {
+  transform-origin: 0 50%;
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  7%,
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes grow {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  22%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  8%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+/* A status that reads "Out of date", then turns to "Fixed". */
+@keyframes before {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  36%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes after {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  36%,
+  96% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The tracking line draws, holds, then fades for the next month. */
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  45%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    display: none;
+  }
+
+  .shimmer {
+    animation: none;
+  }
+}

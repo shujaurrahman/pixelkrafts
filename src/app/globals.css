@@ -1,27 +1,450 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-/* 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+
+/* Design tokens. Each name becomes Tailwind utilities: --color-panel gives
+   bg-panel, --text-display gives text-display, --radius-card gives rounded-card.
+   The palette is warm neutrals with one electric violet, used sparingly. */
+@theme {
+  /* Electric violet for text and fills: white on it is 6.4:1. */
+  --color-brand: #6a2ff0;
+  /* Hover for brand fills on light surfaces. */
+  --color-brand-hover: #5520d0;
+  /* The vivid violet for display type, dots, rules and illustrations (5.8:1). */
+  --color-brand-vivid: #7b2ff7;
+  /* Violet for text on ink: 6:1. */
+  --color-brand-bright: #a78bfa;
+  /* A light lilac for gradients and illustrations only. */
+  --color-ember: #b794ff;
+  /* The deep end of brand gradients. */
+  --color-brand-deep: #3b1491;
+  /* Pale violet fills: chips, highlights and message bubbles in example screens. */
+  --color-brand-soft: #efe9ff;
+
+  --color-ink: #1f2022;
+  /* The logo symbol. */
+  --color-black: #0a0a0a;
+  --color-paper: #ffffff;
+  /* Section backgrounds, one and two steps off white. */
+  --color-panel: #fafaf9;
+  --color-panel-2: #f1f0ee;
+  /* Paragraph text: 9.1:1 on white. */
+  --color-graphite: #4a4744;
+  /* Secondary text and meta labels: 5.7:1 on white, 5.4:1 on panel. */
+  --color-slate: #6b675f;
+  /* Decorative only (icons, rules): 3.6:1. */
+  --color-faint: #8a857c;
+
+  --color-line: #e3e1de;
+  --color-line-soft: #eeedea;
+  --color-line-strong: #c9c7c2;
+  /* A faint ink wash that works on white and on panel alike. */
+  --color-tint: rgb(31 32 34 / 0.035);
+  /* The hero's dot field. */
+  --color-grid: #d6d3ce;
+  /* Done ticks in example screens: the deep brand violet, so screens stay on brand. */
+  --color-ok: #5a1fd1;
+
+  /* On ink panels. */
+  --color-on-ink-muted: rgb(250 250 249 / 0.66);
+  --color-on-ink-line: rgb(250 250 249 / 0.14);
+  --color-on-ink-line-soft: rgb(250 250 249 / 0.08);
+  --color-on-ink-tint: rgb(250 250 249 / 0.05);
+
+  /* On brand violet. Small text never goes below 0.9 opacity. */
+  --color-on-brand-muted: rgb(255 255 255 / 0.9);
+  --color-on-brand-line: rgb(255 255 255 / 0.3);
+  --color-on-brand-tint: rgb(255 255 255 / 0.12);
+
+  /* IBM Plex Mono (layout.tsx sets the variable on <html>): eyebrows,
+     metadata labels, chips, step numbers and console text. */
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Type scale. Headings are Space Grotesk at regular weight with tight
+     tracking; body text is Instrument Sans. */
+  --text-hero: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 400;
+  --text-page: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --text-page--line-height: 1.05;
+  --text-page--letter-spacing: -0.03em;
+  --text-page--font-weight: 400;
+  /* Company figures, as large as Antino's: 44px to 61px. */
+  --text-stat: clamp(2.75rem, 1.95rem + 2.5vw, 3.8rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.03em;
+  --text-stat--font-weight: 400;
+  --text-display: clamp(2rem, 1.55rem + 1.8vw, 3rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 400;
+  --text-metric: clamp(2.75rem, 2rem + 2.6vw, 3.875rem);
+  --text-metric--line-height: 1;
+  --text-metric--letter-spacing: -0.03em;
+  --text-metric--font-weight: 400;
+  --text-heading: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 400;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.27;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 400;
+  --text-lede: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  --text-lede--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.12em;
+  --text-eyebrow--font-weight: 500;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1;
+  --text-micro--letter-spacing: 0.1em;
+  --text-micro--font-weight: 500;
+
+  --tracking-display: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-wordmark: 0.14em;
+  --tracking-tag: 0.12em;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+
+  /* Layout spaces, on top of the 4px spacing scale. */
+  --spacing-gutter: clamp(1.25rem, 4.2vw, 3.75rem);
+  --spacing-section: clamp(4rem, 2.6rem + 5.6vw, 7.5rem);
+  --spacing-section-tight: clamp(3rem, 2.4rem + 2.4vw, 4.5rem);
+  --spacing-head: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --spacing-card: 1.5rem;
+  --spacing-hit: 2.75rem;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-card: 4px;
+  --radius-nav: 4px;
+  --radius-panel: 6px;
+  --radius-pill: 9999px;
+
+  --shadow-lift: 0 6px 16px -8px rgb(31 32 34 / 0.16), 0 1px 3px rgb(31 32 34 / 0.05);
+  --shadow-card: 0 1px 2px rgb(31 32 34 / 0.04), 0 18px 40px -24px rgb(31 32 34 / 0.22);
+  --shadow-panel: 0 30px 60px -30px rgb(31 32 34 / 0.35);
+  --shadow-float: 0 16px 32px -16px rgb(31 32 34 / 0.3);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --container-site: 82.5rem;
+  --container-copy: 48.75rem;
+  --container-prose: 42rem;
+
+  --breakpoint-sm: 37.5rem;
+  --breakpoint-md: 47.5rem;
+  --breakpoint-nav: 64rem;
+  --breakpoint-lg: 67.5rem;
+  --breakpoint-xl: 80rem;
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-dash: dash 1.6s linear infinite;
+  --animate-ring: ring 2.6s ease-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+  @keyframes ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      transform: scale(3.4);
+      opacity: 0;
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(123 47 247 / 0.45);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 7px rgb(123 47 247 / 0);
+    }
+  }
 }
 
-@media (prefers-color-scheme: dark) {
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+
+  /* Colours that follow the surface. A tone-* utility (or Section's tone)
+     sets them, so text-muted, text-accent, border-divider and bg-wash read
+     right on white, ink and brand alike. */
+  --color-muted: var(--tone-muted);
+  --color-copy: var(--tone-copy);
+  --color-accent: var(--tone-accent);
+  --color-divider: var(--tone-divider);
+  --color-wash: var(--tone-wash);
+}
+
+/* Surfaces. tone-page is transparent; the others paint their own background.
+   Each sets the text colour and the tone colours above, plus the focus ring
+   and the primary button's fill (--tone-fill, its text --tone-on-fill, and
+   --tone-hover). */
+@utility tone-page {
+  --tone-muted: var(--color-slate);
+  --tone-copy: var(--color-graphite);
+  --tone-accent: var(--color-brand);
+  --tone-divider: var(--color-line);
+  --tone-wash: var(--color-tint);
+  --tone-focus: var(--color-brand);
+  --tone-fill: var(--color-brand);
+  --tone-on-fill: var(--color-paper);
+  --tone-hover: var(--color-brand-hover);
+  color: var(--color-ink);
+}
+
+@utility tone-paper {
+  @apply tone-page;
+  background-color: var(--color-paper);
+}
+
+@utility tone-tint {
+  @apply tone-page;
+  background-color: var(--color-panel);
+}
+
+@utility tone-ink {
+  --tone-muted: var(--color-on-ink-muted);
+  --tone-copy: rgb(250 250 249 / 0.78);
+  --tone-accent: var(--color-brand-bright);
+  --tone-divider: var(--color-on-ink-line);
+  --tone-wash: var(--color-on-ink-tint);
+  --tone-focus: var(--color-paper);
+  --tone-fill: var(--color-brand);
+  --tone-on-fill: var(--color-paper);
+  --tone-hover: var(--color-brand-hover);
+  background-color: var(--color-ink);
+  color: var(--color-panel);
+}
+
+@utility tone-brand {
+  --tone-muted: var(--color-on-brand-muted);
+  --tone-copy: var(--color-on-brand-muted);
+  --tone-accent: var(--color-paper);
+  --tone-divider: var(--color-on-brand-line);
+  --tone-wash: var(--color-on-brand-tint);
+  --tone-focus: var(--color-paper);
+  --tone-fill: var(--color-paper);
+  --tone-on-fill: var(--color-brand);
+  --tone-hover: var(--color-ink);
+  background-color: var(--color-brand);
+  color: var(--color-paper);
+}
+
+/* A raised card on ink: a faint white fill and a hairline border. */
+@utility ink-raised {
+  border: 1px solid var(--color-on-ink-line);
+  border-radius: var(--radius-panel);
+  background-color: rgb(255 255 255 / 0.03);
+}
+
+/* Faint white lines behind ink content; fade it out with the mask-* utilities. */
+@utility ink-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-position: calc(50% - 32px) 0;
+  background-size: 64px 64px;
+}
+
+/* A still dot grid, the same 20px grid the moving DotField draws, so the
+   two line up. Fade it with the mask-* utilities. */
+@utility dot-grid {
+  background-image: radial-gradient(circle, rgb(31 32 34 / 0.16) 1px, transparent 1.3px);
+  background-size: 20px 20px;
+  background-position: center top;
+}
+
+/* A soft violet lift (on ink) for a decorative, absolutely positioned element. */
+@utility brand-glow {
+  background-image: radial-gradient(closest-side, rgb(123 47 247 / 0.28), transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* The soft wash behind hero art and product screens: violet on the left,
+   periwinkle on the right, lilac underneath. */
+@utility wash-panel {
+  background-color: #f6f5f8;
+  background-image:
+    radial-gradient(55% 75% at 0% 35%, rgb(150 110 255 / 0.26), transparent 70%),
+    radial-gradient(45% 70% at 100% 15%, rgb(170 190 255 / 0.4), transparent 70%),
+    radial-gradient(55% 60% at 65% 100%, rgb(215 180 255 / 0.4), transparent 72%);
+}
+
+/* The violet corner wash on the product showcase panel. */
+@utility wash-corner {
+  background-color: var(--color-panel-2);
+  background-image:
+    radial-gradient(60% 55% at 100% 0%, rgb(140 95 255 / 0.32), transparent 70%),
+    radial-gradient(40% 50% at 70% 100%, rgb(200 170 255 / 0.3), transparent 75%);
+}
+
+/* The small violet dot before an eyebrow or a live label. */
+@utility signal-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--color-brand-vivid);
+}
+
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* White is the default tone. */
+    --tone-muted: var(--color-slate);
+    --tone-copy: var(--color-graphite);
+    --tone-accent: var(--color-brand);
+    --tone-divider: var(--color-line);
+    --tone-wash: var(--color-tint);
+    --tone-focus: var(--color-brand);
+    --tone-fill: var(--color-brand);
+    --tone-on-fill: var(--color-paper);
+    --tone-hover: var(--color-brand-hover);
+
+    /* Motion timing: use as duration-(--duration-base). */
+    --duration-fast: 180ms;
+    --duration-base: 320ms;
+    --duration-slow: 600ms;
+    --duration-reveal: 800ms;
+
+    /* The sticky header, which sits in the page flow. */
+    --header-h: 4.5rem;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  @media (width < 64rem) {
+    :root {
+      --header-h: 4rem;
+    }
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper font-sans text-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  b,
+  strong {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-vivid);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tone-focus);
+    outline-offset: 2px;
+  }
+
+  [data-reveal] {
+    transition-property: opacity, translate;
+    transition-duration: var(--duration-reveal);
+    transition-timing-function: var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-reveal="hidden"] {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+
+  /* Reduced motion: transitions and one-off animations finish at once. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* PlayGate: nothing inside a demo animates unless it is running. Important,
+     so it also holds a demo's own CSS-module animation in place. */
+  [data-play]:not([data-play="running"]),
+  [data-play]:not([data-play="running"]) *,
+  [data-play]:not([data-play="running"]) ::before,
+  [data-play]:not([data-play="running"]) ::after {
+    animation-play-state: paused !important;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* play-running: utilities that animate only while the nearest PlayGate runs. */
+@custom-variant play-running (&:where([data-play="running"], [data-play="running"] *));
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
-} */
+}

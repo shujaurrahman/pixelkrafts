@@ -1,0 +1,157 @@
+/* The moving band of what a product keeps track of, after Antino's memory
+   stage: two rows of cards drifting opposite ways past the mark, faded at
+   both edges. At rest, the rows hold still where they start. */
+
+.stage {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background-color: var(--color-paper);
+}
+
+.row {
+  position: absolute;
+  inset-inline: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.top {
+  top: 46px;
+}
+
+.bottom {
+  top: 168px;
+}
+
+/* Each card carries its own end margin, so two copies of a row are exactly
+   twice one copy and the loop at -50% has no seam. */
+.track {
+  display: flex;
+  width: max-content;
+}
+
+[data-play="running"] .track {
+  animation: mem-go 46s linear infinite;
+}
+
+[data-play="running"] .bottom .track {
+  animation-duration: 58s;
+  animation-direction: reverse;
+}
+
+@keyframes mem-go {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-width: 12rem;
+  margin: 3px 14px 6px 0;
+  padding: 11px 16px 11px 11px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background-color: var(--color-panel);
+  white-space: nowrap;
+}
+
+.icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background-color: var(--color-paper);
+  color: var(--color-slate);
+}
+
+.lit {
+  border-color: var(--color-brand);
+  background-color: var(--color-paper);
+  box-shadow: 0 14px 30px rgb(106 47 240 / 0.14);
+  transform: translateY(-2px);
+}
+
+.lit .icon {
+  border-color: rgb(106 47 240 / 0.22);
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+/* The mark in a black circle between the rows, with a violet ring going out from it. */
+.hub {
+  position: absolute;
+  top: 136px;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--color-black);
+  box-shadow: 0 12px 28px rgb(31 32 34 / 0.28);
+  translate: -50% -50%;
+}
+
+.hub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--color-brand-vivid);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+[data-play="running"] .hub::before {
+  animation: hub-ring 2.6s ease-out infinite;
+}
+
+@keyframes hub-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@media (width >= 760px) {
+  .stage {
+    height: 310px;
+  }
+
+  .top {
+    top: 50px;
+  }
+
+  .bottom {
+    top: 196px;
+  }
+
+  .card {
+    min-width: 13.5rem;
+    margin-inline-end: 16px;
+    padding: 12px 18px 12px 12px;
+  }
+
+  .icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hub {
+    top: 158px;
+    width: 64px;
+    height: 64px;
+  }
+}

@@ -1,0 +1,19 @@
+/* Without JavaScript the filters cannot work, so they stay out of the way and every case shows. */
+@media (scripting: none) {
+  .filters {
+    display: none;
+  }
+}
+
+/* A card that a filter brings back fades in. Nothing moves, so the grid never jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter var(--duration-base) var(--ease-out) both;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}

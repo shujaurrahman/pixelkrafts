@@ -1,0 +1,104 @@
+/* The hero stage, after Antino's: a pale panel with two soft colour washes
+   that drift against each other, under the plus grid and the globe. */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background-color: var(--color-panel);
+}
+
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -2;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.stage::before {
+  background:
+    radial-gradient(30% 38% at 30% 40%, rgb(123 47 247 / 0.2), transparent 70%),
+    radial-gradient(32% 40% at 70% 62%, rgb(183 148 255 / 0.3), transparent 70%);
+  animation: wash-a 9s ease-in-out infinite alternate;
+}
+
+.stage::after {
+  background:
+    radial-gradient(30% 38% at 62% 30%, rgb(110 150 255 / 0.2), transparent 72%),
+    radial-gradient(30% 36% at 38% 72%, rgb(215 180 255 / 0.32), transparent 72%);
+  animation: wash-b 12s ease-in-out infinite alternate;
+}
+
+@keyframes wash-a {
+  from {
+    transform: translate(-14%, -8%) rotate(-10deg);
+  }
+  to {
+    transform: translate(12%, 9%) rotate(14deg);
+  }
+}
+
+@keyframes wash-b {
+  from {
+    transform: translate(13%, 10%) rotate(12deg) scale(1.05);
+  }
+  to {
+    transform: translate(-12%, -9%) rotate(-12deg) scale(0.95);
+  }
+}
+
+/* The globe's label: hidden and shrunk until its point is picked, then it
+   rises over the point's stem. Script sets left and top to the point. */
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 16px)) scale(0.6);
+  transform-origin: 50% 130%;
+  transition:
+    opacity 0.28s var(--ease-out),
+    transform 0.38s var(--ease-out);
+}
+
+.tag::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand-vivid);
+}
+
+.tag[data-on] {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 16px)) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage::before,
+  .stage::after {
+    animation: none;
+  }
+
+  .tag {
+    transition: none;
+  }
+}

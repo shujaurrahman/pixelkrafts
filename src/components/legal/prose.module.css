@@ -1,0 +1,59 @@
+/* Long-form rhythm. Every block keeps the same space above it; headings take
+   more space above than below, so each one sits with the text it introduces. */
+.flow > * + * {
+  margin-block-start: 1.25em;
+}
+
+.flow > [data-heading="2"] {
+  margin-block-start: 2.75em;
+}
+
+.flow > [data-heading="3"] {
+  margin-block-start: 2em;
+}
+
+.flow > [data-heading] + * {
+  margin-block-start: 0.75em;
+}
+
+.flow > blockquote,
+.flow > blockquote + * {
+  margin-block-start: 2em;
+}
+
+.flow > :first-child {
+  margin-block-start: 0;
+}
+
+/* Lists keep their native markers, so screen readers still announce them as
+   lists: brand squares for bullets, slate tabular figures for steps. */
+.flow ul,
+.flow ol {
+  padding-inline-start: 1.5em;
+}
+
+.flow ul {
+  list-style-type: square;
+}
+
+.flow ol {
+  list-style-type: decimal;
+}
+
+.flow li {
+  padding-inline-start: 0.25em;
+}
+
+.flow li + li {
+  margin-block-start: 0.5em;
+}
+
+.flow ul > li::marker {
+  color: var(--color-brand);
+}
+
+.flow ol > li::marker {
+  color: var(--tone-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}

@@ -1,0 +1,38 @@
+/* The ground around the sphere, after Antino's hero: plus marks that fade
+   out from the globe, and one violet glow behind it that slowly breathes. */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.plus {
+  position: absolute;
+  inset: -14%;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M42 48h12M48 42v12' stroke='%231f2022' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 96px 96px;
+  mask-image: radial-gradient(closest-side, transparent 52%, #000 62%, transparent 100%);
+}
+
+.glow {
+  position: absolute;
+  inset: 16%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(123 47 247 / 0.18), rgb(183 148 255 / 0.1) 55%, transparent);
+  pointer-events: none;
+}
+
+[data-play="running"] .glow {
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    transform: scale(1.14);
+    opacity: 0.7;
+  }
+}

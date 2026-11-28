@@ -1,0 +1,170 @@
+/* Numbered steps joined by a hairline, marked as in the white-label phase list:
+   the first step filled in ink, the rest outlined. The line draws step by step
+   when the list scrolls into view; with reduced motion or without JavaScript it
+   is simply there. */
+
+.steps {
+  display: grid;
+  gap: 28px;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-left: 48px;
+}
+
+/* The connector from this step's marker down to the next one. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13.5px;
+  top: 34px;
+  bottom: -22px;
+  width: 1px;
+  background: var(--color-line-strong);
+  transform-origin: top;
+  transition: transform 320ms linear;
+  transition-delay: calc(var(--i, 0) * 240ms + 200ms);
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  color: var(--tone-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.step:first-child .marker {
+  background: var(--color-ink);
+  box-shadow: none;
+  color: var(--color-paper);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tone-accent);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Without a label the title sits level with its marker. */
+.head:not(:has(.label)) .title {
+  padding-top: 2px;
+}
+
+.body {
+  max-width: 62ch;
+  color: var(--tone-muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.signOff {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.signOff svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--tone-accent);
+}
+
+/* Two columns from tablet up: the title column fits the longest title (up to
+   15rem past the marker), so every description starts on the same line. */
+@media (width >= 760px) {
+  .steps {
+    grid-template-columns: fit-content(calc(15rem + 56px)) minmax(0, 1fr);
+    gap: 36px 40px;
+  }
+
+  .step {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: 40px;
+    padding-left: 56px;
+  }
+
+  .step:not(:last-child)::after {
+    bottom: -30px;
+  }
+
+  .body {
+    padding-top: 2px;
+  }
+}
+
+/* Up to six steps run left to right on wide screens, the line joining the markers. */
+@media (width >= 1080px) {
+  .across {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .across .step {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 46px 0 0;
+  }
+
+  .across .step:not(:last-child)::after {
+    left: 38px;
+    right: -18px;
+    top: 13.5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    transform-origin: left;
+  }
+
+  .across .head:not(:has(.label)) .title {
+    padding-top: 0;
+  }
+
+  .across .body {
+    padding-top: 0;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] .step::after {
+    transform: scaleY(0);
+  }
+
+  @media (width >= 1080px) {
+    [data-reveal="hidden"] .across .step::after {
+      transform: scaleX(0);
+    }
+  }
+}

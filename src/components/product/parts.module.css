@@ -1,0 +1,374 @@
+/* The parts of a product as a stack of plates, after Antino's Company Brain:
+   a white card with the plates seen from above at an angle on one side and
+   the list of parts on the other. The part in focus lifts and draws its art;
+   the plates above it fade, so it can be seen. */
+
+.card {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.iso {
+  position: relative;
+  display: grid;
+  min-height: 400px;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
+}
+
+.iso::before {
+  content: "";
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(123 47 247 / 0.13), transparent);
+  translate: -50% -50%;
+}
+
+.stack {
+  --lift: 40px;
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin-top: 40px;
+  transform: rotateX(60deg) rotate(-36deg) translateZ(-60px);
+  transform-style: preserve-3d;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 26px;
+  background-color: var(--color-paper);
+  transform: translateZ(calc(var(--i) * var(--lift)));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.9s var(--ease-out),
+    border-color 0.9s var(--ease-out),
+    box-shadow 0.9s var(--ease-out);
+}
+
+/* The plate's edge: a second sheet just under it. */
+.plate::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-line);
+  border-radius: inherit;
+  background-color: var(--color-panel);
+  transform: translateZ(-10px);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.28;
+  transition: opacity 0.9s var(--ease-out);
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font-size: 11px;
+  color: var(--color-slate);
+  white-space: nowrap;
+  transition: color 0.9s var(--ease-out);
+}
+
+.on {
+  border-color: var(--color-ink);
+  box-shadow: 0 40px 70px -30px rgb(106 47 240 / 0.45);
+  transform: translateZ(calc(var(--i) * var(--lift) + 12px));
+}
+
+.on .art {
+  opacity: 1;
+}
+
+.on .tag {
+  color: var(--color-brand);
+}
+
+.above {
+  opacity: 0.22;
+  transform: translateZ(calc(var(--i) * var(--lift) + 64px));
+}
+
+.below {
+  opacity: 0.9;
+}
+
+/* The plate in focus bobs gently while the demo plays. */
+[data-play="running"] .on {
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 0 10px;
+  }
+}
+
+/* The list of parts. The one in focus turns ink, with a violet bar that
+   fills while it is shown. */
+.parts {
+  align-self: center;
+  padding: 8px clamp(24px, 4vw, 56px) clamp(24px, 4vw, 48px);
+}
+
+.part {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-slate);
+  text-align: start;
+  cursor: pointer;
+  transition: color 0.4s var(--ease-out);
+}
+
+li:first-child > .part {
+  border-top: 0;
+}
+
+.part:hover,
+.part[aria-pressed="true"] {
+  color: var(--color-ink);
+}
+
+.part[aria-pressed="true"] .num {
+  color: var(--color-brand);
+}
+
+.bar {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background-color: var(--color-brand);
+  transform-origin: left;
+}
+
+[data-play="running"] .bar {
+  animation: fill 3.6s linear;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (width >= 760px) {
+  .iso {
+    min-height: 480px;
+  }
+
+  .stack {
+    --lift: 50px;
+    width: 270px;
+    height: 270px;
+    margin-top: 50px;
+    transform: rotateX(60deg) rotate(-36deg) translateZ(-80px);
+  }
+
+  .plate {
+    border-radius: 30px;
+  }
+
+  .tag {
+    top: 14px;
+    left: 18px;
+    font-size: 12px;
+  }
+}
+
+@media (width >= 1080px) {
+  .card {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .iso {
+    min-height: 600px;
+  }
+
+  .stack {
+    --lift: 58px;
+    width: 320px;
+    height: 320px;
+    margin-top: 60px;
+    transform: rotateX(60deg) rotate(-36deg) translateZ(-90px);
+  }
+
+  .plate {
+    border-radius: 32px;
+  }
+
+  .parts {
+    padding: clamp(28px, 4vw, 56px);
+  }
+
+  .part {
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    padding: 20px 0 22px;
+  }
+}
+
+/* Plate art: line drawings in ink with violet for what matters. At rest
+   every drawing is complete; while its plate is in focus and the demo plays,
+   it draws itself in. */
+.e {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 0;
+}
+
+.box {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+}
+
+.hot {
+  fill: var(--color-brand-soft);
+  stroke: var(--color-brand);
+  stroke-width: 1.5;
+}
+
+.ln {
+  fill: var(--color-line-strong);
+}
+
+.hotLn {
+  fill: var(--color-brand);
+  opacity: 0.55;
+}
+
+.sig {
+  fill: var(--color-brand-vivid);
+}
+
+.faint {
+  fill: none;
+  stroke: var(--color-line-strong);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 6;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+}
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-play="running"] .on .in {
+  animation: art-in 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 90ms);
+}
+
+[data-play="running"] .on .e {
+  animation: edge-draw 1.4s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 120ms);
+}
+
+[data-play="running"] .on .pop {
+  animation: node-pop 0.6s var(--ease-out) both;
+  animation-delay: calc(300ms + var(--d, 0) * 120ms);
+}
+
+[data-play="running"] .on .curve {
+  animation: curve-draw 2s var(--ease-out) both;
+  animation-delay: 0.2s;
+}
+
+[data-play="running"] .on .run {
+  animation: run 1.8s var(--ease-in-out) infinite;
+}
+
+[data-play="running"] .on .gate {
+  animation: gate-on 1.8s steps(1) infinite;
+}
+
+[data-play="running"] .on .type {
+  animation: type 1.2s ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * 160ms);
+}
+
+@keyframes art-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes edge-draw {
+  from {
+    stroke-dashoffset: 160;
+  }
+}
+
+@keyframes node-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes curve-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+@keyframes run {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--run));
+  }
+}
+
+@keyframes gate-on {
+  0% {
+    fill: var(--color-paper);
+  }
+  50% {
+    fill: var(--color-brand-soft);
+  }
+}
+
+@keyframes type {
+  50% {
+    opacity: 0.25;
+  }
+}

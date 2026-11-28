@@ -1,0 +1,106 @@
+/* The home process steps. While on screen, each step's violet line fills
+   across its rule in turn, the four hold together, then all fade and start
+   again. Otherwise each line is a short mark, which is also what reduced
+   motion sees. */
+
+.line {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  background: var(--color-brand);
+  transform-origin: 0 50%;
+}
+
+:global([data-play="running"]) .line {
+  width: 100%;
+  animation: 9s var(--ease-in-out) infinite both;
+}
+
+:global([data-play="running"]) .line[data-step="0"] {
+  animation-name: step0;
+}
+
+:global([data-play="running"]) .line[data-step="1"] {
+  animation-name: step1;
+}
+
+:global([data-play="running"]) .line[data-step="2"] {
+  animation-name: step2;
+}
+
+:global([data-play="running"]) .line[data-step="3"] {
+  animation-name: step3;
+}
+
+@keyframes step0 {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  15%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes step1 {
+  0%,
+  18% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  33%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes step2 {
+  0%,
+  36% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  51%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes step3 {
+  0%,
+  54% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  69%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}

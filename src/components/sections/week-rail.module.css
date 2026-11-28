@@ -1,0 +1,56 @@
+/* The week rail's progress line. It draws once, Day 0 to Day 7, while the
+   rail is on screen; each dot lights as the line reaches it. The component
+   sets every time as a share of --draw: --from and --span on each stop, and
+   --at on a dot that is not at the start of its stop. */
+
+.rail {
+  --draw: 1.2s;
+}
+
+.fill {
+  transform-origin: top;
+  animation: draw-y calc(var(--span) * var(--draw)) linear calc(var(--from) * var(--draw)) both;
+}
+
+.dot {
+  animation: light 0.32s var(--ease-out) calc(var(--at, var(--from)) * var(--draw)) both;
+}
+
+/* From 1280px the compact rail runs left to right. */
+@media (width >= 80rem) {
+  .across .fill {
+    transform-origin: left;
+    animation-name: draw-x;
+  }
+}
+
+@keyframes draw-y {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes draw-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes light {
+  from {
+    background-color: var(--tone-divider);
+    box-shadow: 0 0 0 0 transparent;
+    scale: 0.6;
+  }
+}
+
+/* Finished state: stopped, reduced motion, or no script. */
+.rail[data-play="done"] :is(.fill, .dot) {
+  animation-name: none;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .rail :is(.fill, .dot) {
+    animation-name: none;
+  }
+}

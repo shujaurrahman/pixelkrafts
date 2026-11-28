@@ -1,0 +1,73 @@
+# PixelKrafts
+
+> PixelKrafts (PixelKrafts Software Solutions) is an AI-native software company in India, serving businesses in India, the UAE, Canada and the US. We build AI agents, ready-made AI products, websites, mobile apps and custom software, and we help businesses get named in AI answers (AEO and GEO). Small projects are handed over in as little as 7 days; larger systems ship in weekly releases.
+
+PixelKrafts builds software and works on AI search visibility. We do not run advertising, social media or branding campaigns.
+
+## Products
+
+Ready-made systems, each first built for a real client, set up with a new client's data, brand and rules.
+
+- [WhatsApp Agent](https://pixelkrafts.in/products/whatsapp-agent): answers customers on WhatsApp, day and night, and sends them updates.
+- [Lead Desk](https://pixelkrafts.in/products/lead-desk): every enquiry from email, chat and calls in one list, typed in by AI.
+- [Business OS](https://pixelkrafts.in/products/business-os): quotes, orders, stock, invoices and payments in one system the whole team uses.
+- [Store Engine](https://pixelkrafts.in/products/store-engine): an online store with payments, shipping, reminders and an admin the client runs.
+- [Team Assistant](https://pixelkrafts.in/products/team-assistant): ask a company's records a question in plain words and get an answer with its source.
+- [All products](https://pixelkrafts.in/products): compare them side by side.
+
+## Services
+
+Built from scratch around how a client works.
+
+- [AI agents & automation](https://pixelkrafts.in/services/ai-agents): AI helpers that do repeat work inside a company's tools, and ask a person before anything risky.
+- [Websites & web apps](https://pixelkrafts.in/services/web-platforms): fast websites, stores and portals that bring in customers and that the team can update.
+- [Mobile apps](https://pixelkrafts.in/services/mobile-apps): iPhone and Android apps from one codebase, tested on the client's own phone first.
+- [Custom software](https://pixelkrafts.in/services/custom-software): ERP, CRM, dashboards and integrations built around how the team already works.
+- [AI search visibility](https://pixelkrafts.in/services/ai-search-visibility): getting a business named when people ask ChatGPT, Gemini or Google AI. AEO (answer engine optimisation) and GEO (generative engine optimisation). We check which AI answers name the business, publish clear answers and facts AI tools can trust, and report every month. No one can guarantee a place in AI answers, and we do not claim to.
+- [White-label engineering](https://pixelkrafts.in/white-label): any of the above, built under a partner's brand and NDA. We never contact the partner's client unless asked.
+
+## Solutions
+
+- [Solutions by industry and team](https://pixelkrafts.in/solutions): retail and e-commerce, real estate and construction, manufacturing and distribution, exports and trade, education, healthcare and insurance; and sales, customer support, operations and marketing teams. Each shows the problem we hear most and what we would build first.
+
+## How a 7-day build runs
+
+- Day 0: brief, questions and a fixed quote within 48 hours.
+- Day 1: scope locked and kickoff; code and hosting set up in the client's accounts.
+- Days 2–5: build, with a preview link every evening.
+- Day 6: tests, AI checks on the client's own examples, security checks, then launch.
+- Day 7: handover of the code repository, the live app, docs, tests, credentials and a runbook, with a walkthrough call, a changelog and test results. Rights transfer to the client on full payment.
+
+Larger systems ship in weekly releases. Each week runs the same cycle (plan, build, check, release, report) with the same named lead.
+
+- [How we work](https://pixelkrafts.in/process): the week day by day, what the client provides, and the quality checks.
+
+## How AI is used
+
+Agents draft code, tests and docs, and run the checks. Engineers review every change, a lead engineer approves each release, and AI features are tested on the client's own examples. A person signs off anything that spends money, sends messages or cannot be undone.
+
+## Company facts
+
+- 100+ projects shipped
+- 8+ years building software
+- 15+ people: engineers, designers, AI and QA specialists
+- 30+ clients, including companies in India, the UAE, Canada and the US
+- Leadership: Shuja Ur Rahman (Co-Founder & Technical Lead), Syed Faizan Jeelani (Co-Founder & Creative Director), Monis Pervaz, Akshay Sharma
+- Registered MSME (Udyam): UDYAM-UP-60-0038284
+- Office: Pilibhit 262001, Uttar Pradesh, India
+
+## Contact
+
+- [Start a project](https://pixelkrafts.in/contact)
+- [Book a call](https://cal.com/shujaurrahman)
+- Email: official@pixelkrafts.in
+- Phone and WhatsApp: +91 75799 66178
+- Hours: Monday to Saturday, 10:00–18:00 India time (UTC+5:30)
+
+## Optional
+
+- [Work](https://pixelkrafts.in/work): delivered projects, each with a fact you can check
+- [About](https://pixelkrafts.in/about): leadership and how we work
+- [Careers](https://pixelkrafts.in/careers): open roles
+- [Insights](https://pixelkrafts.in/insights): articles from our team
+- [Terms](https://pixelkrafts.in/terms), [NDA policy](https://pixelkrafts.in/nda), [Security](https://pixelkrafts.in/security), [Privacy](https://pixelkrafts.in/privacy), [Refunds](https://pixelkrafts.in/refund)

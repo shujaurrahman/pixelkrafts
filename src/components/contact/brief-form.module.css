@@ -1,0 +1,151 @@
+/* The brief form. Utilities carry most of its styling; this file holds the
+   states and selectors they cannot express. */
+
+.card {
+  /* Errors only, always with an icon and words: 6.6:1 on white. */
+  --brief-error: #b42318;
+  /* Field outlines at 3.2:1 on white, so an empty field still reads as one. */
+  --brief-field-line: rgb(11 11 15 / 0.45);
+}
+
+/* Below 1080px the step buttons stick to the bottom of the screen, about
+   90px tall plus any safe area, so focus scrolling keeps every field, the
+   NDA checkbox's whole row included, clear of them. */
+@media (width < 67.5rem) {
+  :global(html):has(.card) {
+    scroll-padding-bottom: 7rem;
+  }
+}
+
+/* Before scripts take over, only the first step shows, so nothing jumps.
+   Without scripts every step shows, as one long form that opens an email. */
+@media (scripting: enabled) {
+  .step:not([data-current]),
+  .noScript {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .scriptOnly {
+    display: none;
+  }
+}
+
+/* A step fades in as it opens; reduced motion makes this instant. */
+.enter {
+  animation: step-in var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Chips and budget choices: real checkboxes and radios, drawn as pills. */
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.pill:hover {
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+.pill:has(:checked) {
+  background-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+  color: var(--color-paper);
+}
+
+.pill:has(:focus-visible) {
+  outline: 2px solid var(--tone-focus);
+  outline-offset: 2px;
+}
+
+/* The input covers its pill, so a tap or a screen reader finds it there. */
+.pill input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: inherit;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+.pill .tick,
+.pill:has(:checked) .plus {
+  display: none;
+}
+
+.pill:has(:checked) .tick {
+  display: block;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6875rem 0.875rem;
+  border: 1px solid var(--brief-field-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.field::placeholder {
+  color: var(--color-slate);
+  opacity: 1;
+}
+
+.field:hover {
+  border-color: var(--color-ink);
+}
+
+.field:focus {
+  border-color: var(--color-brand);
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--brief-error);
+}
+
+/* Grows with its text from three lines to six, then scrolls. Browsers
+   without field-sizing keep the three-line height and scroll sooner. */
+.textarea {
+  field-sizing: content;
+  min-height: calc(3lh + 1.375rem + 2px);
+  max-height: calc(6lh + 1.375rem + 2px);
+  overflow-y: auto;
+  resize: none;
+}
+
+.error {
+  color: var(--brief-error);
+}
+
+/* A link inside a sentence keeps its 44px tap area without pushing the
+   sentence's lines apart when it wraps. */
+.inlineLink {
+  margin-block: calc((1lh - var(--spacing-hit)) / 2);
+}

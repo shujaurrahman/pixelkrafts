@@ -1,0 +1,170 @@
+/* The product's screen in the hero. The base styles are the still screen;
+   the pointer and the note stay hidden until it plays. One 9 second loop: a
+   new row lights up, the pointer glides to its button and presses it, the
+   note confirms it, and everything settles back. */
+
+.fresh {
+  background-color: rgb(239 233 255 / 0.55);
+}
+
+[data-play="running"] .fresh {
+  animation: fresh 9s ease-out infinite;
+}
+
+@keyframes fresh {
+  0%,
+  16%,
+  100% {
+    background-color: rgb(239 233 255 / 0.55);
+  }
+
+  5% {
+    background-color: rgb(123 47 247 / 0.16);
+  }
+}
+
+.pointer {
+  position: absolute;
+  top: 45%;
+  left: 52%;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgb(31 32 34 / 0.28));
+}
+
+[data-play="running"] .pointer {
+  animation: glide 9s var(--ease-out) infinite;
+}
+
+@keyframes glide {
+  0%,
+  12% {
+    opacity: 0;
+    translate: -84px 60px;
+    scale: 1;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  36% {
+    translate: 0 0;
+    scale: 1;
+  }
+
+  39% {
+    scale: 0.84;
+  }
+
+  43% {
+    scale: 1;
+  }
+
+  58% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  64%,
+  100% {
+    opacity: 0;
+    translate: 8px 6px;
+  }
+}
+
+[data-play="running"] .press {
+  animation: press 9s ease-in-out infinite;
+}
+
+@keyframes press {
+  0%,
+  37%,
+  44%,
+  100% {
+    scale: 1;
+  }
+
+  40% {
+    scale: 0.92;
+  }
+}
+
+.toast {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+}
+
+[data-play="running"] .toast {
+  animation: toast 9s var(--ease-out) infinite;
+}
+
+@keyframes toast {
+  0%,
+  41% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  46%,
+  80% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  86%,
+  100% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* A light that runs along each bar, one after the other. */
+.bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  opacity: 0;
+  translate: -100% 0;
+}
+
+[data-play="running"] .bar::after {
+  animation: shimmer 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0;
+    translate: -100% 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 1;
+    translate: 100% 0;
+  }
+
+  60%,
+  100% {
+    opacity: 0;
+    translate: 100% 0;
+  }
+}

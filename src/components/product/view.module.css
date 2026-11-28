@@ -1,0 +1,16 @@
+/* The frame round the product's example screen: violet light from two
+   corners on a warm grey, in place of the shared wash, which mixes in blue. */
+.screen {
+  padding: 12px;
+  border-radius: var(--radius-panel);
+  background-color: var(--color-panel-2);
+  background-image:
+    radial-gradient(70% 60% at 100% 0%, rgb(123 47 247 / 0.2), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, rgb(183 148 255 / 0.24), transparent 72%);
+}
+
+@media (width >= 760px) {
+  .screen {
+    padding: 20px;
+  }
+}
