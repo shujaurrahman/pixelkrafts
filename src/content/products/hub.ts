@@ -3,9 +3,9 @@ import type { Hero, PageMeta } from "@/content/types";
 
 export const productsHub = {
   meta: {
-    title: "Products: ready-made AI systems, set up for your business",
+    title: "Ready-made AI products for business",
     description:
-      "WhatsApp Agent, Lead Desk, Business OS, Store Engine and Team Assistant: systems we have already built and run for clients, set up for you in weeks.",
+      "WhatsApp Agent, Voice Agent, Lead Desk, Business OS, Store Engine and Team Assistant: ready-made AI systems, set up for your business in weeks.",
   },
   hero: {
     breadcrumb: [
@@ -13,10 +13,10 @@ export const productsHub = {
       { label: "Products", href: "/products" },
     ],
     eyebrow: "Products",
-    eyebrowDetail: "Five ready-made systems",
+    eyebrowDetail: "Six ready-made systems",
     heading: "Tools we already built.",
     accent: "Set up for your business.",
-    lede: "Each product started as a real system for a real client. We set it up with your data, your brand and your rules, so you skip months of building from scratch.",
+    lede: "Most of these products started as a real system for a real client. We set each one up with your data, your brand and your rules, so you skip months of building from scratch.",
     cta: ctas.primary,
     secondaryCta: ctas.call,
   },
@@ -31,8 +31,8 @@ export const productsHub = {
     items: [
       {
         title: "A product",
-        body: "Something we have built and run before. We set it up for you, so it is faster and costs less. Best when your problem looks like one on this page.",
-        points: ["Live in weeks, not months", "Proven in real businesses", "Shaped to your brand and rules"],
+        body: "Something we have already designed and built. We set it up for you, so it is faster and costs less. Best when your problem looks like one on this page.",
+        points: ["Live in weeks, not months", "Tested by your team before launch", "Shaped to your brand and rules"],
         link: { label: "You are on the right page", href: "/products" },
       },
       {

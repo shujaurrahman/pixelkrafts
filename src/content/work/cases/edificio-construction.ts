@@ -13,7 +13,7 @@ export const edificioConstruction = {
   slug: "edificio-construction",
   featured: false,
   meta: {
-    title: "Edificio Construction: a site for a design-build firm",
+    title: "Edificio: a site for a design-build firm",
     description:
       "edificiocmi.com for a design-build firm in Mississauga, Saint John and Atlanta: a page per featured job, a 44-photo gallery and a PDF catalog.",
   },

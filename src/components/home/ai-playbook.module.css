@@ -1,0 +1,48 @@
+/* The "How it works" cards. From 1080px each card sticks a little lower than
+   the one before, so they pile up like a deck as the page scrolls. */
+
+@media (min-width: 1080px) {
+  .item {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem + var(--i) * 1.25rem);
+  }
+}
+
+/* The violet panel: a soft glow, a dot texture, and the screen set in from
+   the top and sides and cut off at the bottom edge, as if it runs on. */
+.panel {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.25rem 0;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(167 139 250 / 0.85), transparent 70%),
+    radial-gradient(60% 70% at 0% 100%, rgb(59 20 145 / 0.7), transparent 70%),
+    var(--color-brand);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.18) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(120deg, #000 10%, transparent 70%);
+  pointer-events: none;
+}
+
+.panel > * {
+  position: relative;
+  margin-bottom: -1.25rem;
+  box-shadow: 0 30px 60px -24px rgb(20 8 60 / 0.6);
+  border-radius: var(--radius-panel);
+}
+
+@media (min-width: 760px) {
+  .panel {
+    padding: 2.5rem 2.5rem 0;
+  }
+
+  .panel > * {
+    margin-bottom: -2.5rem;
+  }
+}

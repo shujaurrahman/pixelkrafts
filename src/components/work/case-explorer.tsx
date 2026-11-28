@@ -5,6 +5,7 @@ import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type React
 import type { ServiceSlug } from "@/content/types";
 import type { WorkPage } from "@/content/work/work-page";
 import { cx } from "@/lib/cx";
+import { Reveal } from "@/components/motion/reveal";
 import styles from "./case-explorer.module.css";
 
 type Filter = ServiceSlug | "all";
@@ -101,7 +102,7 @@ export function CaseExplorer({ filters, items, closer }: CaseExplorerProps) {
               type="button"
               aria-pressed={chip.value === active}
               onClick={() => choose(chip.value)}
-              className="group inline-flex min-h-hit items-center gap-2.5 rounded-pill border border-divider bg-paper px-4 text-small font-medium transition-colors duration-(--duration-fast) ease-out hover:border-line-strong aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+              className="group inline-flex min-h-hit items-center gap-2.5 rounded-pill border border-divider bg-paper px-4 text-small font-medium transition-[color,background-color,border-color,scale] duration-(--duration-fast) ease-out hover:not-aria-pressed:border-brand/50 hover:not-aria-pressed:text-brand active:scale-[0.97] aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper motion-reduce:active:scale-100"
             >
               {chip.label}
               <span aria-hidden="true" className="font-mono text-micro text-muted tabular-nums group-aria-pressed:text-on-ink-muted">
@@ -115,7 +116,7 @@ export function CaseExplorer({ filters, items, closer }: CaseExplorerProps) {
         </p>
       </div>
 
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <Reveal as="ul" stagger={90} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => {
           const on = shows(item, active);
           const entering = on && previous !== null && !shows(item, previous);
@@ -126,7 +127,7 @@ export function CaseExplorer({ filters, items, closer }: CaseExplorerProps) {
           );
         })}
         {closer && visible > 0 ? <li>{closer}</li> : null}
-      </ul>
+      </Reveal>
 
       {visible === 0 ? (
         <div className="rounded-panel border border-divider p-card">

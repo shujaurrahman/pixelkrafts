@@ -6,9 +6,9 @@ export const aiFeasibilityAnalyzer = {
   slug: "ai-feasibility-analyzer",
   featured: false,
   meta: {
-    title: "AI Integration Feasibility Analyzer: a SHAP-explained prototype",
+    title: "AI Feasibility Analyzer: a SHAP prototype",
     description:
-      "A prototype that scores 11 business signals with a gradient-boosting model and uses SHAP to show which of them drove each verdict on adopting AI. Built with scikit-learn and Flask on synthetic data.",
+      "A prototype that scores 11 business signals with gradient boosting and shows, with SHAP, what drove each verdict. scikit-learn, Flask, synthetic data.",
   },
   title: "AI Integration Feasibility Analyzer: should this business adopt AI yet, and why",
   client: "AI Integration Feasibility Analyzer",

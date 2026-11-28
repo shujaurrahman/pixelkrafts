@@ -10,7 +10,7 @@ export const jkGlobalTrade = {
   slug: "jk-global-trade",
   featured: false,
   meta: {
-    title: "JK Global Trade: a catalogue and quote site for exports",
+    title: "JK Global Trade: an export catalogue site",
     description:
       "A PHP catalogue and enquiry site for an Indian spices and grains export trader, built at PixelKrafts in May 2025. Buyers browse ranges and request a quote.",
   },

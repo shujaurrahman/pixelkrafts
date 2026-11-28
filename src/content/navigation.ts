@@ -44,11 +44,10 @@ const products = {
   href: "/products",
   feature: {
     image: productsImage,
-    alt: "A sample WhatsApp chat: a customer asks about stock and price, and the agent answers from the price list.",
+    alt: "Product icons, for chat, leads, dashboard, store and assistant, linked by glowing violet lines to one shared core.",
     eyebrow: "WhatsApp Agent",
     title: "Answers your customers on WhatsApp, day and night.",
     href: "/products/whatsapp-agent",
-    illustrative: true,
   },
   groups: [
     {
@@ -59,6 +58,12 @@ const products = {
           label: "WhatsApp Agent",
           href: "/products/whatsapp-agent",
           description: "Answers customers on WhatsApp, day and night",
+        },
+        {
+          label: "Voice Agent",
+          href: "/products/voice-agent",
+          description: "Answers your phone calls and books visits, 24/7",
+          badge: "New",
         },
         { label: "Lead Desk", href: "/products/lead-desk", description: "Every enquiry in one place, sorted and followed up" },
         { label: "Business OS", href: "/products/business-os", description: "Quotes, orders, stock and invoices in one system" },
@@ -83,7 +88,7 @@ const services = {
   href: "/services",
   feature: {
     image: servicesImage,
-    alt: "A store website and a grocery app we built, in a browser window and on a phone.",
+    alt: "A line drawing of a website in a browser window and an app on a phone, with a glowing code tag and an AI spark beside them.",
     eyebrow: "Services",
     title: "Websites, apps, software and AI agents, from one team.",
     href: "/services",
@@ -132,7 +137,7 @@ const solutions = {
   href: "/solutions",
   feature: {
     image: solutionsImage,
-    alt: "Photos from client sites we built: a fashion label, a pulses exporter, a research lab and a hospital-furniture maker.",
+    alt: "Six industry icons, retail, manufacturing, healthcare, real estate, logistics and education, in orbit around a glowing violet globe.",
     eyebrow: "Solutions",
     title: "Your industry, your team: what we would build first.",
     href: "/solutions",
@@ -182,7 +187,7 @@ const work = {
   href: "/work",
   feature: {
     image: workImage,
-    alt: "Covers of case studies: stores, brand sites and web apps we have shipped.",
+    alt: "Line-drawn website, store and app frames laid out in perspective, with one lit in violet.",
     eyebrow: "Case studies",
     title: "Real projects for real clients, each one written up.",
     href: "/work",
@@ -234,9 +239,9 @@ const company_ = {
   href: "/about",
   feature: {
     image: companyImage,
-    alt: "A dotted world map with India, the UAE, Canada and the US lit in violet, and arcs from Pilibhit to each.",
+    alt: "A dotted world map with India, the UAE, Canada and the US lit in violet, and arcs from New Delhi to Dubai, Saint John and the US.",
     eyebrow: "Company",
-    title: "Based in Pilibhit, India, with clients in four countries.",
+    title: "Offices in New Delhi, Ludhiana and Saint John. Clients in four countries.",
     href: "/about",
   },
   groups: [

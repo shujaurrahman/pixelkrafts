@@ -3,6 +3,7 @@ import { ContactDirect } from "@/components/contact/contact-direct";
 import { ContactNextSteps } from "@/components/contact/contact-next-steps";
 import { LinkedLine } from "@/components/contact/linked-line";
 import { VariantSlot } from "@/components/contact/variant-slot";
+import { Offices } from "@/components/sections/offices";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { contactPage } from "@/content/contact";
@@ -45,6 +46,12 @@ export default function ContactPage() {
           <ContactDirect className="lg:col-start-1 lg:row-start-2" />
         </Container>
       </div>
+
+      <section aria-label={contactPage.offices.heading} className="py-section">
+        <Container>
+          <Offices {...contactPage.offices} />
+        </Container>
+      </section>
     </main>
   );
 }

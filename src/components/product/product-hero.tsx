@@ -67,21 +67,29 @@ export function ProductHero({ product, crumbs }: ProductHeroProps) {
           {numbers?.length ? (
             <dl className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
               {numbers.map((item) => (
-                <div key={item.label} className="flex items-center gap-4 sm:justify-center sm:px-6">
-                  <span className="grid size-11 flex-none place-items-center rounded-full bg-brand-soft text-brand">
-                    <Icon name={item.icon} className="size-5" />
-                  </span>
-                  <div className="flex flex-col">
-                    <dt className="order-2 text-small text-pretty text-copy">
-                      {item.label}
-                      {item.selfReported ? (
-                        <span className="ms-2 font-mono text-micro text-faint uppercase">
-                          {productStory.numbers.selfReported}
-                        </span>
-                      ) : null}
-                    </dt>
-                    <dd className="order-1 font-display text-heading tabular-nums">{item.value}</dd>
-                  </div>
+                // A dl group holds only its dt and dd. The icon sits in the dd, drawn into
+                // the empty first column and centred on the seam between value and label.
+                <div
+                  key={item.label}
+                  className="grid grid-cols-[2.75rem_auto] items-center gap-x-4 sm:justify-center sm:px-6"
+                >
+                  <dd className="relative col-start-2 row-start-1 font-display text-heading tabular-nums">
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-full -left-15 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-brand-soft text-brand"
+                    >
+                      <Icon name={item.icon} className="size-5" />
+                    </span>
+                    {item.value}
+                  </dd>
+                  <dt className="col-start-2 row-start-2 text-small text-pretty text-copy">
+                    {item.label}
+                    {item.selfReported ? (
+                      <span className="ms-2 font-mono text-micro text-faint uppercase">
+                        {productStory.numbers.selfReported}
+                      </span>
+                    ) : null}
+                  </dt>
                 </div>
               ))}
             </dl>

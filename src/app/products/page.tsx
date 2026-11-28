@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { OfferingScreen } from "@/components/offering/screens";
 import { NextSteps } from "@/components/sections/next-steps";
 import { PageHero } from "@/components/sections/page-hero";
@@ -39,14 +40,15 @@ export default function ProductsPage() {
       <Section id="products" tone="tint" aria-labelledby="products-heading">
         <Container>
           <SectionHeader id="products-heading" eyebrow={list.eyebrow} title={list.heading} lede={list.lede} />
-          <ol className="grid gap-6">
+          <ol className="grid grid-cols-[minmax(0,1fr)] gap-6">
             {products.map((product, index) => (
-              <li
+              <Reveal
+                as="li"
                 key={product.slug}
                 id={product.slug}
                 className="scroll-mt-[calc(var(--header-h)+1.5rem)] rounded-panel bg-paper p-4 ring-1 ring-line sm:p-6 lg:p-8"
               >
-                <article className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+                <article className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
                   <div className={cx("px-2 sm:px-0", index % 2 === 1 && "lg:order-2")}>
                     <div className="flex items-center gap-3">
                       <span className="grid size-11 place-items-center rounded-sm bg-panel-2 text-brand">
@@ -79,7 +81,7 @@ export default function ProductsPage() {
                     <OfferingScreen screen={product.screen} />
                   </div>
                 </article>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </Container>
@@ -88,7 +90,7 @@ export default function ProductsPage() {
       <Section id="compare" aria-labelledby="compare-heading">
         <Container>
           <SectionHeader id="compare-heading" eyebrow={compare.eyebrow} title={compare.heading} align="center" />
-          <ul className="mx-auto grid max-w-[64rem] gap-5 md:grid-cols-2">
+          <Reveal as="ul" stagger={120} className="mx-auto grid max-w-[64rem] gap-5 md:grid-cols-2">
             {compare.items.map((item, index) => (
               <li
                 key={item.title}
@@ -111,7 +113,7 @@ export default function ProductsPage() {
                 ) : null}
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Container>
       </Section>
 

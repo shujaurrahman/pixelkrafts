@@ -20,12 +20,44 @@
   opacity: 0.7;
 }
 
-.card:hover .cover::before {
-  opacity: 1;
+/* Hovered or focused, the cover rises a little over a soft violet shadow and
+   its grid brightens and drifts, as if the page moved under it. */
+@media (hover: hover) {
+  .card:hover .cover::before {
+    opacity: 1;
+  }
+
+  .card:hover .cover {
+    translate: 0 -4px;
+    box-shadow: 0 22px 44px -26px rgb(59 20 145 / 0.42);
+  }
+}
+
+.card:has(:focus-visible) .cover {
+  translate: 0 -4px;
+  box-shadow: 0 22px 44px -26px rgb(59 20 145 / 0.42);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cover {
+    transition:
+      translate var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
   .cover::before {
-    transition: opacity var(--duration-base) var(--ease-out);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      background-position 1400ms var(--ease-out);
+  }
+
+  .card:hover .cover::before {
+    background-position: 15px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:is(:hover, :has(:focus-visible)) .cover {
+    translate: none;
   }
 }

@@ -19,15 +19,13 @@ export function OfferingCard({ offering, index, showKind = false, as: Heading = 
   return (
     <article
       className={cx(
-        "group/card relative flex h-full flex-col rounded-card bg-paper p-6 ring-1 ring-line sm:p-7",
-        "transition-[translate,box-shadow] duration-(--duration-base) ease-out motion-reduce:transition-none",
-        "hover:-translate-y-0.5 hover:shadow-card hover:ring-line-strong",
+        "group/card lift sweep-host relative flex h-full flex-col rounded-card bg-paper p-6 ring-1 ring-line sm:p-7",
         "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-(--tone-focus)",
         className,
       )}
     >
       <div className="flex items-start justify-between gap-4">
-        <span className="grid size-12 place-items-center rounded-sm bg-panel-2 text-brand transition-colors duration-(--duration-base) group-hover/card:bg-brand group-hover/card:text-paper">
+        <span className="grid size-12 place-items-center rounded-sm bg-panel-2 text-brand transition-colors duration-(--duration-base) group-hover/card:bg-brand group-hover/card:text-paper group-has-[a:focus-visible]/card:bg-brand group-has-[a:focus-visible]/card:text-paper">
           <Icon name={offering.icon} className="size-6" />
         </span>
         {index !== undefined ? (
@@ -43,8 +41,8 @@ export function OfferingCard({ offering, index, showKind = false, as: Heading = 
         </SmartLink>
       </Heading>
       <p className="mt-2 text-small text-pretty text-copy">{offering.short}</p>
-      <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-small font-medium text-ink group-hover/card:text-brand">
-        {offeringLabels.learnMore}
+      <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1.5 pt-6 text-small font-medium text-ink transition-colors duration-(--duration-base) group-hover/card:text-brand">
+        <span className="sweep">{offeringLabels.learnMore}</span>
         <span className="transition-transform duration-(--duration-base) ease-out group-hover/card:translate-x-1 motion-reduce:transition-none">→</span>
       </span>
     </article>

@@ -9,7 +9,7 @@ export const whatsappAgent = {
   icon: "whatsapp",
   short: "Answers your customers on WhatsApp, day and night, and sends them updates.",
   meta: {
-    title: "WhatsApp Agent: an AI assistant that answers customers on WhatsApp",
+    title: "WhatsApp AI agent for business",
     description:
       "An AI agent on the official WhatsApp Cloud API that answers common questions, sends product updates and hands hard chats to your team.",
   },
@@ -78,6 +78,14 @@ export const whatsappAgent = {
   proof: ["whatsapp-assistant"],
   faq: [
     {
+      q: "Is this the same as a WhatsApp chatbot?",
+      a: "Not quite. An old chatbot only follows fixed menus and buttons. A WhatsApp AI agent for business understands what customers type in their own words, answers from your facts, and hands the chat to a person when it should.",
+    },
+    {
+      q: "Do we need the WhatsApp Business API?",
+      a: "Yes. The agent runs on the official WhatsApp Cloud API from Meta, on a number and an account that you own. We help you set it up.",
+    },
+    {
       q: "Will customers know they are talking to an AI?",
       a: "Yes, if you want. We recommend saying so in the first message. Customers can always ask for a person.",
     },
@@ -92,7 +100,7 @@ export const whatsappAgent = {
     commonFaq.cost,
     commonFaq.ownership,
   ],
-  related: ["lead-desk", "ai-agents", "team-assistant"],
+  related: ["voice-agent", "lead-desk", "ai-agents"],
   // Example values in the story are sample data for a made-up shop.
   story: {
     hero: {

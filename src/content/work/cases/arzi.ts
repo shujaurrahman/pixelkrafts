@@ -15,7 +15,7 @@ export const arzi = {
   meta: {
     title: "Arzi: every upload right the first time",
     description:
-      "Arzi fits photos, signatures and documents to each Indian online form's published rules on the phone itself: the exact pixels, the KB range, the crop and the background. In private beta.",
+      "Arzi fits photos, signatures and documents to each Indian online form's rules, on the phone: exact pixels, KB range, crop and background. Private beta.",
   },
   title: "Arzi: photos, signatures and documents fitted to each form's rules, on the phone",
   client: "Arzi",

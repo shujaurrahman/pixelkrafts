@@ -34,7 +34,7 @@ export function FlagshipCases() {
           lede={flagship.lede}
           action={<TextLink href={flagship.allLink.href}>{flagship.allLink.label}</TextLink>}
         />
-        <ul className="grid gap-6 md:grid-cols-2">
+        <Reveal as="ul" stagger={120} className="grid gap-6 md:grid-cols-2">
           {flagship.items.map((item, position) => {
             const index = cards.findIndex((card) => card.slug === item.slug);
             const card = cards[index];
@@ -44,7 +44,7 @@ export function FlagshipCases() {
               </Reveal>
             );
           })}
-        </ul>
+        </Reveal>
       </Container>
     </Section>
   );
@@ -63,9 +63,7 @@ function FlagshipTile({ item, card, index, preload }: FlagshipTileProps) {
     <article
       data-thumb-host
       className={cx(
-        "group/flag relative flex w-full flex-col rounded-panel bg-paper ring-1 ring-line",
-        "transition-[translate,box-shadow] duration-(--duration-base) ease-out motion-reduce:transition-none",
-        "hover:-translate-y-0.5 hover:shadow-card hover:ring-line-strong",
+        "group/flag lift relative flex w-full flex-col rounded-panel bg-paper ring-1 ring-line",
         "has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 has-[h3_a:focus-visible]:outline-(--tone-focus)",
       )}
     >

@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { NextSteps } from "@/components/sections/next-steps";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
@@ -41,7 +42,7 @@ export default function SolutionsPage() {
         <Section key={group.id} id={group.id} tone={groupIndex === 0 ? "tint" : "paper"} aria-labelledby={`${group.id}-heading`}>
           <Container>
             <SectionHeader id={`${group.id}-heading`} eyebrow={group.eyebrow} title={group.heading} />
-            <ul className="grid gap-5 lg:grid-cols-2">
+            <Reveal as="ul" stagger={120} className="grid gap-5 lg:grid-cols-2">
               {group.items.map((item) => {
                 const cases = item.cases
                   .map((slug) => workPage.explorer.items.find((card) => card.slug === slug))
@@ -113,7 +114,7 @@ export default function SolutionsPage() {
                   </li>
                 );
               })}
-            </ul>
+            </Reveal>
           </Container>
         </Section>
       ))}

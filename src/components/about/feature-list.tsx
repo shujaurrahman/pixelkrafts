@@ -24,10 +24,11 @@ export function FeatureList({ items, numbered = false, columns = 2, className }:
           key={item.title}
           delay={index * 70}
           className={cx(
-            "border-t border-divider pt-6 pb-9 md:pb-10",
+            "relative border-t border-divider pt-6 pb-9 md:pb-10",
             numbered && "grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3.5rem_minmax(0,1fr)]",
           )}
         >
+          <span aria-hidden="true" className="draw-x absolute -top-px left-0 h-px w-16 bg-brand" />
           {numbered ? (
             <span aria-hidden="true" className="pt-2 font-mono text-micro text-accent tabular-nums">
               {String(index + 1).padStart(2, "0")}

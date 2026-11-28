@@ -22,10 +22,25 @@ export const siteMeta = {
   defaultTitle: `${company.name} · AI-native software company`,
   ogImageLine,
   ogImageAlt: `${company.name} wordmark with the line '${ogImageLine.join(" ")}'`,
-  lang: "en",
+  // Indian English: the head office and most clients are in India.
+  lang: "en-IN",
 } as const satisfies SiteMeta;
 
 const organizationId = `${company.url}/#organization`;
+
+type Postal = (typeof company.offices)[number]["postal"];
+
+const postalAddress = (postal: Postal) => ({
+  "@type": "PostalAddress",
+  streetAddress: postal.street,
+  addressLocality: postal.locality,
+  addressRegion: postal.region,
+  postalCode: postal.code,
+  addressCountry: postal.country,
+});
+
+// "New Delhi" → "new-delhi", the slug of the office's page under /locations.
+const officeSlug = (city: string) => city.toLowerCase().replaceAll(" ", "-");
 
 // Organization structured data. Add a founding date or headcount only once the
 // owner confirms them.
@@ -38,14 +53,38 @@ export const organization = {
   url: company.url,
   email: company.email.general,
   telephone: company.phone.tel,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Pilibhit",
-    postalCode: "262001",
-    addressRegion: "Uttar Pradesh",
-    addressCountry: "IN",
+  description: siteMeta.description,
+  address: company.offices.map(({ postal }) => postalAddress(postal)),
+  // Each office, joined by @id to the ProfessionalService data on its /locations page.
+  location: company.offices.map((office) => ({
+    "@type": "Place",
+    "@id": `${company.url}/locations/${officeSlug(office.city)}#office`,
+    name: `${company.name} ${office.city}`,
+    address: postalAddress(office.postal),
+    hasMap: office.map,
+  })),
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: company.email.general,
+    telephone: company.phone.tel,
+    areaServed: ["IN", "AE", "CA", "US"],
+    availableLanguage: ["English"],
   },
+  areaServed: ["India", "United Arab Emirates", "Canada", "United States"].map((name) => ({ "@type": "Country", name })),
+  knowsAbout: [
+    "AI agent development",
+    "WhatsApp AI agents",
+    "AI voice agents",
+    "Answer engine optimisation (AEO)",
+    "Generative engine optimisation (GEO)",
+    "Website development",
+    "Mobile app development",
+    "Custom software development",
+    "ERP and CRM software",
+  ],
   logo: `${company.url}/icon-512.png`,
+  image: `${company.url}/icon-512.png`,
   sameAs: company.socials.map(({ url }) => url),
 } as const;
 
@@ -81,6 +120,7 @@ export const labels = {
   illustrativeScreen: "Illustrative screen · sample data",
   examplePattern: "Example pattern",
   opensInNewTab: "(opens in a new tab)",
+  openInMaps: "Open in Google Maps",
   // The title of the key-facts panel in a page hero and on a case study.
   keyFacts: "At a glance",
 } as const;

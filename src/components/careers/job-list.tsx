@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import type { Role } from "@/content/careers";
@@ -26,10 +27,10 @@ export function JobList({ items, labels, emptyState }: JobListProps) {
   }
 
   return (
-    <ul className="grid gap-4">
+    <Reveal as="ul" stagger={90} className="grid gap-4">
       {items.map((role) => (
         <li key={role.title}>
-          <article className="grid gap-y-6 rounded-panel border border-line bg-paper p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-10">
+          <article className="lift grid gap-y-6 rounded-panel border border-line bg-paper p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-10">
             <div>
               <h3 className="text-heading">{role.title}</h3>
               {/* Experience and location share a row on phones; from 600px the focus joins them. */}
@@ -50,6 +51,6 @@ export function JobList({ items, labels, emptyState }: JobListProps) {
           </article>
         </li>
       ))}
-    </ul>
+    </Reveal>
   );
 }

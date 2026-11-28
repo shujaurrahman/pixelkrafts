@@ -12,9 +12,9 @@ type Pillar = { icon: IconName; eyebrow: string; title: string; body: string; li
 
 export const homePage = {
   meta: {
-    title: "The AI-native software company",
+    title: "AI agent and software development company",
     description:
-      "PixelKrafts builds AI agents, ready-made AI products, websites, mobile apps and custom software, and gets businesses named in AI search (AEO and GEO). Clients in India, the UAE, Canada and the US.",
+      "PixelKrafts builds AI agents, ready-made AI products, websites, apps and custom software, and gets businesses named in AI search (AEO and GEO).",
   },
   hero: {
     eyebrow: "AI agents · products · websites · apps · AI search",
@@ -170,6 +170,16 @@ export const homePage = {
         ],
       },
       {
+        slug: "voice-agent",
+        subtitle: "The receptionist that picks up every call",
+        body: "Answers your phone day and night in the caller's language, books visits, and sends you a note of every call.",
+        points: [
+          { title: "Every call answered", body: "On the number your customers already call, even when you are busy." },
+          { title: "Books visits", body: "Finds a free slot in your diary and confirms it with the caller." },
+          { title: "A note of every call", body: "A short summary and the transcript arrive on your WhatsApp." },
+        ],
+      },
+      {
         slug: "lead-desk",
         subtitle: "Every enquiry, in one list",
         body: "Enquiries from email, forms, chat and voice notes land in one list, and AI types in the details.",
@@ -229,21 +239,46 @@ export const homePage = {
       { title: "We publish", body: "Clear answer pages, product facts and listings, in your voice, after your approval." },
       { title: "AI can name you", body: "Now the AI has clear reasons to name you, with a link to your site." },
     ],
-    services: {
-      heading: "What we do for you",
-      lede: "Done for you, not another dashboard to learn.",
-      items: [
-        { title: "AI visibility check", body: "We ask AI tools the questions your buyers ask and record who gets named." },
-        { title: "Gap map", body: "Where competitors are mentioned and you are not, and the reason why." },
-        { title: "Pages AI can read", body: "Clear answer pages, FAQs and comparisons, written in your voice." },
-        { title: "Structured data", body: "Schema markup, llms.txt and clean page structure, so machines understand you." },
-        { title: "Mentions elsewhere", body: "Directories, reviews and listings that AI trusts, kept accurate." },
-        { title: "Monthly tracking", body: "A simple report: which questions now name you, in which AI tools." },
-      ],
-    },
     note: "No one can promise a place in AI answers. We promise the work, and show you the results every month.",
     cta: { label: "How AI search visibility works", href: "/services/ai-search-visibility" } satisfies Cta,
     secondary: { label: "Ask what AI says about you", href: "/contact" } satisfies Cta,
+  },
+  // The AI search work as five stacked cards, after Cintra's "how it works".
+  // Each card's screen acts out its step for the made-up shop in the demo above.
+  aiPlaybook: {
+    eyebrow: "How it works",
+    eyebrowDetail: "Done for you",
+    heading: "How we get your business",
+    accent: "named by AI.",
+    lede: "Five steps. We do the work, you approve anything that goes live, and you see the results every month.",
+    steps: [
+      {
+        tag: "Learn",
+        title: "We learn your business",
+        body: "We read your website, products, reviews and Google listing, so we know what you sell, who buys it and how you talk.",
+      },
+      {
+        tag: "Ask",
+        title: "We ask AI what your buyers ask",
+        body: "We put the real questions your customers ask to ChatGPT, Gemini, Perplexity, Claude and Google AI, and record who gets named.",
+      },
+      {
+        tag: "Find gaps",
+        title: "We find where you are missing",
+        body: "For every question, we see which competitors AI names instead of you, and the reasons it gives.",
+      },
+      {
+        tag: "Publish",
+        title: "We publish what AI needs",
+        body: "Answer pages, product facts, structured data and listings, written in your voice. Nothing goes live until you say yes.",
+      },
+      {
+        tag: "Track",
+        title: "We check again every month",
+        body: "A simple monthly report: which questions now name you, in which AI tools, and what we will do next.",
+      },
+    ],
+    caption: "Illustrative screen · made-up shop and sample data",
   },
   stack: {
     heading: "Our Technology",
@@ -341,5 +376,14 @@ export const homePage = {
       commonFaq.ownership,
     ] as const satisfies readonly FaqItem[],
   },
-  nextSteps,
+  // The closing band: the same three steps as every page, in a bigger frame.
+  closing: {
+    eyebrow: nextSteps.eyebrow,
+    heading: "Tell us what is slowing you down.",
+    accent: "We reply within a day.",
+    lede: "Plain words are fine. You do not need a brief or anything technical. If we are not the right fit, we say so in our first reply.",
+    steps: nextSteps.items,
+    cta: ctas.primary,
+    secondaryCta: ctas.call,
+  },
 } as const satisfies { meta: PageMeta; [key: string]: unknown };

@@ -1,5 +1,5 @@
 import { ctas, nextSteps } from "@/content/global";
-import { company, companyFacts } from "@/content/site";
+import { company, companyFacts, type Office } from "@/content/site";
 import { leadersLine, leadership } from "@/content/team";
 import type {
   Detail,
@@ -49,6 +49,7 @@ type AboutPage = {
   leadership: Section<Leader>;
   team: Section<Discipline>;
   whereWeWork: Section<Place>;
+  offices: Section<Office>;
   companyDetails: Section<Detail>;
   nextSteps: NextSteps;
 };
@@ -57,7 +58,7 @@ export const aboutPage = {
   meta: {
     title: "About: an AI-native software company in India",
     description:
-      "PixelKrafts builds AI agents, ready-made AI products, websites, mobile apps and custom software, and helps businesses get found in AI search, from Pilibhit, India, for clients in India, the UAE, Canada and the US.",
+      "PixelKrafts is an AI-native software company in India, with offices in New Delhi, Ludhiana and Saint John and clients in India, the UAE, Canada and the US.",
   },
   hero: {
     breadcrumb: [
@@ -65,7 +66,7 @@ export const aboutPage = {
       { label: "About", href: "/about" },
     ],
     eyebrow: "About",
-    eyebrowDetail: "Pilibhit, India",
+    eyebrowDetail: "New Delhi · Ludhiana · Saint John",
     heading: "An AI-native software company in India.",
     // Principle 1 below, in four words.
     accent: "AI helps. People decide.",
@@ -73,23 +74,24 @@ export const aboutPage = {
     cta: ctas.primary,
     secondaryCta: ctas.process,
   },
-  // The cities named under "Where we work" below. Moradabad is left off: at this size it would sit on Pilibhit.
+  // The head office, then the cities our offices and case studies name. Ludhiana is
+  // left off the map: at this size it would sit on New Delhi. The offices list below names it.
   reach: {
     office: {
-      city: "Pilibhit",
+      city: "New Delhi",
       country: "India",
       region: "india",
-      at: [28.63, 79.8],
+      at: [28.55, 77.12],
       side: "right",
-      note: "Our office",
+      note: "Head office",
     },
     cities: [
       { city: "Dubai", country: "UAE", region: "uae", at: [25.2, 55.27], side: "left" },
       { city: "Mississauga", country: "Canada", region: "canada", at: [43.59, -79.64], side: "left" },
-      { city: "Saint John", country: "Canada", region: "canada", at: [45.27, -66.06], side: "right" },
+      { city: "Saint John", country: "Canada", region: "canada", at: [45.27, -66.06], side: "right", note: "Office" },
       { city: "Atlanta", country: "US", region: "usa", at: [33.75, -84.39], side: "below" },
     ],
-    legend: { office: "Our office", countries: "Countries our clients are in" },
+    legend: { office: "Our head office", countries: "Countries our clients are in" },
   },
   numbers: {
     heading: "PixelKrafts in numbers",
@@ -152,7 +154,7 @@ export const aboutPage = {
   },
   whereWeWork: {
     heading: "Where we work",
-    lede: "Our office is in Pilibhit, Uttar Pradesh, and our case studies span four countries.",
+    lede: "Three offices, in New Delhi, Ludhiana and Saint John, and case studies in four countries.",
     items: [
       {
         place: "India",
@@ -171,6 +173,7 @@ export const aboutPage = {
       },
     ],
   },
+  offices: { heading: "Our offices", items: company.offices },
   // The registered record under "Where we work"; email and phone stay on /contact and in the footer.
   companyDetails: {
     heading: "Company details",

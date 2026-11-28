@@ -26,6 +26,8 @@ const live = (domain: string) => ({ text: domain, icon: "lock" }) as const satis
 export const caseThumbs = {
   "material-matters": { frame: "browser", bar: live("materialmatters.in") },
   powertrack: { frame: "browser", bar: live("powertrack.online") },
+  "material-matters-estore": { frame: "browser", bar: live("estore.materialmatters.in") },
+  "the-box-co": { frame: "browser", bar: live("theboxco.co.in") },
   // The app's own screens, as published on Google Play.
   abhimgaao: { frame: "phones", screens: [abhimgaao.media.gallery[0], abhimgaao.media.gallery[1]] },
   "whatsapp-assistant": {

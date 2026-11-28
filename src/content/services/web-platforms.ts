@@ -8,7 +8,7 @@ export const webPlatforms = {
   icon: "browser",
   short: "Fast websites, stores and portals that bring in customers and that your team can update.",
   meta: {
-    title: "Websites and web apps that load fast and bring in customers",
+    title: "Website development company in India",
     description:
       "Websites, online stores, web apps and customer portals that load fast on phones, are easy for Google and AI to read, and that your team can update.",
   },
@@ -83,6 +83,11 @@ export const webPlatforms = {
     {
       q: "Can we update the site ourselves?",
       a: "Yes. We set up an easy editor and record a walkthrough, so your team can change text, photos and pages.",
+    },
+    {
+      q: "Are you a website development company in Ludhiana?",
+      a: "Yes. We have an office in Ludhiana, Punjab, and our head office in New Delhi. We build websites and online stores for businesses across India and abroad, and you are welcome to meet us in person.",
+      link: { label: "Our Ludhiana office", href: "/locations/ludhiana" },
     },
     {
       q: "Next.js or WordPress?",

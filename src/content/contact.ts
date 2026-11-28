@@ -1,6 +1,6 @@
 import { ctas, nextSteps } from "@/content/global";
-import { company, companyFacts } from "@/content/site";
-import type { Cta, Detail, Hero, Href, NextSteps, PageMeta } from "@/content/types";
+import { company, companyFacts, type Office } from "@/content/site";
+import type { Cta, Detail, Hero, Href, NextSteps, PageMeta, Section } from "@/content/types";
 
 // A sentence that ends in a link, as in "Prefer email? Write to <address>".
 export type LinkedLine = { text: string; label: string; href: Href; after?: string };
@@ -94,6 +94,7 @@ type ContactPage = {
   };
   brief: Brief;
   nextSteps: Omit<NextSteps, "cta" | "secondaryCta">;
+  offices: Section<Office>;
   direct: {
     heading: string;
     items: readonly Detail[];
@@ -202,6 +203,7 @@ export const contactPage = {
             required: false,
             label: "Budget",
             options: [
+              "Under ₹2 lakh",
               "₹2–5 lakh",
               "₹5–15 lakh",
               "₹15–50 lakh",
@@ -338,6 +340,7 @@ export const contactPage = {
     heading: nextSteps.heading,
     items: nextSteps.items,
   },
+  offices: { heading: "Visit us", lede: "Find us in New Delhi, Ludhiana and Saint John.", items: company.offices },
   direct: {
     heading: "Talk to us directly",
     items: [
@@ -345,7 +348,6 @@ export const contactPage = {
       companyFacts.whatsapp,
       companyFacts.phone,
       companyFacts.hours,
-      companyFacts.office,
     ],
     cta: ctas.call,
     careers: {

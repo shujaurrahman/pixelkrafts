@@ -3,7 +3,7 @@ import type { Hero, IconName, OfferingSlug, PageMeta } from "@/content/types";
 
 export const servicesHub = {
   meta: {
-    title: "Services: AI agents, websites, apps, software and AI search visibility",
+    title: "AI, web, app and software development services",
     description:
       "One AI-native team for AI agents, websites, mobile apps, custom software and AI search visibility (AEO and GEO). Fixed scope and price before work starts.",
   },

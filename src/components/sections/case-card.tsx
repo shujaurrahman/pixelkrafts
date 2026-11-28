@@ -32,9 +32,7 @@ export function CaseCard({ card, sizes = "(min-width: 760px) 50vw, 100vw", lead 
     <article
       data-thumb-host
       className={cx(
-        "group/case relative flex h-full flex-col rounded-panel bg-paper ring-1 ring-line",
-        "transition-[translate,box-shadow] duration-(--duration-base) ease-out motion-reduce:transition-none",
-        "hover:-translate-y-0.5 hover:shadow-card hover:ring-line-strong",
+        "group/case lift relative flex h-full flex-col rounded-panel bg-paper ring-1 ring-line",
         "has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 has-[h3_a:focus-visible]:outline-(--tone-focus)",
         lead && "lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start",
       )}

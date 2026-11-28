@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -36,7 +37,7 @@ export function NextSteps({ id = "next-steps", eyebrow, heading, lede, items, ct
               ) : null}
             </div>
 
-            <ol className="grid gap-3">
+            <Reveal as="ol" stagger={120} className="grid gap-3">
               {items.map((step, index) => (
                 <li
                   key={step.title}
@@ -56,7 +57,7 @@ export function NextSteps({ id = "next-steps", eyebrow, heading, lede, items, ct
                   </div>
                 </li>
               ))}
-            </ol>
+            </Reveal>
           </div>
         </div>
       </Container>

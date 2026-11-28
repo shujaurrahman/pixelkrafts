@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { MetricValue } from "@/components/ui/metric-value";
 import { Section, type Tone } from "@/components/ui/section";
@@ -35,7 +36,7 @@ export function StatBand({ items, tone = "paper", heading, id = "numbers" }: Sta
             {heading}
           </h2>
         ) : null}
-        <ul className="grid grid-cols-2 gap-y-9 nav:grid-cols-4">
+        <Reveal as="ul" stagger={100} className="grid grid-cols-2 gap-y-9 nav:grid-cols-4">
           {items.map((item, index) => (
             // Each figure spans two rows of the list, so a label that wraps keeps the lines beside it level.
             <li key={item.label} className={cx("row-span-2 grid grid-rows-subgrid gap-y-0 border-divider", ruleFor(index))}>
@@ -54,7 +55,7 @@ export function StatBand({ items, tone = "paper", heading, id = "numbers" }: Sta
               ) : null}
             </li>
           ))}
-        </ul>
+        </Reveal>
       </Container>
     </Section>
   );

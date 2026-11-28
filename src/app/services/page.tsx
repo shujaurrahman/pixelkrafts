@@ -1,5 +1,6 @@
+import { Reveal } from "@/components/motion/reveal";
 import { OfferingCard } from "@/components/offering/offering-card";
-import { AiSearchScreen } from "@/components/offering/screens/ai-search-screen";
+import { OfferingScreen } from "@/components/offering/screens";
 import { NextSteps } from "@/components/sections/next-steps";
 import { PageHero } from "@/components/sections/page-hero";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -29,13 +30,13 @@ export default function ServicesPage() {
       <Section id="build" tone="tint" aria-labelledby="build-heading">
         <Container>
           <SectionHeader id="build-heading" eyebrow={build.eyebrow} title={build.heading} lede={build.lede} />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal as="ul" stagger={90} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {build.slugs.map((slug, index) => (
               <li key={slug}>
                 <OfferingCard offering={offeringBySlug(slug)} index={index} />
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Container>
       </Section>
 
@@ -53,7 +54,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div className="wash-panel rounded-panel p-3 sm:p-5">
-              <AiSearchScreen />
+              <OfferingScreen screen="ai-search" />
             </div>
           </div>
         </Container>
@@ -62,7 +63,7 @@ export default function ServicesPage() {
       <Section id="picker" tone="ink" aria-labelledby="picker-heading">
         <Container>
           <SectionHeader id="picker-heading" eyebrow={picker.eyebrow} title={picker.heading} lede={picker.lede} />
-          <ul className="grid gap-x-10 md:grid-cols-2">
+          <Reveal as="ul" stagger={80} className="grid gap-x-10 md:grid-cols-2">
             {picker.items.map((item) => {
               const answer = offeringBySlug(item.answer);
               return (
@@ -80,7 +81,7 @@ export default function ServicesPage() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="grid size-10 flex-none place-items-center rounded-full border border-divider transition-[background-color,border-color,translate] duration-(--duration-base) group-hover/pick:translate-x-1 group-hover/pick:border-brand group-hover/pick:bg-brand motion-reduce:transition-none"
+                      className="grid size-10 flex-none place-items-center rounded-full border border-divider transition-[background-color,border-color,translate] duration-(--duration-base) group-hover/pick:translate-x-1 group-hover/pick:border-brand group-hover/pick:bg-brand group-focus-visible/pick:translate-x-1 group-focus-visible/pick:border-brand group-focus-visible/pick:bg-brand motion-reduce:transition-none"
                     >
                       →
                     </span>
@@ -88,14 +89,14 @@ export default function ServicesPage() {
                 </li>
               );
             })}
-          </ul>
+          </Reveal>
         </Container>
       </Section>
 
       <Section id="promises" aria-labelledby="promises-heading">
         <Container>
           <SectionHeader id="promises-heading" eyebrow={promises.eyebrow} title={promises.heading} />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal as="ul" stagger={90} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {promises.items.map((item) => (
               <li key={item.title} className="rounded-card border border-line p-6">
                 <Icon name={item.icon} className="size-7 text-brand" />
@@ -103,7 +104,7 @@ export default function ServicesPage() {
                 <p className="mt-2 text-small text-pretty text-copy">{item.body}</p>
               </li>
             ))}
-          </ul>
+          </Reveal>
 
           <div className="mt-6 flex flex-col gap-6 rounded-panel bg-panel p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <div className="flex gap-5">

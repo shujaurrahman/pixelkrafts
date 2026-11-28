@@ -8,7 +8,7 @@ export const customSoftware = {
   icon: "code",
   short: "ERP, CRM, dashboards and integrations built around how your team already works.",
   meta: {
-    title: "Custom software: ERP, CRM, dashboards and integrations",
+    title: "Custom software development company in India",
     description:
       "Systems for sales, invoicing, stock and approvals, built around how your team works and shipped one module at a time while your old system keeps running.",
   },
@@ -82,6 +82,11 @@ export const customSoftware = {
     {
       q: "Can you work with our existing system?",
       a: "Yes. We connect to it, or replace it one piece at a time while it keeps running.",
+    },
+    {
+      q: "Are you a custom software development company in Delhi?",
+      a: "Yes. Our head office is in Aerocity, New Delhi, and we have a second office in Ludhiana. We build ERPs, CRMs and dashboards for companies across India and abroad.",
+      link: { label: "Our New Delhi office", href: "/locations/new-delhi" },
     },
     commonFaq.tech,
     commonFaq.cost,

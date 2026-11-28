@@ -8,7 +8,7 @@ export const mobileApps = {
   icon: "phone",
   short: "iPhone and Android apps from one codebase, tested on your own phone first.",
   meta: {
-    title: "Mobile apps for iPhone and Android, from one codebase",
+    title: "Mobile app development for iPhone and Android",
     description:
       "iPhone and Android apps built once with Flutter. You try a working build on your own phone from Day 2, and it goes to the stores when you approve.",
   },

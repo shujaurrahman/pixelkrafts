@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/motion/reveal";
 import { cx } from "@/lib/cx";
 import { Eyebrow } from "./eyebrow";
 
@@ -33,8 +34,9 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   const centered = align === "center";
+  // Eyebrow, heading and lede rise in turn as the section scrolls in.
   const copy = (
-    <div className={cx("max-w-[52rem]", centered && "mx-auto text-center")}>
+    <Reveal stagger={90} className={cx("max-w-[52rem]", centered && "mx-auto text-center")}>
       {eyebrow ? (
         <Eyebrow detail={eyebrowDetail} className={cx("mb-5", centered && "justify-center")}>
           {eyebrow}
@@ -55,7 +57,7 @@ export function SectionHeader({
       {lede ? (
         <p className={cx("mt-5 max-w-[38em] text-lede text-pretty text-copy", centered && "mx-auto")}>{lede}</p>
       ) : null}
-    </div>
+    </Reveal>
   );
 
   if (!action) {

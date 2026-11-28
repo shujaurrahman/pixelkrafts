@@ -4,14 +4,13 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Section } from "@/components/ui/section";
 import type { homePage } from "@/content/home";
 import { AiAnswerDemo } from "./ai-answer-demo";
-import { AiSearchServices } from "./ai-search-services";
 
 type HomeAiSearchProps = (typeof homePage)["aiSearch"];
 
 /**
  * The AI search offer on an ink band, after Cintra's: the problem in one
- * line, then one AI chat that acts out the four steps, then the six pieces
- * of work, each with a small picture, and an honest note.
+ * line, then one AI chat that acts out the four steps, and an honest note.
+ * The work behind it follows in HomeAiPlaybook.
  */
 export function HomeAiSearch({
   eyebrow,
@@ -21,7 +20,6 @@ export function HomeAiSearch({
   lede,
   engines,
   demo,
-  services,
   note,
   cta,
   secondary,
@@ -56,12 +54,6 @@ export function HomeAiSearch({
         <div className="mt-[clamp(3rem,6vw,5rem)]">
           <AiAnswerDemo steps={demo} />
         </div>
-
-        <div className="mt-[clamp(4.5rem,9vw,7.5rem)] mb-[clamp(1.75rem,3vw,2.5rem)] flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
-          <h3 className="font-display text-heading">{services.heading}</h3>
-          <p className="text-body text-copy">{services.lede}</p>
-        </div>
-        <AiSearchServices items={services.items} />
 
         <div className="mt-[clamp(2.5rem,4vw,3.5rem)] flex flex-col gap-6 border-t border-divider pt-8 lg:flex-row lg:items-center lg:justify-between">
           <p className="max-w-[36rem] text-small text-muted">{note}</p>

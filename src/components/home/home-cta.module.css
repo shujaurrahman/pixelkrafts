@@ -1,0 +1,65 @@
+/* The closing band's light: violet rays fanning up from below the panel,
+   turning once every two minutes, faded out towards the top. */
+
+.rays {
+  position: absolute;
+  left: 50%;
+  bottom: -70%;
+  width: max(160%, 70rem);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgb(140 90 255 / 0.2) 0deg 3.5deg,
+    transparent 3.5deg 12deg
+  );
+  mask-image: radial-gradient(closest-side, #000 8%, rgb(0 0 0 / 0.3) 38%, transparent 66%);
+  filter: blur(1.5px);
+  animation: turn 120s linear infinite;
+  pointer-events: none;
+}
+
+/* A bright core where the rays start, so they read as light, not stripes. */
+.core {
+  position: absolute;
+  left: 50%;
+  bottom: -14rem;
+  width: 44rem;
+  height: 26rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(167 139 250 / 0.55), rgb(106 47 240 / 0.25) 55%, transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rays {
+    animation: none;
+  }
+}
+
+/* The thin line joining the three step numbers, drawn across once the band
+   comes into view. */
+.track {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+[data-play]:not([data-play="idle"]) .track {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transform: none;
+    transition: none;
+  }
+}

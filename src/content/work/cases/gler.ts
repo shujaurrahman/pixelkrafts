@@ -11,7 +11,7 @@ export const gler = {
   slug: "gler",
   featured: false,
   meta: {
-    title: "GLER: a bilingual site for premium power tracks",
+    title: "GLER: a bilingual power-track brand site",
     description:
       "61gler.com for GLER, The Sixty One's premium power-track brand: React and Vite, six series pages on one template, in English and Russian.",
   },

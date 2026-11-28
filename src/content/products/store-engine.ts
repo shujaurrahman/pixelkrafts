@@ -9,7 +9,7 @@ export const storeEngine = {
   icon: "cart",
   short: "An online store with payments, shipping, reminders and an admin you can run yourself.",
   meta: {
-    title: "Store Engine: an online store that sells while you sleep",
+    title: "Store Engine: a custom online store platform",
     description:
       "A fast online store with checkout, payments, abandoned-cart emails, barcode labels, a Google Merchant feed and an admin your team runs.",
   },

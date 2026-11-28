@@ -1,4 +1,6 @@
+import { HomeAiPlaybook } from "@/components/home/ai-playbook";
 import { HomeAiSearch } from "@/components/home/ai-search";
+import { HomeCta } from "@/components/home/home-cta";
 import { HomeHero } from "@/components/home/hero";
 import { HomePillars } from "@/components/home/pillars";
 import { HomeProblems } from "@/components/home/problems";
@@ -6,7 +8,6 @@ import { HomeProducts } from "@/components/home/products";
 import { HomeProofStrip } from "@/components/home/proof-strip";
 import { HomeIndustries, HomeProcess, HomeStack, HomeWork } from "@/components/home/sections";
 import { Faq } from "@/components/sections/faq";
-import { NextSteps } from "@/components/sections/next-steps";
 import { siteMeta } from "@/content/global";
 import { homePage } from "@/content/home";
 import { pageMetadata } from "@/lib/metadata";
@@ -30,12 +31,13 @@ export default function HomePage() {
       <HomePillars {...homePage.pillars} />
       <HomeProducts {...homePage.products} />
       <HomeAiSearch {...homePage.aiSearch} />
+      <HomeAiPlaybook {...homePage.aiPlaybook} />
       <HomeStack {...homePage.stack} />
       <HomeWork {...homePage.work} />
       <HomeIndustries {...homePage.industries} />
       <HomeProcess {...homePage.process} />
       <Faq {...homePage.faq} />
-      <NextSteps {...homePage.nextSteps} />
+      <HomeCta {...homePage.closing} />
     </main>
   );
 }

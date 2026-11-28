@@ -8,7 +8,13 @@ export type ServiceSlug =
   | "mobile-apps"
   | "custom-software";
 
-export type ProductSlug = "whatsapp-agent" | "lead-desk" | "business-os" | "store-engine" | "team-assistant";
+export type ProductSlug =
+  | "whatsapp-agent"
+  | "voice-agent"
+  | "lead-desk"
+  | "business-os"
+  | "store-engine"
+  | "team-assistant";
 
 // The line icons in components/ui/icon.tsx.
 export type IconName =
@@ -29,6 +35,8 @@ export type IconName =
   | "ai-search"
   | "browser"
   | "phone"
+  | "call"
+  | "mic"
   | "code"
   | "users"
   | "building"
@@ -65,6 +73,8 @@ export type IconName =
 export type CaseSlug =
   | "malila"
   | "material-matters"
+  | "material-matters-estore"
+  | "the-box-co"
   | "powertrack"
   | "abhimgaao"
   | "whatsapp-assistant"
@@ -95,10 +105,14 @@ type InsightSlug =
   | "why-most-business-websites-fail-in-india-and-how-to-fix-it-in-2026"
   | "is-ai-replacing-it-jobs-in-india-the-truth-behind-2026-layoffs";
 
+// The office cities with a page under /locations.
+export type LocationSlug = "new-delhi" | "ludhiana" | "saint-john";
+
 // Next.js types a dynamic route only through its literal path, so each
-// service, case and article page is spelled out by slug.
+// service, case, article and location page is spelled out by slug.
 type InternalHref =
   | Route
+  | Route<`/locations/${LocationSlug}`>
   | Route<`/services/${ServiceSlug}`>
   | Route<`/products/${ProductSlug}`>
   | Route<`/work/${CaseSlug}`>
@@ -293,6 +307,7 @@ export type CaseStudy = {
 // The animated example screen beside a product or service.
 export type ScreenKey =
   | "whatsapp"
+  | "voice"
   | "leads"
   | "erp"
   | "store"

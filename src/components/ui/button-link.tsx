@@ -39,26 +39,51 @@ export function ButtonLink({
       className={cx(
         "group/button inline-flex items-center justify-center gap-2 rounded-sm text-center leading-5 font-medium tracking-[-0.005em] whitespace-nowrap",
         size === "small" ? "min-h-10 px-4 text-small" : "min-h-12 px-5 text-base",
-        "transition-[background-color,color,box-shadow] duration-(--duration-base) ease-out",
+        "transition-[background-color,color,box-shadow,scale] duration-(--duration-base) ease-out active:scale-[0.98] motion-reduce:active:scale-100",
         variants[variant],
         fullWidth && "w-full",
         className,
       )}
     >
       {children}
-      {arrow ? (
-        <span
-          aria-hidden="true"
-          className={cx(
-            "inline-block transition-transform duration-(--duration-base) ease-out motion-reduce:transition-none",
-            isWebLink(href)
-              ? "group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
-              : "group-hover/button:translate-x-1",
-          )}
-        >
-          {isWebLink(href) ? "↗" : "→"}
-        </span>
-      ) : null}
+      {arrow ? <ArrowSwap external={isWebLink(href)} group="button" /> : null}
     </SmartLink>
+  );
+}
+
+/**
+ * The arrow on a button or link. On hover or keyboard focus it slides out
+ * along its direction while a twin slides in behind it; reduced motion keeps
+ * one still arrow.
+ */
+export function ArrowSwap({ external, group }: { external: boolean; group: "button" | "link" }) {
+  const glyph = external ? "↗" : "→";
+  const out = {
+    button: external
+      ? "group-hover/button:translate-x-[0.9em] group-hover/button:-translate-y-[0.9em] group-focus-visible/button:translate-x-[0.9em] group-focus-visible/button:-translate-y-[0.9em]"
+      : "group-hover/button:translate-x-[1.1em] group-focus-visible/button:translate-x-[1.1em]",
+    link: external
+      ? "group-hover/link:translate-x-[0.9em] group-hover/link:-translate-y-[0.9em] group-focus-visible/link:translate-x-[0.9em] group-focus-visible/link:-translate-y-[0.9em]"
+      : "group-hover/link:translate-x-[1.1em] group-focus-visible/link:translate-x-[1.1em]",
+  }[group];
+  const into = {
+    button: "group-hover/button:translate-0 group-focus-visible/button:translate-0",
+    link: "group-hover/link:translate-0 group-focus-visible/link:translate-0",
+  }[group];
+  const motion = "transition-transform duration-(--duration-slow) ease-out motion-reduce:transition-none";
+  return (
+    <span aria-hidden="true" className="relative inline-grid overflow-hidden leading-none">
+      <span className={cx("[grid-area:1/1]", motion, out, "motion-reduce:translate-0")}>{glyph}</span>
+      <span
+        className={cx(
+          "[grid-area:1/1] motion-reduce:hidden",
+          motion,
+          external ? "-translate-x-[0.9em] translate-y-[0.9em]" : "-translate-x-[1.1em]",
+          into,
+        )}
+      >
+        {glyph}
+      </span>
+    </span>
   );
 }

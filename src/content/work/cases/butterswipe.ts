@@ -5,9 +5,9 @@ export const butterswipe = {
   slug: "butterswipe",
   featured: false,
   meta: {
-    title: "Butterswipe: the admin panel of an SEO-audit SaaS",
+    title: "Butterswipe: admin panel for an SEO SaaS",
     description:
-      "The admin panel of Butterswipe, an SEO-audit SaaS: orders, finance, analytics and users, built in a four-developer Next.js team and shipped through pull requests.",
+      "The admin panel of Butterswipe, an SEO-audit SaaS: orders, finance, analytics and users, built by a four-developer Next.js team through pull requests.",
   },
   title: "Butterswipe: one admin panel for an SEO-audit SaaS's orders, finance and users",
   client: "Butterswipe",

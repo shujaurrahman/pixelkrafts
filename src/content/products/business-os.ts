@@ -9,7 +9,7 @@ export const businessOs = {
   icon: "layers",
   short: "Quotes, orders, stock, invoices and payments in one system your whole team uses.",
   meta: {
-    title: "Business OS: one system for quotes, orders, stock and invoices",
+    title: "Business OS: ERP for quotes, stock and GST",
     description:
       "A private ERP that runs your business from first enquiry to paid invoice: one catalogue, one ledger, GST invoices, purchase orders and verified payments.",
   },

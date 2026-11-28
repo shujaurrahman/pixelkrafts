@@ -7,7 +7,8 @@
 
 /* A card that a filter brings back fades in. Nothing moves, so the grid never jumps. */
 @media (prefers-reduced-motion: no-preference) {
-  .enter {
+  .enter,
+  :global([data-stagger][data-reveal]) > .enter {
     animation: enter var(--duration-base) var(--ease-out) both;
   }
 }

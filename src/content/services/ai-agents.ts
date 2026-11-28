@@ -8,7 +8,7 @@ export const aiAgents = {
   icon: "spark",
   short: "AI helpers that do repeat work inside your tools, and ask a person before anything risky.",
   meta: {
-    title: "AI agents and automation, built into the tools you already use",
+    title: "AI agent development company in India",
     description:
       "AI agents that answer customers, enter data and chase follow-ups inside your CRM, inbox and WhatsApp. They ask a person before anything risky.",
   },
@@ -71,6 +71,10 @@ export const aiAgents = {
   proof: ["enquires-crm", "whatsapp-assistant", "material-matters"],
   faq: [
     {
+      q: "What is an AI agent?",
+      a: "An AI agent is software that reads a message or a record, decides the next step and does it inside your tools: it replies, fills in a form or sends a reminder. Ours follow your rules and ask a person before anything risky.",
+    },
+    {
       q: "Will an AI agent replace my staff?",
       a: "No. It takes the repeat typing and chasing off their plate, so they can spend time on customers and decisions.",
     },
@@ -82,8 +86,13 @@ export const aiAgents = {
       q: "Which AI model do you use?",
       a: "The one that fits the job and your budget, such as OpenAI, Gemini or DeepSeek. We often add a second model as a backup.",
     },
+    {
+      q: "Do you build AI agents only for companies in India?",
+      a: "No. We are an AI agent development company in India, with offices in New Delhi and Ludhiana and one in Saint John, Canada. We work with clients in India, the UAE, Canada and the US.",
+      link: { label: "See our offices", href: "/locations" },
+    },
     commonFaq.cost,
     commonFaq.ownership,
   ],
-  related: ["whatsapp-agent", "lead-desk", "team-assistant"],
+  related: ["whatsapp-agent", "voice-agent", "team-assistant"],
 } as const satisfies Offering;

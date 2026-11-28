@@ -45,7 +45,7 @@ export function ScenarioCards({ id = "scenarios", heading, lede, items }: Scenar
       <Container>
         <SectionHeader id={headingId} title={keepCompounds(heading)} lede={lede} />
         <Reveal className="overflow-hidden rounded-panel border border-line bg-paper shadow-card">
-          <ul className="-mr-px -mb-px grid md:grid-cols-2">
+          <Reveal as="ul" stagger={90} className="-mr-px -mb-px grid md:grid-cols-2">
             {items.map((item, index) => (
               <li key={item.title} className="border-r border-b border-divider p-6 sm:p-8 lg:p-10">
                 <span
@@ -68,7 +68,7 @@ export function ScenarioCards({ id = "scenarios", heading, lede, items }: Scenar
                 {item.body ? <p className="mt-2.5 max-w-[46ch] text-pretty text-copy">{item.body}</p> : null}
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Reveal>
       </Container>
     </Section>

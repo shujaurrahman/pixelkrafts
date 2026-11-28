@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import Image from "next/image";
 import { Film } from "@/components/media/film";
 import { Container } from "@/components/ui/container";
@@ -96,7 +97,7 @@ export function CaseGallery({ gallery }: { gallery: CaseStudy["media"]["gallery"
           {gallery.map((figure, index) => {
             const wide = leadSpans && index === 0;
             return (
-              <li key={figure.alt} className={cx(wide && "md:col-span-2")}>
+              <Reveal as="li" key={figure.alt} delay={wide ? 0 : ((leadSpans ? index + 1 : index) % 2) * 90} className={cx(wide && "md:col-span-2")}>
                 <figure>
                   <div className={cx(frame, "tone-tint")}>
                     <Image
@@ -116,7 +117,7 @@ export function CaseGallery({ gallery }: { gallery: CaseStudy["media"]["gallery"
                   {figure.illustrative ? <OpenFullSize figure={figure} /> : null}
                   {figure.caption ? <Caption>{figure.caption}</Caption> : null}
                 </figure>
-              </li>
+              </Reveal>
             );
           })}
         </ul>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { insights } from "@/content/insights";
+import { locations } from "@/content/locations";
 import { products } from "@/content/products";
 import { services } from "@/content/services";
 import { cases } from "@/content/work";
@@ -17,6 +18,8 @@ const paths = [
   "/process",
   "/white-label",
   "/about",
+  "/locations",
+  ...locations.map(({ slug }) => `/locations/${slug}`),
   "/careers",
   "/insights",
   ...insights.map(({ slug }) => `/insights/${slug}`),
@@ -28,10 +31,15 @@ const paths = [
   "/security",
 ];
 
-// Only the articles have a real date, the day each was published. Every other
-// page leaves lastModified out rather than give crawlers a guess.
+// Articles carry the day each was published. Every other page was rebuilt and
+// relaunched on the same day, so it carries that date. Change relaunchedOn when
+// the pages change in bulk; give a page its own date when only it changes.
+const relaunchedOn = "2026-11-28";
 const publishedOn = new Map(insights.map(({ slug, published }) => [`/insights/${slug}`, published]));
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: new URL(path, site.url).href, lastModified: publishedOn.get(path) }));
+  return paths.map((path) => ({
+    url: new URL(path, site.url).href,
+    lastModified: publishedOn.get(path) ?? relaunchedOn,
+  }));
 }

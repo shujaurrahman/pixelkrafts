@@ -12,7 +12,7 @@ export type PhotoCrop = { x: number; y: number; zoom: number };
 
 export type TeamMember = Leader & { crop?: PhotoCrop };
 
-// Monis Pervaz and Akshay Sharma have no title, photo, bio or links yet, so
+// Monis Pervaz and Rushil Munjal have no title, photo, bio or links yet, so
 // they show as compact entries with their initials. Adding a photo and a title
 // here gives them a full tile like the founders'.
 export const leadership = [
@@ -36,7 +36,7 @@ export const leadership = [
     ],
   },
   { name: "Monis Pervaz", monogram: "MP" },
-  { name: "Akshay Sharma", monogram: "AS" },
+  { name: "Rushil Munjal", monogram: "RM" },
 ] as const satisfies readonly TeamMember[];
 
 // Introduces the leaders on home and /about. From the approved design spec, not the copy deck.

@@ -10,9 +10,9 @@ export const zivaana = {
   slug: "zivaana",
   featured: false,
   meta: {
-    title: "Zivaana: an online store for an ethnic-wear label",
+    title: "Zivaana: an online store for ethnic wear",
     description:
-      "zivaanaofficial.com, the WooCommerce store of Zivaana Fashion: women's and kids' ethnic wear, Razorpay and cash on delivery, and order tracking by order ID.",
+      "zivaanaofficial.com, Zivaana Fashion's WooCommerce store: women's and kids' ethnic wear, Razorpay and cash on delivery, and order tracking by order ID.",
   },
   title: "Zivaana: a label that began at UK markets now sells across India from its own store",
   client: "Zivaana Fashion",

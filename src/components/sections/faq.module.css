@@ -24,6 +24,13 @@
   }
 }
 
+/* The answer settles up a touch as it opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .list details[open] > div {
+    animation: panel-in 420ms var(--ease-out);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .list details::details-content {
     transition: none;

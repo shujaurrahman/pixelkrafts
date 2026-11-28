@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/motion/reveal";
+import { ArrowSwap } from "@/components/ui/button-link";
 import { OfferingScreen } from "@/components/offering/screens";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -21,12 +23,12 @@ export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProduc
   return (
     <Section id="products" aria-labelledby="home-products-heading">
       <Container>
-        <div className="mb-[clamp(1.5rem,2.6vw,2rem)] flex flex-col gap-5">
+        <Reveal stagger={90} className="mb-[clamp(1.5rem,2.6vw,2rem)] flex flex-col gap-5">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 id="home-products-heading" className="max-w-[62.5rem] text-display text-balance">
             {heading}
           </h2>
-        </div>
+        </Reveal>
 
         <ProductTabs
           label={eyebrow}
@@ -58,10 +60,8 @@ export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProduc
                     href={offeringHref(product)}
                     className="group/link inline-flex items-center gap-1.5 text-body font-medium whitespace-nowrap text-ink transition-colors duration-200 hover:text-brand-vivid"
                   >
-                    Explore {product.name}
-                    <span aria-hidden="true" className="transition-transform duration-200 group-hover/link:translate-x-1">
-                      →
-                    </span>
+                    <span className="sweep">Explore {product.name}</span>
+                    <ArrowSwap external={false} group="link" />
                   </SmartLink>
                 </div>
                 {/* On wide screens the window runs off the panel's right edge, as on Antino's. */}

@@ -72,11 +72,11 @@ export function ProductTabs({ label, tabs, panels }: ProductTabsProps) {
         <span
           aria-hidden="true"
           className={cx(
-            "absolute top-1 bottom-1 rounded-sm bg-paper shadow-[0_1px_2px_rgb(31_32_34/0.08)]",
-            "transition-[left,width] duration-(--duration-slow) ease-out motion-reduce:transition-none",
+            "absolute top-1 bottom-1 left-0 rounded-sm bg-paper shadow-[0_1px_2px_rgb(31_32_34/0.08)]",
+            "transition-[translate,width] duration-(--duration-slow) ease-(--ease-out) motion-reduce:transition-none",
             marker ? "opacity-100" : "opacity-0",
           )}
-          style={marker ? { left: marker.left, width: marker.width } : undefined}
+          style={marker ? { translate: `${marker.left}px 0`, width: marker.width } : undefined}
         />
         {tabs.map((tab, index) => {
           const selected = index === active;
@@ -115,7 +115,7 @@ export function ProductTabs({ label, tabs, panels }: ProductTabsProps) {
           id={`product-panel-${tabs[index].id}`}
           aria-labelledby={`product-tab-${tabs[index].id}`}
           hidden={index !== active}
-          className="motion-safe:animate-[fade-in_var(--duration-slow)_ease-out]"
+          className="motion-safe:animate-[panel-in_600ms_var(--ease-out)]"
         >
           {panel}
         </div>

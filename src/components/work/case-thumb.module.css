@@ -153,17 +153,57 @@
     box-shadow var(--duration-slow) var(--ease-out);
 }
 
+/* Hover only where a pointer can hover, so a tap never leaves a card raised;
+   keyboard focus gets the same lift. The screen inside eases in a touch and
+   the dot field drifts up behind it, for a little depth. */
+.screen img,
+.dots {
+  transition:
+    scale 900ms var(--ease-out),
+    translate 900ms var(--ease-out);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .browser {
+  :global([data-thumb-host]):has(:focus-visible) .browser {
     translate: 0 -3.5%;
   }
 
-  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .phoneA {
+  :global([data-thumb-host]):has(:focus-visible) .phoneA {
     translate: 0 -4%;
   }
 
-  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .phoneB {
+  :global([data-thumb-host]):has(:focus-visible) .phoneB {
     translate: 0 -6.5%;
+  }
+
+  :global([data-thumb-host]):has(:focus-visible) .screen img {
+    scale: 1.035;
+  }
+
+  :global([data-thumb-host]):has(:focus-visible) .dots {
+    translate: 0 -2%;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global([data-thumb-host]):hover .browser {
+    translate: 0 -3.5%;
+  }
+
+  :global([data-thumb-host]):hover .phoneA {
+    translate: 0 -4%;
+  }
+
+  :global([data-thumb-host]):hover .phoneB {
+    translate: 0 -6.5%;
+  }
+
+  :global([data-thumb-host]):hover .screen img {
+    scale: 1.035;
+  }
+
+  :global([data-thumb-host]):hover .dots {
+    translate: 0 -2%;
   }
 }
 
@@ -206,7 +246,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global([data-thumb-host]):is(:hover, :has(:focus-visible)) .plus {
+  :global([data-thumb-host]):has(:focus-visible) .plus {
+    scale: 1.08;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global([data-thumb-host]):hover .plus {
     scale: 1.08;
   }
 }

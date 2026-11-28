@@ -65,7 +65,8 @@ export function RunsSection() {
           title={<ToneText runs={runs.heading} />}
           lede={runs.lede}
         />
-        <PlayGate className="grid gap-4 md:grid-cols-3">
+        <PlayGate>
+          <Reveal stagger={100} className="grid gap-4 md:grid-cols-3">
           {runs.items.map((item) => (
             <article key={item.title} className="overflow-hidden rounded-panel border border-line bg-paper">
               <div className="dot-grid relative grid h-44 place-items-center border-b border-line">
@@ -79,6 +80,7 @@ export function RunsSection() {
               </div>
             </article>
           ))}
+          </Reveal>
         </PlayGate>
       </Container>
     </Section>
@@ -229,13 +231,18 @@ export function ClosingCta({ product }: { product: Product }) {
                   <li key={offering.slug}>
                     <SmartLink
                       href={offeringHref(offering)}
-                      className="group flex min-h-hit items-center gap-3 py-3.5 text-small font-medium"
+                      className="group flex min-h-hit items-center gap-3 py-3.5 text-small font-medium transition-colors duration-(--duration-fast) hover:text-brand focus-visible:text-brand"
                     >
-                      <span className="grid size-8 flex-none place-items-center rounded-card bg-paper text-brand ring-1 ring-line">
+                      <span className="grid size-8 flex-none place-items-center rounded-card bg-paper text-brand ring-1 ring-line transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper group-focus-visible:bg-brand group-focus-visible:text-paper">
                         <Icon name={offering.icon} className="size-4" />
                       </span>
-                      <span className="flex-1">{offering.name}</span>
-                      <Icon name="arrow" className="size-4 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
+                      <span className="flex-1 transition-transform duration-(--duration-base) ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none">
+                        {offering.name}
+                      </span>
+                      <Icon
+                        name="arrow"
+                        className="size-4 text-faint transition-[translate,color] duration-(--duration-base) ease-out group-hover:translate-x-1 group-hover:text-brand group-focus-visible:translate-x-1 group-focus-visible:text-brand motion-reduce:transition-none"
+                      />
                     </SmartLink>
                   </li>
                 ))}

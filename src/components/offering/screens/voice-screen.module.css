@@ -1,0 +1,46 @@
+/* The voice line under the caller's name: a row of bars that move while
+   someone speaks, go quiet while the agent checks the diary, and hold still
+   once the call ends. */
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 28px;
+  overflow: hidden;
+}
+
+.bar {
+  flex: 0 1 3px;
+  min-width: 1.5px;
+  height: var(--h);
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition: transform var(--duration-slow) ease-out;
+}
+
+.quiet .bar {
+  transform: scaleY(0.18);
+}
+
+[data-play="running"] .talking .bar {
+  animation: talk 0.85s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+
+@keyframes talk {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none !important;
+    transition: none;
+  }
+}

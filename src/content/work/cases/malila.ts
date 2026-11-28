@@ -12,7 +12,7 @@ export const malila = {
   slug: "malila",
   featured: true,
   meta: {
-    title: "Malila & Co.: a nutrition app for how India eats",
+    title: "Malila & Co.: a nutrition app for India",
     description:
       "An app prototype for a healthy restaurant brand in India: log meals in Indian portions, hit a step goal, earn food at its restaurants. Pre-launch, v0.9.",
   },

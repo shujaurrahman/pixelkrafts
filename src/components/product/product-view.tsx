@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { organizationRef } from "@/content/global";
-import { offeringHref, offeringLabels } from "@/content/offerings";
+import { offeringHref } from "@/content/offerings";
 import { productStory } from "@/content/products/story-shared";
 import type { Product } from "@/content/types";
 import { site } from "@/lib/site";
@@ -30,15 +30,18 @@ export function ProductView({ product }: { product: Product }) {
   const { story, problem, plain, ships, faq } = product;
   const href = offeringHref(product);
 
+  // A ready-made product is software we set up for each client. No price, rating or
+  // review is given: we quote each setup, and we publish no ratings.
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": "SoftwareApplication",
     name: product.name,
     description: product.meta.description,
-    serviceType: offeringLabels.product,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
     url: new URL(href, site.url).href,
-    provider: organizationRef,
-    areaServed: ["IN", "AE", "CA", "US"],
+    creator: organizationRef,
+    publisher: organizationRef,
   };
 
   return (
@@ -77,10 +80,10 @@ export function ProductView({ product }: { product: Product }) {
 
       <Section id="think" aria-labelledby="think-heading">
         <Container>
-          <div className="mb-head grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+          <Reveal stagger={110} className="mb-head grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
             <ToneHeading id="think-heading" runs={story.think.heading} className="text-display" />
             <p className="border-s-2 border-brand ps-5 text-lede text-pretty text-copy">{story.think.aside}</p>
-          </div>
+          </Reveal>
           <MemoryBand label={story.think.label} rows={story.think.rows} />
           <p className="mt-3 text-end font-mono text-micro text-faint uppercase">{productStory.sample}</p>
         </Container>
@@ -88,10 +91,10 @@ export function ProductView({ product }: { product: Product }) {
 
       <Section id="parts" tone="ink" aria-labelledby="parts-heading" className="overflow-x-clip">
         <Container>
-          <div className="mb-head max-w-[52rem]">
+          <Reveal stagger={90} className="mb-head max-w-[52rem]">
             <Eyebrow className="mb-5">{story.parts.eyebrow}</Eyebrow>
             <ToneHeading id="parts-heading" runs={story.parts.heading} className="text-display" />
-          </div>
+          </Reveal>
           <PartsStack items={story.parts.items} />
           <ToneHeading
             as="p"
@@ -102,7 +105,7 @@ export function ProductView({ product }: { product: Product }) {
       </Section>
 
       <Section id="plain" aria-labelledby="plain-heading">
-        <Container className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+        <Container className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           <div>
             <SectionHeader
               id="plain-heading"
@@ -113,14 +116,10 @@ export function ProductView({ product }: { product: Product }) {
             />
             <Checklist items={plain.points} />
           </div>
-          <figure>
-            <div className={styles.screen}>
-              <OfferingScreen screen={product.screen} />
-            </div>
-            <figcaption className="mt-3 font-mono text-micro text-faint uppercase">
-              {productStory.sees.screenLabel} · {productStory.sample}
-            </figcaption>
-          </figure>
+          {/* The screen's window carries its own "Illustrative" caption. */}
+          <div className={styles.screen}>
+            <OfferingScreen screen={product.screen} />
+          </div>
         </Container>
       </Section>
 
@@ -172,7 +171,7 @@ export function ProductView({ product }: { product: Product }) {
           <p className="mt-6 font-mono text-micro text-faint uppercase">{productStory.start.note}</p>
           <div className="mt-12 grid gap-6 rounded-panel border border-line bg-paper p-6 sm:p-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center">
             <p className="font-mono text-eyebrow text-brand uppercase">{productStory.start.rules.label}</p>
-            <ol className="grid gap-5 sm:grid-cols-2">
+            <Reveal as="ol" stagger={80} className="grid gap-5 sm:grid-cols-2">
               {productStory.start.rules.items.map((rule, index) => (
                 <li key={rule} className="flex gap-4">
                   <span aria-hidden="true" className="font-mono text-caption text-brand tabular-nums">
@@ -181,7 +180,7 @@ export function ProductView({ product }: { product: Product }) {
                   <span className="text-small text-pretty text-ink">{rule}</span>
                 </li>
               ))}
-            </ol>
+            </Reveal>
           </div>
         </Container>
       </Section>

@@ -16,10 +16,12 @@ import { jkGlobalTrade } from "./cases/jk-global-trade";
 import { labTracker } from "./cases/lab-tracker";
 import { malila } from "./cases/malila";
 import { materialMatters } from "./cases/material-matters";
+import { materialMattersEstore } from "./cases/material-matters-estore";
 import { orosilver } from "./cases/orosilver";
 import { powertrack } from "./cases/powertrack";
 import { saga } from "./cases/saga";
 import { sanatanGifts } from "./cases/sanatan-gifts";
+import { theBoxCo } from "./cases/the-box-co";
 import { whatsappAssistant } from "./cases/whatsapp-assistant";
 import { xterraEdze } from "./cases/xterra-edze";
 import { zivaana } from "./cases/zivaana";
@@ -34,6 +36,8 @@ export { workPage, type WorkCard } from "./work-page";
 export const cases = [
   materialMatters,
   powertrack,
+  materialMattersEstore,
+  theBoxCo,
   abhimgaao,
   whatsappAssistant,
   zivaana,

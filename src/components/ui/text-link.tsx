@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Href } from "@/content/types";
 import { cx } from "@/lib/cx";
+import { ArrowSwap } from "./button-link";
 import { isWebLink, SmartLink } from "./smart-link";
 
 type TextLinkProps = {
@@ -11,7 +12,7 @@ type TextLinkProps = {
   className?: string;
 };
 
-/** A medium-weight link with a 44px hit area. It turns the accent colour on hover. */
+/** A medium-weight link with a 44px hit area. On hover or focus it turns the accent colour, an underline draws in and the arrow slides through. */
 export function TextLink({ href, children, arrow = true, className }: TextLinkProps) {
   return (
     <SmartLink
@@ -22,20 +23,8 @@ export function TextLink({ href, children, arrow = true, className }: TextLinkPr
         className,
       )}
     >
-      {children}
-      {arrow ? (
-        <span
-          aria-hidden="true"
-          className={cx(
-            "inline-block transition-transform duration-(--duration-base) ease-out motion-reduce:transition-none",
-            isWebLink(href)
-              ? "group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-              : "group-hover/link:translate-x-1",
-          )}
-        >
-          {isWebLink(href) ? "↗" : "→"}
-        </span>
-      ) : null}
+      <span className="sweep">{children}</span>
+      {arrow ? <ArrowSwap external={isWebLink(href)} group="link" /> : null}
     </SmartLink>
   );
 }

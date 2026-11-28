@@ -1,0 +1,159 @@
+"use client";
+
+import type { CSSProperties, ReactNode } from "react";
+import { Icon } from "@/components/ui/icon";
+import { cx } from "@/lib/cx";
+import { appear, Pill, ScreenFrame, Tick, Typing, useSteps } from "./kit";
+import styles from "./voice-screen.module.css";
+
+// Bar heights in pixels, and a delay for each, so the line looks like speech.
+const bars = [
+  8, 14, 22, 12, 18, 26, 16, 9, 20, 27, 12, 24, 17, 7, 21, 28, 15, 25, 11, 19, 26, 13, 23, 9, 18, 27, 14, 20, 10, 16, 24, 12,
+  19, 8, 15, 22, 11, 17, 9, 6,
+];
+
+type Speaker = "caller" | "agent" | "thinking" | "ended";
+
+// Who is speaking at each step of the call.
+const speakers: readonly Speaker[] = ["caller", "thinking", "agent", "caller", "agent", "ended"];
+
+const status: Record<Speaker, string> = {
+  caller: "Caller speaking",
+  agent: "Agent speaking",
+  thinking: "Checking the diary",
+  ended: "Call ended · 1:12",
+};
+
+type LineProps = { from: "caller" | "agent"; on: boolean; said: string; meaning: string; className?: string };
+
+function Line({ from, on, said, meaning, className = "flex" }: LineProps) {
+  return (
+    <div className={cx(className, from === "agent" && "justify-end", appear(on))}>
+      <div
+        className={cx(
+          "max-w-[86%] rounded-card px-3 py-2 shadow-lift",
+          from === "agent" ? "rounded-tr-xs bg-brand-soft" : "rounded-tl-xs bg-paper",
+        )}
+      >
+        <p className="text-caption leading-snug text-ink">{said}</p>
+        {/* The English meaning shows from tablet width up; on a phone the screen has no room. */}
+        <p className="mt-0.5 hidden text-micro leading-snug text-slate sm:block">{meaning}</p>
+      </div>
+    </div>
+  );
+}
+
+function Wave({ speaker }: { speaker: Speaker }) {
+  const talking = speaker === "caller" || speaker === "agent";
+  // While the agent checks the diary the line goes quiet. Once the call ends
+  // it holds still, as a recording of the call.
+  return (
+    <div
+      className={cx(
+        styles.wave,
+        talking && styles.talking,
+        speaker === "thinking" && styles.quiet,
+        speaker === "agent" ? "text-brand" : speaker === "caller" ? "text-ink" : speaker === "ended" ? "text-brand-bright" : "text-line-strong",
+      )}
+    >
+      {bars.map((height, index) => (
+        <span
+          key={index}
+          className={styles.bar}
+          style={{ "--h": `${height}px`, "--d": `${(index % 7) * -110}ms` } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Note({ on, children, className }: { on: boolean; children: ReactNode; className?: string }) {
+  return <div className={cx("rounded-card px-3 py-2.5 text-caption", appear(on), className)}>{children}</div>;
+}
+
+export function VoiceScreen() {
+  const step = useSteps(6, { interval: 1700 });
+  const speaker = speakers[step] ?? "ended";
+  const ended = speaker === "ended";
+
+  return (
+    <ScreenFrame
+      title="Voice Agent"
+      description="A caller rings a dental clinic after closing time and asks in Hindi for a Friday evening appointment. The AI voice agent checks the diary, books 6 p.m., and sends the clinic a short note of the call on WhatsApp."
+      bodyClassName="flex flex-col bg-panel-2"
+    >
+      <div className="border-b border-line bg-paper px-4 pt-3 pb-3.5">
+        <div className="flex items-center gap-3">
+          <span className="relative grid size-9 flex-none place-items-center rounded-full bg-ink text-paper">
+            {ended ? null : <span className="absolute inset-0 rounded-full border border-brand-vivid opacity-0 play-running:animate-ring" />}
+            <Icon name="call" className="size-[1.125rem]" />
+          </span>
+          <div className="w-0 min-w-0 flex-1">
+            <p className="truncate text-small font-medium">Sunrise Dental<span className="hidden sm:inline"> · front desk line</span></p>
+            <p className="truncate text-micro text-slate"><span className="hidden sm:inline">Caller +91 98··· ··210 · </span>9:40 p.m., after closing</p>
+          </div>
+          <Pill tone="brand">
+            <Icon name="globe" className="size-3" /> Hindi
+          </Pill>
+        </div>
+        <div className="mt-3 flex items-center gap-3">
+          <div className="w-0 min-w-0 flex-1">
+            <Wave speaker={speaker} />
+          </div>
+          <span
+            className={cx(
+              "flex w-[8.5rem] flex-none items-center justify-end gap-1.5 text-micro font-medium",
+              speaker === "agent" ? "text-brand" : ended ? "text-slate" : "text-ink",
+            )}
+          >
+            {speaker === "thinking" ? <Typing className="text-brand" /> : <Icon name={ended ? "check" : "mic"} className="size-3.5" />}
+            {status[speaker]}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
+        <Line
+          from="caller"
+          on={step >= 0}
+          said="Namaste. Kya Friday shaam ko appointment mil sakta hai?"
+          meaning="Hello. Can I get an appointment on Friday evening?"
+        />
+        <Line
+          from="agent"
+          on={step >= 2}
+          said="Ji haan, Friday shaam 6 baje ka slot khaali hai. Book kar doon?"
+          meaning="Yes, Friday at 6 p.m. is free. Shall I book it?"
+        />
+        {/* On a phone the screen is narrower, so the short reply is left out to fit. */}
+        <Line
+          from="caller"
+          on={step >= 3}
+          said="Haan, kar dijiye. Naam Neha Sharma."
+          meaning="Yes, please. My name is Neha Sharma."
+          className="hidden sm:flex"
+        />
+
+        <div className="mt-auto grid gap-2">
+          <Note on={step >= 4} className="flex items-center gap-2 border border-line bg-paper">
+            <Tick />
+            <span className="w-0 min-w-0 flex-1 truncate">
+              <span className="font-medium">Booked</span> · Cleaning, Friday 6 p.m.<span className="hidden sm:inline"> · Neha Sharma</span>
+            </span>
+            <span className="hidden sm:contents">
+              <Pill>
+                <Icon name="mail" className="size-3" /> Confirmed
+              </Pill>
+            </span>
+          </Note>
+          <Note on={step >= 5} className="bg-ink text-paper">
+            <p className="flex items-center gap-1.5 text-micro text-on-ink-muted">
+              <Icon name="whatsapp" className="size-3.5 text-brand-bright" /> Call note sent to your WhatsApp
+            </p>
+            <p className="mt-1 leading-snug">Neha Sharma booked a cleaning for Friday, 6 p.m. She spoke Hindi. No call back needed.</p>
+          </Note>
+        </div>
+      </div>
+    </ScreenFrame>
+  );
+}

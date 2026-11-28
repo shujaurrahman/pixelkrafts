@@ -1,3 +1,5 @@
+import { ctas } from "@/content/global";
+import { locationHref, locations } from "@/content/locations";
 import { navigation, type NavMenu } from "@/content/navigation";
 import { company } from "@/content/site";
 import type { Cta } from "@/content/types";
@@ -21,6 +23,15 @@ export const footer = {
     heading: "Have a problem worth solving?",
     body: "Tell us what is slowing your business down, and we will tell you what we would build first.",
     link: navigation.cta,
+    secondary: ctas.call,
+  },
+  offices: {
+    heading: "Our offices",
+    detail: "India · Canada",
+    all: { label: "All offices", href: "/locations" },
+    mapLabel: "Open in Google Maps",
+    // Each office card opens its city page; the map link sits beside it.
+    items: locations.map(({ slug, office }) => ({ href: locationHref(slug), office })),
   },
   navLabel: "Footer",
   // The same links as the header menus, so the two never disagree.
@@ -48,7 +59,7 @@ export const footer = {
     phone: { label: company.phone.display, href: `tel:${company.phone.tel}` },
     whatsapp: { label: "WhatsApp us", href: company.whatsapp },
     hours: company.hours,
-    office: company.address,
+    offices: company.offices,
     registration: `${company.msme.label}: ${company.msme.number}`,
   },
   legal: [

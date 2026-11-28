@@ -5,7 +5,7 @@ export const amuPapers = {
   slug: "amu-papers",
   featured: false,
   meta: {
-    title: "AMU Papers: past exam papers with AI-drafted answers",
+    title: "AMU Papers: past papers with AI answers",
     description:
       "An exam-paper platform used by 1,000+ AMU students: questions pulled from uploaded papers, answers drafted by Mixtral-8x7B, contributors paid via UPI.",
   },

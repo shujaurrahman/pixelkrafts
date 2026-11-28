@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { PlayGate, usePlayState } from "@/components/motion/play-gate";
+import { usePlayState } from "@/components/motion/play-gate";
 import { AppWindow } from "@/components/ui/app-window";
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
@@ -44,17 +44,17 @@ type ScreenFrameProps = {
   children: ReactNode;
 };
 
-/** A screen in an app window that plays while it is on screen. */
+/** A screen in an app window. OfferingScreen wraps it in the gate that plays it. */
 export function ScreenFrame({ title, description, className, bodyClassName, children }: ScreenFrameProps) {
   return (
-    <PlayGate className={className}>
+    <div className={className}>
       <AppWindow title={title}>
         <p className="sr-only">{description}</p>
         <div aria-hidden="true" className={cx("relative h-[25rem] overflow-hidden text-left sm:h-[27rem]", bodyClassName)}>
           {children}
         </div>
       </AppWindow>
-    </PlayGate>
+    </div>
   );
 }
 

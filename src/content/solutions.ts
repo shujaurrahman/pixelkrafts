@@ -22,7 +22,7 @@ const industries = [
     problem: "Shoppers leave carts behind, ask the same questions on WhatsApp, and find your competitors first.",
     first: "A fast online store with cart reminders, a WhatsApp helper for common questions, and pages that AI search can recommend.",
     offerings: ["store-engine", "whatsapp-agent", "ai-search-visibility"],
-    cases: ["powertrack", "zivaana", "orosilver", "sanatan-gifts", "abhimgaao"],
+    cases: ["powertrack", "material-matters-estore", "the-box-co", "zivaana", "orosilver", "sanatan-gifts", "abhimgaao"],
   },
   {
     id: "real-estate",
@@ -66,7 +66,7 @@ const industries = [
     icon: "heart",
     problem: "People need clear, trustworthy answers fast, and paperwork slows every request down.",
     first: "A clear website that builds trust, and AI helpers that handle routine questions and forms.",
-    offerings: ["web-platforms", "ai-agents", "whatsapp-agent"],
+    offerings: ["web-platforms", "voice-agent", "ai-agents", "whatsapp-agent"],
     cases: ["eubiq", "covisurance"],
   },
 ] as const satisfies readonly Solution[];
@@ -87,7 +87,7 @@ const teams = [
     icon: "chat",
     problem: "The same questions arrive all day, and customers wait overnight for answers.",
     first: "A WhatsApp Agent that answers from your own documents and hands hard chats to a person.",
-    offerings: ["whatsapp-agent", "team-assistant", "ai-agents"],
+    offerings: ["whatsapp-agent", "voice-agent", "team-assistant", "ai-agents"],
     cases: ["whatsapp-assistant"],
   },
   {

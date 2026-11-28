@@ -7,6 +7,21 @@ const portfolioToWork: Readonly<Record<string, string>> = {
   "61dxb-creative-and-lifestyle-brand-website": "61dxb",
   "edificio-cmi-construction-management-website": "edificio-construction",
   "abhimgaao-abhi-mangao-kirana": "abhimgaao",
+  "jk-global-trade-global-export-and-trading-website": "jk-global-trade",
+  "orosilver-premium-jewelry-e-commerce-website": "orosilver",
+  "sanatan-gifts-e-commerce-website-development": "sanatan-gifts",
+};
+
+// Icons and files the old site served from /images, sent to their new homes so
+// bookmarks, old link previews and search results keep working.
+const oldAssets: Readonly<Record<string, string>> = {
+  "/images/android-chrome-192x192.png": "/icon-192.png",
+  "/images/android-chrome-512x512.png": "/icon-512.png",
+  "/images/apple-touch-icon.png": "/apple-icon.png",
+  "/images/favicon-16x16.png": "/favicon.ico",
+  "/images/favicon-32x32.png": "/favicon.ico",
+  "/images/site.webmanifest": "/manifest.webmanifest",
+  "/images/logopk.png": "/icon-512.png",
 };
 
 const nextConfig: NextConfig = {
@@ -38,6 +53,9 @@ const nextConfig: NextConfig = {
       { source: "/images/pixelkrafts.pdf", destination: "/services", permanent: true },
       { source: "/services/white-label", destination: "/white-label", permanent: true },
       { source: "/studio/:path*", destination: "/", permanent: true },
+      ...Object.entries(oldAssets).map(([source, destination]) => ({ source, destination, permanent: true })),
+      { source: "/feed", destination: "/insights", permanent: true },
+      { source: "/lander", destination: "/", permanent: true },
     ];
   },
 };

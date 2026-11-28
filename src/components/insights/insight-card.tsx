@@ -47,7 +47,7 @@ export function InsightCard({ post, readingTime, lead = false }: InsightCardProp
     <article
       className={cx(
         styles.card,
-        "group relative @container flex flex-col rounded-card has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-[6px] has-[h3_a:focus-visible]:outline-brand",
+        "group sweep-host relative @container flex flex-col rounded-card has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-[6px] has-[h3_a:focus-visible]:outline-brand",
         lead && "lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-x-10",
       )}
     >
@@ -94,7 +94,7 @@ export function InsightCard({ post, readingTime, lead = false }: InsightCardProp
           )}
         >
           <Link href={`/insights/${post.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-            {post.title}
+            <span className="sweep">{post.title}</span>
           </Link>
         </h3>
         <p className="mt-3 text-small text-pretty text-copy">{post.excerpt}</p>

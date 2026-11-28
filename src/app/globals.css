@@ -431,20 +431,233 @@
   [data-play]:not([data-play="running"]) ::after {
     animation-play-state: paused !important;
   }
-}
 
-/* play-running: utilities that animate only while the nearest PlayGate runs. */
-@custom-variant play-running (&:where([data-play="running"], [data-play="running"] *));
+  /* Reveal with stagger: the group stays put and its children rise in turn.
+     An animation rather than a transition, so the step delay never lingers on
+     a card's own hover; it fills backwards only, so hover styles win once it ends.
+     It sits after the PlayGate rule, so a gate that stops never strands a card. */
+  [data-stagger] > * {
+    --i: 11;
+  }
+  [data-stagger] > :nth-child(1) { --i: 0; }
+  [data-stagger] > :nth-child(2) { --i: 1; }
+  [data-stagger] > :nth-child(3) { --i: 2; }
+  [data-stagger] > :nth-child(4) { --i: 3; }
+  [data-stagger] > :nth-child(5) { --i: 4; }
+  [data-stagger] > :nth-child(6) { --i: 5; }
+  [data-stagger] > :nth-child(7) { --i: 6; }
+  [data-stagger] > :nth-child(8) { --i: 7; }
+  [data-stagger] > :nth-child(9) { --i: 8; }
+  [data-stagger] > :nth-child(10) { --i: 9; }
+  [data-stagger] > :nth-child(11) { --i: 10; }
 
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-stagger][data-reveal="hidden"] {
+      opacity: 1;
+      translate: none;
+    }
+
+    [data-stagger][data-reveal="hidden"] > * {
+      opacity: 0;
+    }
+
+    [data-stagger][data-reveal="shown"] > * {
+      animation: stagger-rise 900ms var(--ease-out) backwards;
+      animation-delay: calc(var(--reveal-delay, 0ms) + var(--i) * var(--stagger-step, 70ms));
+      animation-play-state: running !important;
+    }
   }
 }
 
+/* A hairline that draws itself from the left once its Reveal shows: put
+   .draw-x on a thin element inside a Reveal (or inside a staggered child). */
+@layer base {
+  .draw-x {
+    transform-origin: left center;
+    transition: scale 1100ms var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--stagger-step, 70ms) + 220ms);
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-reveal="hidden"] .draw-x {
+      scale: 0 1;
+    }
+  }
+}
+
+@keyframes stagger-rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+/* Used by name in a few components (a tab panel, a menu's backdrop, a step
+   title); they had no definition until now. */
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+
+/* A panel that swaps in place, such as a tab's: it fades and settles up. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* Interaction primitives, shared so every card, link and picture answers the
+   pointer and the keyboard the same way. Hover lives under (hover: hover), so
+   touch screens never keep a stuck state; :focus-visible gets the same look.
+   They are utilities, so they win over a card's own ring and shadow. */
+
+/* A card that rises a little, its hairline warming to violet with a soft
+   violet shadow beneath. Put it on the card; the card's link carries focus.
+   Leave other transition utilities off the same element. */
+@utility lift {
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -4px;
+      box-shadow:
+        0 0 0 1px rgb(123 47 247 / 0.3),
+        0 1px 2px rgb(31 32 34 / 0.04),
+        0 22px 44px -26px rgb(59 20 145 / 0.42);
+    }
+  }
+
+  &:has(:focus-visible) {
+    translate: 0 -4px;
+    box-shadow:
+      0 0 0 1px rgb(123 47 247 / 0.3),
+      0 1px 2px rgb(31 32 34 / 0.04),
+      0 22px 44px -26px rgb(59 20 145 / 0.42);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:has(:focus-visible) {
+      translate: none;
+    }
+  }
+}
+
+/* The same lift for a bordered card on ink. */
+@utility lift-ink {
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -4px;
+      border-color: rgb(167 139 250 / 0.45);
+      background-color: rgb(255 255 255 / 0.06);
+    }
+  }
+
+  &:has(:focus-visible) {
+    translate: 0 -4px;
+    border-color: rgb(167 139 250 / 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:has(:focus-visible) {
+      translate: none;
+    }
+  }
+}
+
+/* An underline that draws in from the left under a link's words and leaves
+   to the right. Put it on a span inside the link, or on a span inside a
+   .sweep-host card to draw it when the card is hovered. */
+@utility sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  transition: background-size 450ms var(--ease-out);
+
+  @media (hover: hover) {
+    :hover > &,
+    :where(.sweep-host):hover & {
+      background-position: 0 100%;
+      background-size: 100% 1px;
+    }
+  }
+
+  :focus-visible > &,
+  :where(.sweep-host):has(:focus-visible) & {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* A picture that eases in a little, inside a frame that clips it, when the
+   card around it (marked .zoom-host) is hovered or focused. */
+@utility zoom-media {
+  transition: scale 900ms var(--ease-out);
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(.zoom-host):hover & {
+      scale: 1.045;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.zoom-host):has(:focus-visible) & {
+      scale: 1.045;
+    }
+  }
+}
+
+/* The home page ends on its own closing band, so the footer's smaller call to
+   action steps aside there. */
+body:has(#home-cta) [data-footer-cta] {
+  display: none;
+}
+
+/* The logo's small moment: hover or focus its link and the spark turns a
+   quarter while the underscore blinks like a prompt waiting for input. */
+.logo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    rotate 700ms var(--ease-out),
+    scale 700ms var(--ease-out);
+}
+
+a:hover .logo-spark,
+a:focus-visible .logo-spark {
+  rotate: 90deg;
+  scale: 1.12;
+}
+
+a:hover .logo-caret,
+a:focus-visible .logo-caret {
+  animation: logo-caret 1s steps(1) infinite;
+}
+
+@keyframes logo-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-spark {
+    transition: none;
+  }
+
+  a:hover .logo-caret,
+  a:focus-visible .logo-caret {
+    animation: none;
   }
 }

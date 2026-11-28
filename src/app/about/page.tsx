@@ -5,6 +5,7 @@ import { Locations } from "@/components/about/locations";
 import { ReachMap } from "@/components/about/reach-map";
 import { TeamGrid } from "@/components/about/team-grid";
 import { NextSteps } from "@/components/sections/next-steps";
+import { Offices } from "@/components/sections/offices";
 import { PageHero } from "@/components/sections/page-hero";
 import { StatBand } from "@/components/sections/stat-band";
 import { Container } from "@/components/ui/container";
@@ -13,7 +14,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { aboutPage } from "@/content/about";
 import { pageMetadata } from "@/lib/metadata";
 
-const { meta, hero, reach, numbers, principles, leadership, team, whereWeWork, companyDetails, nextSteps } = aboutPage;
+const { meta, hero, reach, numbers, principles, leadership, team, whereWeWork, offices, companyDetails, nextSteps } = aboutPage;
 
 export const metadata = pageMetadata({ title: meta.title, description: meta.description, path: "/about" });
 
@@ -64,6 +65,7 @@ export default function AboutPage() {
           <div className="mt-12 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
             <CompanyDetails heading={companyDetails.heading} items={companyDetails.items} />
           </div>
+          <Offices {...offices} as="h3" className="mt-16 lg:col-span-2 lg:row-start-3" />
         </Container>
       </Section>
 

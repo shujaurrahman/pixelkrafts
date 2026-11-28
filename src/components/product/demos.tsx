@@ -16,7 +16,7 @@ const labels = productStory.watch;
 /** The five demos of what a product does, two by two with the tools across the bottom. */
 export function Demos({ watch }: { watch: Watch }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
       <ChartDemo chart={watch.chart} />
       <FlowDemo flow={watch.flow} />
       <BoardDemo board={watch.board} />

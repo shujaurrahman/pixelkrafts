@@ -13,7 +13,7 @@ export const labTracker = {
   meta: {
     title: "Lab Tracker: GitHub-synced lab work for AMU",
     description:
-      "A lab tracker for Aligarh Muslim University's computer science department: it follows students' lab work through their GitHub repositories, with weekly problems and reports for teachers.",
+      "A lab tracker for AMU's computer science department: it follows students' lab work through their GitHub repositories, with weekly problems and reports.",
   },
   title: "Lab Tracker: students' lab work followed through GitHub, with reports for teachers",
   client: "Department of Computer Science, Aligarh Muslim University",

@@ -9,7 +9,7 @@ export const leadDesk = {
   icon: "inbox",
   short: "Every enquiry from email, chat and calls in one list, typed in by AI.",
   meta: {
-    title: "Lead Desk: an AI lead CRM that never loses an enquiry",
+    title: "Lead Desk: AI lead management CRM",
     description:
       "A lead CRM where AI reads every email, chat and voice message and fills in the lead for you, so your sales team never loses an enquiry.",
   },

@@ -1,4 +1,5 @@
 import { PlayGate } from "@/components/motion/play-gate";
+import { Reveal } from "@/components/motion/reveal";
 import { CaseCard } from "@/components/sections/case-card";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -18,12 +19,12 @@ export function HomeStack({ heading, accent, sub, layers }: Home["stack"]) {
   return (
     <Section id="stack" aria-labelledby="stack-heading">
       <Container>
-        <div className="mb-[clamp(2.5rem,4.4vw,4rem)] grid items-end gap-x-24 gap-y-5 lg:grid-cols-2">
+        <Reveal stagger={110} className="mb-[clamp(2.5rem,4.4vw,4rem)] grid items-end gap-x-24 gap-y-5 lg:grid-cols-2">
           <h2 id="stack-heading" className="max-w-[51rem] text-display text-balance">
             {heading} <span className="text-brand-vivid">{accent}</span>
           </h2>
           <p className="max-w-[32.5rem] text-body leading-[1.6] text-copy">{sub}</p>
-        </div>
+        </Reveal>
         <StackLayers layers={layers} />
       </Container>
     </Section>
@@ -43,13 +44,13 @@ export function HomeWork({ eyebrow, eyebrowDetail, heading, link, slugs }: Home[
           title={heading}
           action={<TextLink href={link.href}>{link.label}</TextLink>}
         />
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <Reveal as="ul" stagger={110} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => (
             <li key={card.slug}>
               <CaseCard card={card} sizes="(min-width: 1080px) 33vw, (min-width: 760px) 50vw, 100vw" />
             </li>
           ))}
-        </ul>
+        </Reveal>
       </Container>
     </Section>
   );
@@ -68,7 +69,8 @@ export function HomeIndustries({ eyebrow, heading, accent, lede, link, items }: 
           lede={lede}
           action={<TextLink href={link.href}>{link.label}</TextLink>}
         />
-        <ul className="grid gap-px overflow-hidden rounded-panel bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
+        {/* The grid rises as one: its cells share hairline gaps that would show grey if they rose apart. */}
+        <Reveal as="ul" className="grid gap-px overflow-hidden rounded-panel bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-5">
           {items.map((item) => (
             <li key={item.id} className="bg-paper">
               <SmartLink
@@ -77,12 +79,12 @@ export function HomeIndustries({ eyebrow, heading, accent, lede, link, items }: 
               >
                 {/* On phones the icon, name and arrow share a row, with the problem under the name. */}
                 <span className="contents sm:flex sm:items-center sm:justify-between">
-                  <span className="grid size-10 place-items-center rounded-sm bg-panel-2 text-brand transition-colors duration-(--duration-base) group-hover/industry:bg-brand group-hover/industry:text-paper">
+                  <span className="grid size-10 place-items-center rounded-sm bg-panel-2 text-brand transition-colors duration-(--duration-base) group-hover/industry:bg-brand group-hover/industry:text-paper group-focus-visible/industry:bg-brand group-focus-visible/industry:text-paper motion-safe:transition-[background-color,color,scale] motion-safe:group-hover/industry:scale-105">
                     <Icon name={item.icon} className="size-5" />
                   </span>
                   <span
                     aria-hidden="true"
-                    className="col-start-3 row-start-1 text-faint transition-[translate,color] duration-(--duration-base) group-hover/industry:translate-x-1 group-hover/industry:text-brand motion-reduce:transition-none"
+                    className="col-start-3 row-start-1 text-faint transition-[translate,color] duration-(--duration-base) group-hover/industry:translate-x-1 group-hover/industry:text-brand group-focus-visible/industry:translate-x-1 group-focus-visible/industry:text-brand motion-reduce:transition-none"
                   >
                     →
                   </span>
@@ -92,7 +94,7 @@ export function HomeIndustries({ eyebrow, heading, accent, lede, link, items }: 
               </SmartLink>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </Container>
     </Section>
   );
@@ -111,7 +113,7 @@ export function HomeProcess({ eyebrow, heading, accent, items, link }: Home["pro
           action={<TextLink href={link.href}>{link.label}</TextLink>}
         />
         <PlayGate threshold={0.4}>
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal as="ol" stagger={120} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {items.map((step, index) => (
               <li key={step.title} className="relative border-t-2 border-line-strong pt-6">
                 <span aria-hidden="true" data-step={index} className={processStyles.line} />
@@ -120,7 +122,7 @@ export function HomeProcess({ eyebrow, heading, accent, items, link }: Home["pro
                 <p className="mt-2 text-small text-pretty text-copy">{step.body}</p>
               </li>
             ))}
-          </ol>
+          </Reveal>
         </PlayGate>
       </Container>
     </Section>

@@ -10,7 +10,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-md supports-backdrop-filter:bg-paper/85">
       <div className="mx-auto box-content flex h-(--header-h) max-w-site items-center gap-6 px-gutter xl:gap-10">
-        <Link href="/" aria-label={navigation.homeLabel} className="-m-1 shrink-0 p-1 text-[2rem]">
+        <Link href="/" aria-label={navigation.homeLabel} className="-m-1 flex shrink-0 items-center p-1 text-[2rem] leading-none">
           <Logo />
         </Link>
         <DesktopNav />

@@ -37,14 +37,13 @@ export function LogoMark({ className = "", title, surface = "light" }: LogoMarkP
     >
       {title && <title>{title}</title>}
       <path fill="currentColor" stroke="none" d={markPaths.block} />
-      <path fill="currentColor" stroke="none" d={markPaths.spark} />
-      <path
-        fill="none"
-        strokeWidth={9}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d={markPaths.chevron + markPaths.underscore}
-      />
+      {/* The spark turns and the underscore blinks like a cursor while the
+          logo's link is hovered or focused; see .logo-spark in globals.css. */}
+      <path fill="currentColor" stroke="none" d={markPaths.spark} className="logo-spark" />
+      <g fill="none" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round">
+        <path d={markPaths.chevron} />
+        <path d={markPaths.underscore} className="logo-caret" />
+      </g>
     </svg>
   );
 }
@@ -56,12 +55,14 @@ const textColours = {
 
 // The name in wide capitals beside the symbol, one line, sized in units of
 // the symbol's 113-unit box so the lockup scales from one font size. The
-// trailing negative margin cancels the tracking after the last letter.
+// trailing negative margin cancels the tracking after the last letter. The
+// name centres on the block, not the whole symbol (the spark lifts that):
+// the block's middle sits 12.5 units below the box's, 0.24 of the name's em.
 function LogoText({ surface = "light" }: { surface?: Surface }) {
   return (
     <span
       aria-hidden="true"
-      className={`ms-[calc(26em/113)] font-display text-[length:calc(52em/113)] leading-none font-medium tracking-[0.16em] me-[-0.16em] whitespace-nowrap uppercase ${textColours[surface]}`}
+      className={`relative top-[0.24em] ms-[calc(26em/113)] font-display text-[length:calc(52em/113)] leading-none font-medium tracking-[0.16em] me-[-0.16em] whitespace-nowrap uppercase ${textColours[surface]}`}
     >
       {company.name}
     </span>
@@ -73,11 +74,15 @@ type LogoProps = {
   surface?: Surface;
 };
 
-/** The full lockup. Font size sets the symbol's height, with 28px as the floor. */
+/**
+ * The full lockup. Font size sets the symbol's height, with 28px as the floor.
+ * It lifts by the spark's share of the height, so the block and the name, not
+ * the whole symbol, sit on the centre line of whatever holds it.
+ */
 export function Logo({ className = "", surface = "light" }: LogoProps) {
   return (
-    <span role="img" aria-label={company.name} className={`inline-flex align-top ${className}`}>
-      <span className="flex items-center text-[length:max(1em,28px)] leading-none">
+    <span role="img" aria-label={company.name} className={`inline-flex items-center align-middle leading-none ${className}`}>
+      <span className="relative top-[calc(-12.5em/113)] flex items-center text-[length:max(1em,28px)] leading-none">
         <LogoMark surface={surface} className="shrink-0" />
         <LogoText surface={surface} />
       </span>

@@ -28,7 +28,7 @@ export function SupportOptions({ id = "support", heading, lede, items }: Support
       <Container>
         <SectionHeader id={headingId} title={heading} lede={lede} />
         <Reveal className="overflow-hidden rounded-panel border border-line bg-paper shadow-card">
-          <ul className="-mr-px -mb-px grid sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal as="ul" stagger={90} className="-mr-px -mb-px grid sm:grid-cols-2 lg:grid-cols-4">
             {items.map((item) => (
               <li key={item.title} className="border-r border-b border-line p-6 sm:p-7">
                 <span
@@ -51,7 +51,7 @@ export function SupportOptions({ id = "support", heading, lede, items }: Support
                 {item.body ? <p className="mt-2.5 text-pretty text-copy">{item.body}</p> : null}
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Reveal>
       </Container>
     </Section>

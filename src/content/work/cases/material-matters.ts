@@ -14,7 +14,7 @@ export const materialMatters = {
   slug: "material-matters",
   featured: false,
   meta: {
-    title: "Material Matters: ERP, web store and AI assistant",
+    title: "Material Matters: ERP, store and AI assistant",
     description:
       "An ERP for SAGA's India distributor: one 917-product catalog feeds every quote, GST invoice, purchase order and the online store.",
   },

@@ -9,7 +9,7 @@ export const teamAssistant = {
   icon: "book",
   short: "Ask your company's records a question in plain words and get an answer with its source.",
   meta: {
-    title: "Team Assistant: ask your company's records, get sourced answers",
+    title: "Team Assistant: private AI for company records",
     description:
       "A private AI assistant that searches your orders, products and documents, answers your team in plain words and shows where each answer came from.",
   },

@@ -7,7 +7,7 @@ export const covisurance = {
   meta: {
     title: "Covisurance: a health-insurance web app",
     description:
-      "A health-insurance web app built solo in 2022: users apply for cover, pay premiums through Razorpay and file claims, with admin approval and email notifications.",
+      "A health-insurance web app built solo in 2022: users apply for cover, pay premiums through Razorpay and file claims, with admin approval and emails.",
   },
   title: "Covisurance: apply for health cover, pay and claim, all online",
   client: "Covisurance",

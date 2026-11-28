@@ -437,7 +437,7 @@ type InsightsPage = {
 
 export const insightsPage = {
   meta: {
-    title: "Insights: articles on AI, websites and software",
+    title: "Insights: AI, websites and software articles",
     description:
       "Short articles from the PixelKrafts team on AI, business websites and the software behind them, written for companies in India and abroad.",
   },

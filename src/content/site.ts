@@ -1,6 +1,59 @@
 import type { Detail } from "@/content/types";
 import { site } from "@/lib/site";
 
+// A Google Maps search for an address, opened in a new tab.
+const mapsUrl = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` as const;
+
+export type Office = {
+  city: string;
+  country: string;
+  /** "Head office" for the first one; the others are plain offices. */
+  kind: string;
+  lines: readonly string[];
+  map: `https://${string}`;
+  /** For schema.org PostalAddress. */
+  postal: { street: string; locality: string; region: string; code: string; country: string };
+};
+
+// The owner's three offices, head office first. Every page that shows an address reads it from here.
+const offices = [
+  {
+    city: "New Delhi",
+    country: "India",
+    kind: "Head office",
+    lines: ["WeWork, 3rd Floor, Worldmark 6A", "Aerocity, New Delhi 110037", "India"],
+    map: mapsUrl("WeWork Worldmark 6A, Aerocity, New Delhi 110037, India"),
+    postal: { street: "WeWork, 3rd Floor, Worldmark 6A, Aerocity", locality: "New Delhi", region: "Delhi", code: "110037", country: "IN" },
+  },
+  {
+    city: "Ludhiana",
+    country: "India",
+    kind: "Office",
+    lines: [
+      "SCO-2, LGF · SCO-1, 3rd Floor, Noble Enclave",
+      "Opp. Hotel Park Plaza, Ferozepur Road",
+      "Ludhiana, Punjab 141001, India",
+    ],
+    map: mapsUrl("Noble Enclave, Opp. Hotel Park Plaza, Ferozepur Road, Ludhiana, Punjab 141001, India"),
+    postal: {
+      street: "SCO-2, LGF · SCO-1, 3rd Floor, Noble Enclave, Opp. Hotel Park Plaza, Ferozepur Road",
+      locality: "Ludhiana",
+      region: "Punjab",
+      code: "141001",
+      country: "IN",
+    },
+  },
+  {
+    city: "Saint John",
+    country: "Canada",
+    kind: "Office",
+    lines: ["120 University Avenue", "Saint John, NB E2K 1Z3", "Canada"],
+    map: mapsUrl("120 University Avenue, Saint John, NB E2K 1Z3, Canada"),
+    postal: { street: "120 University Avenue", locality: "Saint John", region: "NB", code: "E2K 1Z3", country: "CA" },
+  },
+] as const satisfies readonly Office[];
+
 export const company = {
   name: site.name,
   legalName: "PixelKrafts Software Solutions",
@@ -15,7 +68,7 @@ export const company = {
   },
   whatsapp: "https://wa.me/917579966178",
   bookingUrl: "https://cal.com/shujaurrahman",
-  address: ["Pilibhit 262001", "Uttar Pradesh, India"],
+  offices,
   hours: "Monday to Saturday, 10:00–18:00 India time (UTC+5:30)",
   msme: {
     label: "Registered MSME (Udyam)",
@@ -46,7 +99,7 @@ export const company = {
 export const companyFacts = {
   name: { label: "Name", value: company.legalName },
   registration: { label: "Registration", value: `${company.msme.label}: ${company.msme.number}` },
-  office: { label: "Office", value: company.address.join(", ") },
+  office: { label: "Head office", value: company.offices[0].lines.join(", ") },
   hours: { label: "Hours", value: company.hours },
   email: { label: "Email", value: company.email.general, href: `mailto:${company.email.general}` },
   whatsapp: { label: "WhatsApp", value: company.phone.display, href: company.whatsapp },

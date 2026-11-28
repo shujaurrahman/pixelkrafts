@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
@@ -38,14 +39,14 @@ export function Faq({ id = "faq", eyebrow = "FAQ", heading, lede, items, footnot
           ) : null}
         </div>
         <div>
-          <div className={styles.list}>
+          <Reveal stagger={60} className={styles.list}>
             {items.map((item, index) => (
               <details key={item.q} name={id} open={index === 0} className="group border-t border-divider last:border-b">
-                <summary className="group/q flex min-h-17 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-title [&::-webkit-details-marker]:hidden">
+                <summary className="group/q flex min-h-17 cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-title transition-colors duration-(--duration-base) hover:text-brand focus-visible:text-brand [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <span
                     aria-hidden="true"
-                    className="relative size-[30px] flex-none rounded-full border border-divider transition-colors duration-320 ease-out group-hover/q:border-brand group-hover/q:text-brand group-open:border-brand group-open:bg-brand group-open:text-paper motion-reduce:transition-none"
+                    className="relative size-[30px] flex-none rounded-full border border-divider transition-[color,background-color,border-color,rotate] duration-320 ease-out group-hover/q:border-brand group-hover/q:text-brand group-focus-visible/q:border-brand group-open:rotate-90 group-open:border-brand group-open:bg-brand group-open:text-paper motion-reduce:transition-none"
                   >
                     <span className="absolute inset-x-[8.5px] top-[13.2px] h-[1.6px] rounded-full bg-current" />
                     <span className="absolute inset-y-[8.5px] left-[13.2px] w-[1.6px] rounded-full bg-current transition-transform duration-320 ease-out group-open:scale-y-0 motion-reduce:transition-none" />
@@ -61,7 +62,7 @@ export function Faq({ id = "faq", eyebrow = "FAQ", heading, lede, items, footnot
                 </div>
               </details>
             ))}
-          </div>
+          </Reveal>
           {footnote ? <p className="mt-6 text-small text-muted">{footnote}</p> : null}
         </div>
       </Container>

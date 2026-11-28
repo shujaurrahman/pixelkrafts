@@ -47,19 +47,22 @@ export function TeamGrid({ items }: TeamGridProps) {
     <div className="@container">
       <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6">
         {tiles.map((person, index) => (
-          <Reveal as="li" key={person.name} delay={index * 70} className="flex flex-col">
+          <Reveal as="li" key={person.name} delay={index * 70} className="zoom-host flex flex-col">
             <div
               className="relative aspect-[4/5] overflow-hidden rounded-card bg-tint"
               style={person.crop ? cropStyle(person.crop) : undefined}
             >
-              <Image
-                src={person.photo.image}
-                alt={person.photo.alt}
-                fill
-                placeholder="blur"
-                sizes={tileSizes(person.crop?.zoom)}
-                className={cx("object-cover contrast-[1.05] grayscale", person.crop && cropClass)}
-              />
+              {/* The crop zooms the photo itself, so the hover zoom sits on a layer around it. */}
+              <div className="zoom-media absolute inset-0">
+                <Image
+                  src={person.photo.image}
+                  alt={person.photo.alt}
+                  fill
+                  placeholder="blur"
+                  sizes={tileSizes(person.crop?.zoom)}
+                  className={cx("object-cover contrast-[1.05] grayscale", person.crop && cropClass)}
+                />
+              </div>
             </div>
             <h3 className={cx("mt-4", nameClass)}>{person.name}</h3>
             <p className="mt-1 text-small text-muted">{person.title}</p>

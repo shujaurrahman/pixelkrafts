@@ -10,9 +10,9 @@ export const orosilver = {
   slug: "orosilver",
   featured: false,
   meta: {
-    title: "OroSilver: an online store for silver jewellery",
+    title: "OroSilver: a silver jewellery online store",
     description:
-      "A WooCommerce store for OroSilver's 92.5 sterling-silver and imitation jewellery, built on WordPress and Elementor in 2025, with offers, sale pricing and a wishlist.",
+      "A WooCommerce store for OroSilver's 92.5 sterling-silver and imitation jewellery, built on WordPress and Elementor in 2025, with offers and a wishlist.",
   },
   title: "OroSilver: a jewellery store with offers, sale pricing and a wishlist",
   client: "OroSilver",

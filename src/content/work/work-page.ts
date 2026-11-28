@@ -19,10 +19,12 @@ import { jkGlobalTrade } from "./cases/jk-global-trade";
 import { labTracker } from "./cases/lab-tracker";
 import { malila } from "./cases/malila";
 import { materialMatters } from "./cases/material-matters";
+import { materialMattersEstore } from "./cases/material-matters-estore";
 import { orosilver } from "./cases/orosilver";
 import { powertrack } from "./cases/powertrack";
 import { saga } from "./cases/saga";
 import { sanatanGifts } from "./cases/sanatan-gifts";
+import { theBoxCo } from "./cases/the-box-co";
 import { whatsappAssistant } from "./cases/whatsapp-assistant";
 import { xterraEdze } from "./cases/xterra-edze";
 import { zivaana } from "./cases/zivaana";
@@ -42,6 +44,7 @@ export const sectors = [
   "Consulting",
   "Agriculture & exports",
   "Gifts & handicrafts",
+  "Packaging",
   "Education",
   "Research",
   "Public services",
@@ -160,6 +163,40 @@ const items = [
     href: "/work/powertrack",
     external: { label: "powertrack.online", href: "https://www.powertrack.online/" },
     image: powertrack.card.image,
+  },
+  {
+    slug: "material-matters-estore",
+    name: "Material Matters eStore",
+    kind: "Next.js store · Razorpay",
+    client: "Material Matters",
+    industry: "Office chairs, India",
+    sector: "Furniture & interiors",
+    markets: ["India"],
+    title: "An office chair store with GST prices, delivery and installation",
+    fact: materialMattersEstore.card.fact,
+    chips: ["2026"],
+    status: "live",
+    filters: ["web-platforms"],
+    href: "/work/material-matters-estore",
+    external: { label: "estore.materialmatters.in", href: "https://estore.materialmatters.in/" },
+    image: materialMattersEstore.card.image,
+  },
+  {
+    slug: "the-box-co",
+    name: "The Box Co",
+    kind: "PHP store · Razorpay",
+    client: "The Box Co",
+    industry: "Packaging manufacturing, Mumbai",
+    sector: "Packaging",
+    markets: ["India"],
+    title: "A packaging factory's catalogue, with rates and minimums on every product",
+    fact: theBoxCo.card.fact,
+    chips: ["2026"],
+    status: "live",
+    filters: ["web-platforms"],
+    href: "/work/the-box-co",
+    external: { label: "theboxco.co.in", href: "https://theboxco.co.in/" },
+    image: theBoxCo.card.image,
   },
   {
     slug: "abhimgaao",
@@ -549,7 +586,7 @@ const [projectsShipped, years, , clients] = company.stats;
 
 export const workPage = {
   meta: {
-    title: "Work: ERPs, AI agents, apps and websites we have shipped",
+    title: "Case studies: ERPs, AI agents, apps and sites",
     description:
       "Case studies from PixelKrafts: ERPs, online stores, AI agents, mobile apps and company sites for clients in India, the UAE, Canada and the US.",
   },

@@ -8,9 +8,9 @@ export const aiSearchVisibility = {
   icon: "ai-search",
   short: "Get your business named when people ask ChatGPT, Gemini or Google AI (AEO and GEO).",
   meta: {
-    title: "AI search visibility: get recommended by ChatGPT, Gemini and Google AI (AEO & GEO)",
+    title: "AI search visibility: AEO and GEO services",
     description:
-      "Answer engine optimisation (AEO) and generative engine optimisation (GEO): we find the questions your buyers ask AI, fix the gaps and publish the pages AI needs to recommend you.",
+      "AEO and GEO services: we find the questions buyers ask ChatGPT, Gemini and Google AI, fix the gaps and publish the pages AI needs to name you.",
   },
   hero: {
     eyebrow: "Service",
@@ -83,6 +83,10 @@ export const aiSearchVisibility = {
     {
       q: "Is this different from SEO?",
       a: "It builds on it. Good SEO still helps, but AI tools also look for direct answers, structured facts and mentions on other trusted sites. We work on all three.",
+    },
+    {
+      q: "Who needs AEO and GEO services?",
+      a: "Any business whose buyers research before they choose: clinics, schools, shops, factories, software firms and service companies. If people ask AI who to hire or what to buy in your field, AI search visibility matters to you.",
     },
     {
       q: "How long until we see results?",

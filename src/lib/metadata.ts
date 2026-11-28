@@ -29,7 +29,7 @@ export function pageMetadata({ title, description, path }: PageMetadataInput): M
       url: path,
       siteName: site.name,
       type: "website",
-      locale: "en_US",
+      locale: "en_IN",
       images: [shareImage],
     },
     twitter: {

@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -27,7 +28,7 @@ export function RuleGrid({ id = "rules", heading, lede, items }: RuleGridProps) 
       <Container className="relative">
         <SectionHeader id={headingId} title={keepCompounds(heading)} lede={lede} />
         <div className="ink-raised overflow-hidden">
-          <ol className="-mr-px -mb-px grid md:grid-cols-2 lg:grid-cols-3">
+          <Reveal as="ol" stagger={80} className="-mr-px -mb-px grid md:grid-cols-2 lg:grid-cols-3">
             {items.map((rule, index) => (
               <li
                 key={rule.title}
@@ -52,7 +53,7 @@ export function RuleGrid({ id = "rules", heading, lede, items }: RuleGridProps) 
                 ) : null}
               </li>
             ))}
-          </ol>
+          </Reveal>
         </div>
       </Container>
     </Section>

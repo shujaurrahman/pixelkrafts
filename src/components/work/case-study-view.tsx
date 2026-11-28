@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/reveal";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { CaseCard } from "@/components/sections/case-card";
@@ -141,7 +142,7 @@ export function CaseStudyView({ study }: { study: WorkCase }) {
             }
           />
           {/* Three compact cards from 760px; on phones, three rows that keep the pager in reach. */}
-          <ul className="hidden gap-x-6 gap-y-12 md:grid md:grid-cols-3">
+          <Reveal as="ul" stagger={110} className="hidden gap-x-6 gap-y-12 md:grid md:grid-cols-3">
             {more.map((card) => (
               <li key={card.slug}>
                 {/* Three to a row leaves no room for chips or the live link. */}
@@ -151,7 +152,7 @@ export function CaseStudyView({ study }: { study: WorkCase }) {
                 />
               </li>
             ))}
-          </ul>
+          </Reveal>
           <ul className="divide-y divide-divider border-y border-divider md:hidden">
             {more.map((card) => (
               <li key={card.slug}>

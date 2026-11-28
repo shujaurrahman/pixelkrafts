@@ -13,7 +13,7 @@ export const eubiq = {
   slug: "eubiq",
   featured: false,
   meta: {
-    title: "Eubiq India: a product site for hospital panels",
+    title: "Eubiq India: product site for hospital panels",
     description:
       "eubiq.in went from an empty domain to a Next.js 15 product site for hospital bed-head panels, live since March 2025, with a seven-finish color picker.",
   },

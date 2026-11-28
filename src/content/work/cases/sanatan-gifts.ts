@@ -10,9 +10,9 @@ export const sanatanGifts = {
   slug: "sanatan-gifts",
   featured: false,
   meta: {
-    title: "Sanatan Gifts: an online store for handcrafted idols",
+    title: "Sanatan Gifts: a store for handcrafted idols",
     description:
-      "A WooCommerce store for Sanatan Gifts, which sells handcrafted idols and heritage statues, with festival gift pages, buying guides, an FAQ and a newsletter.",
+      "A WooCommerce store for Sanatan Gifts, which sells handcrafted idols and heritage statues, with festival gift pages, buying guides, an FAQ and newsletter.",
   },
   title: "Sanatan Gifts: a store for handcrafted idols, with gift pages and buying guides",
   client: "Sanatan Gifts",
