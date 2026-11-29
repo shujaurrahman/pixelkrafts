@@ -15,26 +15,32 @@ function hasTile(person: TeamMember): person is TiledMember {
 }
 
 /**
- * Tile widths: half the page on phones, then half of the team column beside the
- * heading from 760px, 343px at most. A zoomed crop shows the photo larger than
- * its tile, so it asks for more pixels.
+ * Photo widths: two fifths of the page on phones, a third of it from 600px,
+ * then a third of the team column beside the heading from 1080px, 265px at
+ * most. A zoomed crop shows the photo larger than its tile, so it asks for
+ * more pixels.
  */
 function tileSizes(zoom = 1) {
   return [
-    `(min-width: 80rem) ${Math.ceil(343 * zoom)}px`,
-    `(min-width: 47.5rem) ${Math.ceil(25 * zoom)}vw`,
-    `${Math.ceil(47 * zoom)}vw`,
+    `(min-width: 90rem) ${Math.ceil(265 * zoom)}px`,
+    `(min-width: 67.5rem) ${Math.ceil(19 * zoom)}vw`,
+    `(min-width: 37.5rem) ${Math.ceil(31 * zoom)}vw`,
+    `${Math.ceil(38 * zoom)}vw`,
   ].join(", ");
 }
 
-const nameClass = "text-lede leading-snug xl:text-title";
+const nameClass = "text-lede leading-snug text-balance xl:text-title";
 
 /**
- * Leaders with a photo and a title get a 4:5 tile with their bio and links, two
- * to a row. Anyone still missing either is listed under the tiles as a compact
- * entry, their name beside a small monogram tile, so no tile reads as a missing
- * photo. From 24rem wide, enough for a full name in each column, the entries sit
- * two to a row in line with the tiles; narrower, they stack, so a name never
+ * Leaders with a photo and a title get a 4:5 photo with their bio and links:
+ * on phones one leader to a row, the photo beside the words; from 600px three
+ * tiles to a row, each tile's photo, name, title and bio on rows shared across
+ * the grid, so a name that wraps keeps the titles beside it level.
+ *
+ * Anyone still missing either is listed under the tiles as a compact entry,
+ * their name beside a small monogram tile, so no tile reads as a missing photo.
+ * From 24rem wide, enough for a full name in each column, the entries sit two
+ * to a row in line with the tiles; narrower, they stack, so a name never
  * breaks. Adding a photo and a title in team.ts turns an entry into a full tile.
  * The photos were taken in different light, so one black-and-white grade makes
  * them read as a set.
@@ -45,11 +51,16 @@ export function TeamGrid({ items }: TeamGridProps) {
 
   return (
     <div className="@container">
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6">
+      <ul className="grid gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10">
         {tiles.map((person, index) => (
-          <Reveal as="li" key={person.name} delay={index * 70} className="zoom-host flex flex-col">
+          <Reveal
+            as="li"
+            key={person.name}
+            delay={index * 70}
+            className="zoom-host flex items-start gap-4 sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:gap-0"
+          >
             <div
-              className="relative aspect-[4/5] overflow-hidden rounded-card bg-tint"
+              className="relative aspect-[4/5] w-2/5 flex-none overflow-hidden rounded-card bg-tint sm:w-auto"
               style={person.crop ? cropStyle(person.crop) : undefined}
             >
               {/* The crop zooms the photo itself, so the hover zoom sits on a layer around it. */}
@@ -64,15 +75,20 @@ export function TeamGrid({ items }: TeamGridProps) {
                 />
               </div>
             </div>
-            <h3 className={cx("mt-4", nameClass)}>{person.name}</h3>
-            <p className="mt-1 text-small text-muted">{person.title}</p>
-            {person.bio ? <p className="mt-3 text-small text-pretty text-copy">{person.bio}</p> : null}
-            {person.links?.map((link) => (
-              <TextLink key={link.href} href={link.href} arrow className="mt-1 self-start text-small">
-                <span className="sr-only">{person.name}, </span>
-                {link.label}
-              </TextLink>
-            ))}
+            {/* On phones the words stack beside the photo; from 600px they join the tile's shared rows. */}
+            <div className="min-w-0 flex-1 sm:contents">
+              <h3 className={cx("sm:mt-4", nameClass)}>{person.name}</h3>
+              <p className="mt-1 text-small text-muted">{person.title}</p>
+              <div className="flex flex-col items-start">
+                {person.bio ? <p className="mt-3 text-small text-pretty text-copy">{person.bio}</p> : null}
+                {person.links?.map((link) => (
+                  <TextLink key={link.href} href={link.href} arrow className="mt-1 text-small">
+                    <span className="sr-only">{person.name}, </span>
+                    {link.label}
+                  </TextLink>
+                ))}
+              </div>
+            </div>
           </Reveal>
         ))}
       </ul>

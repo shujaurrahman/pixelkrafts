@@ -1,5 +1,4 @@
 import monisParvez from "@/assets/team/monis-parvez.webp";
-import rushilMunjal from "@/assets/team/rushil-munjal.webp";
 import shujaUrRahman from "@/assets/team/shuja-ur-rahman.webp";
 import syedFaizanJeelani from "@/assets/team/syed-faizan-jeelani.webp";
 import type { Leader } from "@/content/types";
@@ -13,8 +12,8 @@ export type PhotoCrop = { x: number; y: number; zoom: number };
 
 export type TeamMember = Leader & { crop?: PhotoCrop };
 
-// The founders, then the leads. Rushil's and Monis's photos are cut to the
-// tiles' 4:5 already, so they need no crop. Anyone added without a photo and a
+// The founders, then the project lead. Monis's photo is cut to the tiles'
+// 4:5 already, so it needs no crop. Anyone added without a photo and a
 // title shows as a compact entry with their initials (the monogram) instead.
 export const leadership = [
   {
@@ -31,13 +30,6 @@ export const leadership = [
     bio: "Creative technologist. Leads UI/UX and product design.",
     photo: { image: syedFaizanJeelani, alt: "Syed Faizan Jeelani" },
     links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/syed-faizan-jeelani-811378250/" }],
-  },
-  {
-    name: "Rushil Munjal",
-    title: "Head of Client Partnerships",
-    bio: "Leads client relationships and partnerships.",
-    photo: { image: rushilMunjal, alt: "Rushil Munjal" },
-    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/rushil-munjal-a952b6148/" }],
   },
   {
     name: "Monis Parvez",

@@ -71,7 +71,7 @@ Agents draft code, tests and docs, and run the checks. Engineers review every ch
 - 8+ years building software
 - 15+ people: engineers, designers, AI and QA specialists
 - 30+ clients, including companies in India, the UAE, Canada and the US
-- Leadership: Shuja Ur Rahman (Co-Founder & Technical Lead), Syed Faizan Jeelani (Co-Founder & Creative Director), Rushil Munjal (Head of Client Partnerships), Monis Parvez (Project Lead)
+- Leadership: Shuja Ur Rahman (Co-Founder & Technical Lead), Syed Faizan Jeelani (Co-Founder & Creative Director), Monis Parvez (Project Lead)
 - Registered MSME (Udyam): UDYAM-UP-60-0038284
 - Head office: WeWork, 3rd Floor, Worldmark 6A, Aerocity, New Delhi 110037, India
 - Office: 120 University Avenue, Saint John, NB E2K 1Z3, Canada

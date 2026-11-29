@@ -36,13 +36,13 @@ export default function AboutPage() {
       <TrustStandards />
 
       <Section id="leadership" tone="tint" aria-labelledby="leadership-heading">
-        {/* The page's 5fr/7fr split, but from 760px rather than 1080px: between those widths the leaders' tiles would otherwise fill the full width and grow too large. */}
-        <Container className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-16">
+        {/* From 1080px the heading takes a third of the width and the three leaders sit in a row beside it, wide enough for a name on one line; narrower, the heading sits above them. */}
+        <Container className="grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-x-16">
           <SectionHeader
             id="leadership-heading"
             title={leadership.heading}
             lede={leadership.lede}
-            className="md:sticky md:top-[calc(var(--header-h)+2rem)] md:mb-0 md:self-start"
+            className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:mb-0 lg:self-start"
           />
           <TeamGrid items={leadership.items} />
         </Container>
