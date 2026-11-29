@@ -16,6 +16,10 @@ const column = (title: string, menu: NavMenu, take?: (heading: string) => boolea
 
 type FooterColumn = { title: string; links: readonly Cta[] };
 
+// The Company menu's links, with Work after About and Contact at the end.
+const companyLinks = companyMenu.groups.flatMap((group) => group.items.map(({ label, href }) => ({ label, href })));
+const isAbout = (link: Cta) => link.href === "/about";
+
 export const footer = {
   homeLabel: `${company.name} home`,
   // The statement at the top of the footer card: plain, then the accent line.
@@ -24,14 +28,12 @@ export const footer = {
     accent: "Then we hand you the keys.",
     lede: "An AI-native software company with offices in New Delhi and Saint John. A fixed plan and price before we start, releases every week while we build, and the code is yours on full payment.",
   },
-  // Beside the statement on every page but home, which closes with its own.
+  // Beside the statement, on pages that don't close with a call to action of their own.
   cta: { link: navigation.cta, secondary: ctas.call },
   offices: {
     heading: "Our offices",
-    detail: "India · Canada",
-    all: { label: "All offices", href: "/locations" },
     mapLabel: "Open in Google Maps",
-    // Each office card opens its city page; the map link sits beside it.
+    // Each office's city opens its page; the map link sits under the address.
     items: locations.map(({ slug, office }) => ({ href: locationHref(slug), office })),
   },
   navLabel: "Footer",
@@ -43,8 +45,9 @@ export const footer = {
     {
       title: "Company",
       links: [
-        ...companyMenu.groups.flatMap((group) => group.items.map(({ label, href }) => ({ label, href }))),
+        ...companyLinks.filter(isAbout),
         { label: work.label, href: work.href },
+        ...companyLinks.filter((link) => !isAbout(link)),
         { label: "Contact", href: "/contact" },
       ],
     },
@@ -62,12 +65,11 @@ export const footer = {
     hours: company.hours,
     offices: company.offices,
   },
+  // NDA and Security sit in the Company column and the promises, so not here too.
   legal: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },
     { label: "Refunds", href: "/refund" },
-    { label: "NDA policy", href: "/nda" },
-    { label: "Security", href: "/security" },
   ],
   socials: company.socials.map((profile) => ({ ...profile, name: `${company.name} on ${profile.label}` })),
   socialsLabel: "Follow us",

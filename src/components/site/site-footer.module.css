@@ -1,16 +1,15 @@
-/* The footer's backdrop: pale lavender at the top, deepening through the
-   brand violet to its deep shade at the foot, where the wordmark sits, with
-   two soft lights and a fine white dot texture that fades in towards the
-   bottom. Everything is paint; nothing moves. */
+/* The footer's backdrop: white where the page above ends, through pale
+   lavender, deepening through the brand violet to its deep shade at the foot,
+   where the wordmark sits, with two soft lights and a fine white dot texture
+   that fades in towards the bottom. Everything is paint; nothing moves. */
 .backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(40% 22% at 6% 0%, rgb(255 255 255 / 0.75), transparent 70%),
     radial-gradient(45% 30% at 100% 22%, rgb(167 139 250 / 0.5), transparent 70%),
     radial-gradient(55% 35% at 0% 78%, rgb(123 47 247 / 0.55), transparent 70%),
-    linear-gradient(180deg, #f4f0ff 0%, #e2d6ff 16%, #b49afb 38%, #8448f5 60%, #6a2ff0 76%, #4b1bb5 90%, #3b1491 100%);
+    linear-gradient(180deg, #fff 0%, #f4f0ff 5%, #e2d6ff 16%, #b49afb 38%, #8448f5 60%, #6a2ff0 76%, #4b1bb5 90%, #3b1491 100%);
 }
 
 .backdrop::after {
@@ -22,59 +21,17 @@
   mask-image: linear-gradient(180deg, transparent 35%, #000 92%);
 }
 
-/* The paper card: white, warming to the faintest violet at its foot, with a
-   deep violet shadow so it floats on the backdrop. */
+/* The paper card: white, warming to the faintest violet at its foot, edged by
+   a violet hairline where it meets the pale top of the backdrop, with a deep
+   violet shadow so it floats. */
 .card {
   position: relative;
   background: linear-gradient(180deg, var(--color-paper) 60%, #fbf9ff);
   box-shadow:
+    0 0 0 1px rgb(59 20 145 / 0.08),
     0 1px 2px rgb(31 32 34 / 0.06),
     0 60px 120px -60px rgb(59 20 145 / 0.7),
     0 24px 48px -32px rgb(31 32 34 / 0.3);
-}
-
-/* Footer links: an underline that sweeps in from the left on hover or focus. */
-.link {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0 1px;
-  padding-bottom: 1px;
-  transition:
-    background-size 350ms var(--ease-out),
-    color 200ms;
-}
-
-.link:focus-visible {
-  background-size: 100% 1px;
-}
-
-/* A contact row's icon, and a social button: they fill violet on hover. */
-.contact .tile,
-.social {
-  transition:
-    background-color 250ms,
-    color 250ms,
-    border-color 250ms,
-    translate 300ms var(--ease-out);
-}
-
-@media (hover: hover) {
-  .link:hover {
-    background-size: 100% 1px;
-  }
-
-  .contact:hover .tile,
-  .social:hover {
-    border-color: var(--color-brand);
-    background-color: var(--color-brand);
-    color: var(--color-paper);
-  }
-
-  .social:hover {
-    translate: 0 -2px;
-  }
-
 }
 
 /* The name across the foot of the page in fading white, cut by the page's
@@ -96,7 +53,7 @@
     .wordmark {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation-range: entry 0% entry 65%;
     }
   }
 }
@@ -110,13 +67,5 @@
   to {
     opacity: 1;
     translate: 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .link,
-  .contact .tile,
-  .social {
-    transition: none;
   }
 }

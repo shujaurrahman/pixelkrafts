@@ -4,7 +4,7 @@ import { Logo, wordmark } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
-import { SmartLink } from "@/components/ui/smart-link";
+import { isWebLink, SmartLink } from "@/components/ui/smart-link";
 import { footer } from "@/content/footer";
 import type { Href, IconName } from "@/content/types";
 import { cx } from "@/lib/cx";
@@ -13,7 +13,15 @@ import styles from "./site-footer.module.css";
 // The year the site was built, so prerendered pages never read the visitor's clock.
 const year = new Date().getFullYear();
 
-const linkClass = cx(styles.link, "text-graphite hover:text-ink");
+/**
+ * From 1080px the page links and the band under them share these four tracks,
+ * so the offices and the social links sit under the columns above them. Each
+ * track stops at its longest line, and the space left over goes between them.
+ */
+const tracks =
+  "lg:grid-cols-[minmax(0,15rem)_minmax(0,15rem)_minmax(0,13rem)_minmax(0,6rem)] lg:justify-between";
+
+const labelClass = "font-mono text-eyebrow text-slate uppercase";
 
 const contactRows: readonly { icon: IconName; label: string; href: Href }[] = [
   { icon: "mail", ...footer.contact.email },
@@ -39,15 +47,17 @@ const socialMarks: Record<string, ReactNode> = {
 };
 
 /**
- * The footer: a paper card floating on a violet gradient, after Antino's. The
- * card holds the statement (with the calls to action, hidden on home, which
- * closes with its own), every page by group, how to reach us, the offices as
- * plain addresses, the promises, then the legal line. Under the card the name
- * runs large across the violet and rises as it scrolls in.
+ * The footer: a paper card floating on a violet gradient. The card holds the
+ * statement (with a call to action, hidden on pages that close with their
+ * own), every page by group, how to reach us beside the two offices, then the
+ * promises and the legal line. Under the card the name runs large across the
+ * violet and rises as it scrolls in.
  */
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden">
+    // Clipped rather than hidden, so the footer isn't a scroll container and the
+    // name's rise follows the page's scroll.
+    <footer className="relative isolate flow-root overflow-hidden supports-[overflow:clip]:overflow-clip">
       <div aria-hidden="true" className={styles.backdrop} />
 
       <Container className="pt-14 sm:pt-20 lg:pt-24">
@@ -57,12 +67,12 @@ export function SiteFooter() {
               <Link href="/" aria-label={footer.homeLabel} className="-m-1 inline-flex p-1 text-[1.75rem] leading-none sm:text-[2.25rem]">
                 <Logo />
               </Link>
-              <p className="mt-8 max-w-[22ch] font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] font-medium tracking-[-0.02em] text-balance text-ink">
-                {footer.statement.heading} <span className="text-brand">{footer.statement.accent}</span>
+              <p className="mt-8 max-w-[22ch] font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] font-normal tracking-[-0.03em] text-balance text-ink">
+                {footer.statement.heading} <span className="block text-brand">{footer.statement.accent}</span>
               </p>
               <p className="mt-6 max-w-[40rem] text-copy text-pretty text-graphite">{footer.statement.lede}</p>
             </div>
-            <div data-footer-cta className="flex flex-wrap gap-3">
+            <div data-footer-cta className="grid gap-3 sm:flex sm:flex-wrap">
               <ButtonLink href={footer.cta.link.href} arrow>
                 {footer.cta.link.label}
               </ButtonLink>
@@ -72,49 +82,93 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-12 border-t border-line pt-12 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,17rem)] lg:gap-16">
-            <nav aria-label={footer.navLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-              {footer.columns.map((group) => (
-                <div key={group.title}>
-                  <p className="font-mono text-micro text-slate uppercase">{group.title}</p>
-                  <ul className="mt-5 grid gap-3 text-small">
-                    {group.links.map((link) => (
-                      <li key={link.href}>
-                        <SmartLink href={link.href} className={linkClass}>
-                          {link.label}
-                        </SmartLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
+          <nav
+            aria-label={footer.navLabel}
+            className={cx(
+              "mt-14 grid grid-cols-[auto_auto] justify-between gap-x-6 gap-y-10 border-t border-line pt-12 md:grid-cols-[repeat(4,auto)] lg:mt-16",
+              tracks,
+            )}
+          >
+            {footer.columns.map((group) => (
+              <div key={group.title}>
+                <h2 className={labelClass}>{group.title}</h2>
+                <ul className="mt-3.5 grid text-small">
+                  {group.links.map((link) => (
+                    <li key={link.href} className="flex">
+                      <SmartLink href={link.href} className="py-1.5 text-graphite transition-[color] hover:text-ink">
+                        <span className="sweep">{link.label}</span>
+                      </SmartLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
 
-            <address className="not-italic">
-              <p className="font-mono text-micro text-slate uppercase">{footer.contact.heading}</p>
-              <ul className="mt-5 grid gap-3 text-small sm:grid-cols-2 lg:grid-cols-1">
-                {contactRows.map((row) => (
-                  <li key={row.href}>
-                    <SmartLink href={row.href} className={cx(styles.contact, "group flex items-center gap-3 text-ink")}>
-                      <span className={cx(styles.tile, "grid size-9 flex-none place-items-center rounded-full border border-line bg-paper text-brand")}>
-                        <Icon name={row.icon} className="size-[1.0625rem]" />
-                      </span>
-                      <span className={cx(styles.link, "tabular-nums")}>{row.label}</span>
+          {/* How to reach us, then the offices, then the social links: one row from
+              1080px; below it the social links come up beside the contacts. */}
+          <div className={cx("mt-12 grid gap-x-6 gap-y-10 border-t border-line pt-12 sm:grid-flow-dense sm:grid-cols-2", tracks)}>
+            <div>
+              <h2 className={labelClass}>{footer.contact.heading}</h2>
+              <address className="mt-3.5 not-italic">
+                <ul className="grid text-small">
+                  {contactRows.map((row) => (
+                    <li key={row.href} className="flex">
+                      <SmartLink href={row.href} className="flex items-center gap-2.5 py-1.5 text-ink">
+                        <Icon name={row.icon} className="size-4 text-slate" />
+                        <span className="sweep tabular-nums">{row.label}</span>
+                        {isWebLink(row.href) ? <Icon name="arrow-up-right" className="size-3.5 text-slate" /> : null}
+                      </SmartLink>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 flex max-w-[16rem] gap-2.5 text-caption text-slate">
+                  <Icon name="clock" className="mt-0.5 size-4" />
+                  {footer.contact.hours}
+                </p>
+              </address>
+            </div>
+
+            {/* Two tracks wide; each office lines up with a column above it. */}
+            <div className="sm:col-span-2 sm:grid sm:grid-cols-subgrid">
+              <h2 className={cx(labelClass, "sm:col-span-2")}>{footer.offices.heading}</h2>
+              <ul className="mt-3.5 grid gap-y-8 sm:col-span-2 sm:grid-cols-subgrid">
+                {footer.offices.items.map(({ href, office }) => (
+                  <li key={office.city} className="flex flex-col items-start text-small">
+                    <SmartLink href={href} className="font-display text-[1.25rem] leading-snug font-medium text-ink transition-[color] hover:text-brand">
+                      <span className="sweep">{office.city}</span>
+                    </SmartLink>
+                    <span className="mt-1 font-mono text-micro text-slate uppercase">
+                      {office.kind} · {office.country}
+                    </span>
+                    <p className="mt-3 text-graphite">
+                      {office.lines.slice(0, -1).map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </p>
+                    <SmartLink href={office.map} className="mt-2 inline-flex min-h-6 items-center gap-1.5 text-caption text-slate transition-[color] hover:text-ink">
+                      <Icon name="pin" className="size-4" />
+                      <span className="sweep">{footer.offices.mapLabel}</span>
+                      <span className="sr-only">, {office.city}</span>
+                      <Icon name="arrow-up-right" className="size-3.5" />
                     </SmartLink>
                   </li>
                 ))}
-                <li className="flex items-start gap-3 text-slate">
-                  <span className="grid size-9 flex-none place-items-center rounded-full border border-line bg-paper text-slate">
-                    <Icon name="clock" className="size-[1.0625rem]" />
-                  </span>
-                  <span className="pt-2 text-caption">{footer.contact.hours}</span>
-                </li>
               </ul>
-              <p className="sr-only">{footer.socialsLabel}</p>
-              <ul className="mt-6 flex gap-2.5">
+            </div>
+
+            <div>
+              <h2 className={labelClass}>{footer.socialsLabel}</h2>
+              {/* Pulled left by the icons' inset, so each mark lines up under the label. */}
+              <ul className="mt-2.5 -ms-3 flex gap-1">
                 {footer.socials.map((profile) => (
                   <li key={profile.url}>
-                    <SmartLink href={profile.url} className={cx(styles.social, "grid size-11 place-items-center rounded-full border border-line bg-panel text-ink")}>
+                    <SmartLink
+                      href={profile.url}
+                      className="grid size-11 place-items-center rounded-full text-slate transition-[color,background-color] hover:bg-panel hover:text-ink"
+                    >
                       <svg
                         viewBox="0 0 24 24"
                         aria-hidden="true"
@@ -132,73 +186,39 @@ export function SiteFooter() {
                   </li>
                 ))}
               </ul>
-            </address>
-          </div>
-
-          <section aria-labelledby="footer-offices" className="mt-14 border-t border-line pt-12">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <h2 id="footer-offices" className="font-display text-title text-ink">
-                {footer.offices.heading}
-              </h2>
-              <p className="flex items-baseline gap-5">
-                <span className="font-mono text-micro text-slate uppercase">{footer.offices.detail}</span>
-                <SmartLink href={footer.offices.all.href} className={cx(styles.link, "text-small font-medium text-brand")}>
-                  {footer.offices.all.label}
-                </SmartLink>
-              </p>
             </div>
-            {/* Plain addresses, side by side, split by a hairline: no cards. */}
-            <ul className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-line">
-              {footer.offices.items.map(({ href, office }) => (
-                <li key={office.city} className="sm:px-8 sm:first:ps-0 sm:last:pe-0">
-                  <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <SmartLink href={href} className={cx(styles.link, "font-display text-[1.25rem] font-medium text-ink hover:text-brand")}>
-                      {office.city}
-                    </SmartLink>
-                    <span className="font-mono text-micro text-slate uppercase">
-                      {office.kind} · {office.country}
-                    </span>
-                  </p>
-                  <p className="mt-3 text-small text-graphite">{office.lines.slice(0, -1).join(", ")}</p>
-                  <SmartLink href={office.map} className={cx(styles.link, "mt-3 inline-flex items-center gap-1.5 text-caption font-medium text-brand")}>
-                    <Icon name="pin" className="size-4" />
-                    {footer.offices.mapLabel}
-                  </SmartLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <div className="mt-12 flex flex-col gap-6 border-t border-line pt-6 lg:flex-row lg:items-center lg:justify-between">
-            <ul className="flex flex-wrap gap-x-8 gap-y-3 text-small">
-              {footer.trust.map((item) => (
-                <li key={item.label}>
-                  <SmartLink href={item.href} className="group inline-flex items-center gap-2 text-slate transition-colors hover:text-ink">
-                    <Icon name={item.icon} className="text-brand transition-transform duration-300 group-hover:scale-110" />
-                    <span className={styles.link}>{item.label}</span>
-                  </SmartLink>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 text-caption text-slate lg:flex-row lg:items-end lg:justify-between">
-            <p>{footer.copyright.replace("{year}", String(year))}</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-micro uppercase lg:justify-end">
-              {footer.legal.map((link) => (
-                <li key={link.href}>
-                  <SmartLink href={link.href} className={cx(styles.link, "text-slate hover:text-ink")}>
-                    {link.label}
+          <div className="mt-12 border-t border-line pt-8">
+            <ul className="flex flex-wrap gap-x-8 gap-y-2 text-small">
+              {footer.trust.map((item) => (
+                <li key={item.label} className="flex">
+                  <SmartLink href={item.href} className="inline-flex min-h-6 items-center gap-2 text-slate transition-[color] hover:text-ink">
+                    <Icon name={item.icon} className="text-faint" />
+                    <span className="sweep">{item.label}</span>
                   </SmartLink>
                 </li>
               ))}
-              <li>
-                {/* A static file, not a page, so a plain link. */}
-                <a href={footer.llms.href} className={cx(styles.link, "text-slate hover:text-ink")}>
-                  {footer.llms.label}
-                </a>
-              </li>
             </ul>
+
+            <div className="mt-6 flex flex-col gap-3 text-caption text-slate lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <p className="text-balance">{footer.copyright.replace("{year}", String(year))}</p>
+                {/* A static file, not a page, so a plain link. */}
+                <a href={footer.llms.href} className="inline-flex min-h-6 items-center transition-[color] hover:text-ink">
+                  <span className="sweep">{footer.llms.label}</span>
+                </a>
+              </div>
+              <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                {footer.legal.map((link) => (
+                  <li key={link.href} className="flex">
+                    <SmartLink href={link.href} className="inline-flex min-h-6 items-center transition-[color] hover:text-ink">
+                      <span className="sweep">{link.label}</span>
+                    </SmartLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </Container>

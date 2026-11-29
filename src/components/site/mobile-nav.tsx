@@ -39,7 +39,7 @@ export function MobileNav() {
         className="m-0 h-dvh max-h-none w-full max-w-none bg-paper p-0 text-ink backdrop:bg-ink/30 open:flex open:flex-col"
       >
         <div className="flex h-(--header-h) shrink-0 items-center justify-between border-b border-line px-gutter">
-          <Link href="/" aria-label={navigation.homeLabel} className="-m-1 p-1 text-[1.5rem] leading-none">
+          <Link href="/" aria-label={navigation.homeLabel} className="-m-1 p-1 text-[1.625rem] leading-none">
             <Logo />
           </Link>
           <button

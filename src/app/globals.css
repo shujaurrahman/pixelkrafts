@@ -621,9 +621,9 @@
   }
 }
 
-/* The home page ends on its own closing band, so the footer's smaller call to
-   action steps aside there. */
-body:has(#home-cta) [data-footer-cta] {
+/* Pages that end on their own call to action (home, the next-steps band, the
+   AI search check, a product's closing) don't repeat it in the footer. */
+body:has(#home-cta, #next-steps, #visibility-check, #start-heading) [data-footer-cta] {
   display: none;
 }
 
