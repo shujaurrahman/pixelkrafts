@@ -153,7 +153,7 @@ export const customSoftware = {
     },
     {
       q: "Are you a custom software development company in Delhi?",
-      a: "Yes. Our head office is in Aerocity, New Delhi, and we have a second office in Ludhiana. We build ERPs, CRMs and dashboards for companies across India and abroad.",
+      a: "Yes. Our head office is in Aerocity, New Delhi, and we have a second office in Saint John, Canada. We build ERPs, CRMs and dashboards for companies across India and abroad.",
       link: { label: "Our New Delhi office", href: "/locations/new-delhi" },
     },
     commonFaq.tech,

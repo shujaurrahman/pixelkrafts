@@ -22,7 +22,7 @@ export const footer = {
   statement: {
     heading: "We build the AI and software your business runs on.",
     accent: "Then we hand you the keys.",
-    lede: "An AI-native software company with offices in New Delhi, Ludhiana and Saint John. A fixed plan and price before we start, releases every week while we build, and the code is yours on full payment.",
+    lede: "An AI-native software company with offices in New Delhi and Saint John. A fixed plan and price before we start, releases every week while we build, and the code is yours on full payment.",
   },
   // Beside the statement on every page but home, which closes with its own.
   cta: { link: navigation.cta, secondary: ctas.call },
@@ -54,13 +54,6 @@ export const footer = {
     { icon: "lock", label: "Need-to-know access to your data", href: "/security" },
     { icon: "key", label: "You own the code on full payment", href: "/terms" },
   ],
-  // PixelKrafts is a vertical of Xterra Edze, shown with its wordmark in one colour.
-  parent: {
-    label: "A vertical of",
-    name: company.parent.name,
-    href: company.parent.url,
-    line: `${company.name} is a vertical of ${company.parent.legalName}.`,
-  },
   contact: {
     heading: "Talk to us",
     email: { label: company.email.general, href: `mailto:${company.email.general}` },
@@ -68,8 +61,6 @@ export const footer = {
     whatsapp: { label: "WhatsApp us", href: company.whatsapp },
     hours: company.hours,
     offices: company.offices,
-    // The number is kept on one line, so it is stored apart from its label.
-    registration: { label: company.msme.label, number: company.msme.number },
   },
   legal: [
     { label: "Privacy", href: "/privacy" },

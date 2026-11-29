@@ -8,7 +8,6 @@ import logoMaterialMatters from "@/assets/clients/material-matters.png";
 import logoOrosilver from "@/assets/clients/orosilver.png";
 import logoSaga from "@/assets/clients/saga.png";
 import logoSanatanGifts from "@/assets/clients/sanatan-gifts.png";
-import logoXterraEdze from "@/assets/clients/xterra-edze.png";
 import logoZivaana from "@/assets/clients/zivaana.png";
 import type { CaseSlug, Href } from "@/content/types";
 
@@ -65,7 +64,6 @@ export const clientLogos = {
       caseHref: "/work/sanatan-gifts",
       height: 54,
     },
-    { slug: "xterra-edze", name: "Xterra Edze", logo: logoXterraEdze, caseHref: "/work/xterra-edze", height: 18 },
     { slug: "abhimgaao", name: "AbhiMgaao", logo: logoAbhimgaao, caseHref: "/work/abhimgaao", height: 60 },
     { slug: "zivaana", name: "Zivaana Fashion", logo: logoZivaana, caseHref: "/work/zivaana", height: 31 },
   ] as const satisfies readonly ClientLogo[],

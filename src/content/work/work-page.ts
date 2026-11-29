@@ -26,7 +26,6 @@ import { saga } from "./cases/saga";
 import { sanatanGifts } from "./cases/sanatan-gifts";
 import { theBoxCo } from "./cases/the-box-co";
 import { whatsappAssistant } from "./cases/whatsapp-assistant";
-import { xterraEdze } from "./cases/xterra-edze";
 import { zivaana } from "./cases/zivaana";
 
 // The countries a client trades in, in the order the strip lists them.
@@ -303,24 +302,6 @@ const items = [
     href: "/work/saga",
     external: { label: "61saga.com", href: "https://www.61saga.com/" },
     image: saga.card.image,
-  },
-  {
-    slug: "xterra-edze",
-    name: "Xterra Edze",
-    kind: "Company website",
-    client: "Xterra Edze",
-    industry: "Our parent company, India and Canada",
-    sector: "Consulting",
-    markets: ["India", "Canada"],
-    title: "Our parent company's site, a page for each of 40 capabilities",
-    fact: "40 capabilities, a page for each",
-    chips: ["2026"],
-    status: "live",
-    role: "Built for our parent company",
-    filters: ["web-platforms"],
-    href: "/work/xterra-edze",
-    external: { label: "xterraedze.com", href: "https://xterraedze.com/" },
-    image: xterraEdze.card.image,
   },
   {
     slug: "gler",

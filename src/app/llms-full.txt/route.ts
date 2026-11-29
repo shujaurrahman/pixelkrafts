@@ -19,7 +19,7 @@ function build() {
   const lines: string[] = [
     "# PixelKrafts: full reference",
     "",
-    `> ${company.legalName} is an AI-native software company in India with offices in New Delhi (head office), Ludhiana and Saint John, Canada. We build AI agents, ready-made AI products, websites, mobile apps and custom software, and help businesses get named in AI answers (AEO and GEO).`,
+    `> ${company.legalName} is an AI-native software company in India with offices in New Delhi (head office) and Saint John, Canada. We build AI agents, ready-made AI products, websites, mobile apps and custom software, and help businesses get named in AI answers (AEO and GEO).`,
     "",
     `Short version: ${url("/llms.txt")}`,
     "",
@@ -27,7 +27,6 @@ function build() {
     "",
     ...company.stats.map((stat) => `- ${stat.value} ${stat.label}. ${stat.meaning}`),
     `- ${company.msme.label}: ${company.msme.number}`,
-    `- Part of: ${company.name} is a vertical of ${company.parent.legalName} (${company.parent.url}), ${company.parent.description}. Quotes, agreements and invoices may be issued by either company; each quote names the one the client contracts with.`,
     `- Email: ${company.email.general}`,
     `- Phone and WhatsApp: ${company.phone.display}`,
     `- Hours: ${company.hours}`,

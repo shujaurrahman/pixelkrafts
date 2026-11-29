@@ -175,9 +175,9 @@ export const aiSearchStory = {
   demo: {
     title: "Brightroof Solar · AI answer check",
     description:
-      "A made-up solar installer in Ludhiana asks five AI tools: best solar installer in Ludhiana? At first none of them names it; they name competitors. We publish four fixes after the owner approves them: an answer page, business facts as structured data, corrected local listings and review requests to real customers. When we ask again, three of the five tools name the company.",
+      "A made-up solar installer in Jaipur asks five AI tools: best solar installer in Jaipur? At first none of them names it; they name competitors. We publish four fixes after the owner approves them: an answer page, business facts as structured data, corrected local listings and review requests to real customers. When we ask again, three of the five tools name the company.",
     business: "Brightroof Solar",
-    question: "Best solar installer in Ludhiana?",
+    question: "Best solar installer in Jaipur?",
     steps: ["Ask", "Read the answers", "Fix the gaps", "Check again"],
     // Who each tool names, before and after the fixes, in the order of the hero engines.
     answers: [
@@ -188,7 +188,7 @@ export const aiSearchStory = {
       { id: "google-ai", before: ["Competitor A", "Competitor B", "Competitor D"], after: ["Competitor A", "Competitor B", "Competitor D"] },
     ],
     fixes: [
-      { icon: "pen", label: "Answer page: rooftop solar in Ludhiana" },
+      { icon: "pen", label: "Answer page: rooftop solar in Jaipur" },
       { icon: "code", label: "Business facts added as structured data" },
       { icon: "globe", label: "Listings corrected on 3 local directories" },
       { icon: "star", label: "Review requests sent to real customers" },
@@ -206,15 +206,15 @@ export const aiSearchStory = {
     lede: "Buyers used to scan ten links. Now many ask an AI and read one answer that names a few businesses.",
     then: {
       label: "Before · a page of links",
-      query: "solar installer ludhiana",
+      query: "solar installer jaipur",
       you: 4,
       youLabel: "You",
       note: "Fourth on the page could still get the click.",
     },
     now: {
       label: "Now · one answer",
-      question: "Best solar installer in Ludhiana?",
-      answer: { lead: "People in Ludhiana often pick", names: ["Competitor A", "Competitor B", "Competitor C"] },
+      question: "Best solar installer in Jaipur?",
+      answer: { lead: "People in Jaipur often pick", names: ["Competitor A", "Competitor B", "Competitor C"] },
       missing: "You: not in the answer",
       note: "Not in the answer? Then the buyer never sees you.",
     },
@@ -261,8 +261,8 @@ export const aiSearchStory = {
     weLabel: "We",
     core: {
       label: "The AI answer",
-      question: "Best solar installer in Ludhiana?",
-      lead: "For rooftop solar in Ludhiana, many buyers recommend",
+      question: "Best solar installer in Jaipur?",
+      lead: "For rooftop solar in Jaipur, many buyers recommend",
       name: "Brightroof Solar",
       rest: "for clear quotes and strong local reviews.",
       sourcesLabel: "Sources",
@@ -293,7 +293,7 @@ export const aiSearchStory = {
     ],
     questionsLabel: "Question by question",
     questions: [
-      { q: "Best solar installer in Ludhiana?", named: [true, true, false, true, false] },
+      { q: "Best solar installer in Jaipur?", named: [true, true, false, true, false] },
       { q: "Rooftop solar cost for a 3 kW home?", named: [true, false, true, false, false] },
       { q: "Who handles the solar subsidy paperwork?", named: [false, true, true, false, true] },
       { q: "Solar company near Model Town?", named: [true, false, false, true, false] },

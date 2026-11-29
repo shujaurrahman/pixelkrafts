@@ -5,10 +5,9 @@ import type { Href } from "@/content/types";
  * The standards band (on /about and /security) and the partner band.
  *
  * A standard is shown as "Aligned" until it has a `certificate`; it then shows
- * as "Certified" with the issuing body, number, holder and expiry. Xterra Edze's
- * own site says its frameworks are "aligned with, not certifications held" and
- * that it holds "no partner badges", so nothing here may say otherwise without
- * the certificate or the partner listing behind it.
+ * as "Certified" with the issuing body, number, holder and expiry. Nothing here
+ * may say "Certified" or name a partner without the certificate or the partner
+ * listing behind it.
  *
  * Every `inPractice` line repeats a promise the site already makes (terms, NDA
  * policy, security policy, About), so this band adds no new claims.

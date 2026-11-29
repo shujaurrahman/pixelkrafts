@@ -83,7 +83,6 @@ export type CaseSlug =
   | "eubiq"
   | "edificio-construction"
   | "saga"
-  | "xterra-edze"
   | "gler"
   | "enquires-crm"
   | "61dxb"
@@ -108,7 +107,7 @@ type InsightSlug =
   | "is-ai-replacing-it-jobs-in-india-the-truth-behind-2026-layoffs";
 
 // The office cities with a page under /locations.
-export type LocationSlug = "new-delhi" | "ludhiana" | "saint-john";
+export type LocationSlug = "new-delhi" | "saint-john";
 
 // The industries with a page under /industries.
 export type IndustrySlug = "retail" | "real-estate" | "manufacturing" | "exports" | "education" | "healthcare";

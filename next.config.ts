@@ -62,6 +62,10 @@ const nextConfig: NextConfig = {
       // Careers was retired; people looking for it learn about the company instead.
       { source: "/careers", destination: "/about", permanent: true },
       { source: "/careers/:path*", destination: "/about", permanent: true },
+      // The Ludhiana office closed; its page sends visitors to the remaining offices.
+      { source: "/locations/ludhiana", destination: "/locations", permanent: true },
+      // The Xterra Edze case study was withdrawn.
+      { source: "/work/xterra-edze", destination: "/work", permanent: true },
     ];
   },
 };

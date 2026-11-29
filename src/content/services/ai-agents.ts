@@ -156,7 +156,7 @@ export const aiAgents = {
     },
     {
       q: "Do you build AI agents only for companies in India?",
-      a: "No. We are an AI agent development company in India, with offices in New Delhi and Ludhiana and one in Saint John, Canada. We work with clients in India, the UAE, Canada and the US.",
+      a: "No. We are an AI agent development company in India, with our head office in New Delhi and an office in Saint John, Canada. We work with clients in India, the UAE, Canada and the US.",
       link: { label: "See our offices", href: "/locations" },
     },
     commonFaq.cost,

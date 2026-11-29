@@ -23,7 +23,6 @@ import { saga } from "./cases/saga";
 import { sanatanGifts } from "./cases/sanatan-gifts";
 import { theBoxCo } from "./cases/the-box-co";
 import { whatsappAssistant } from "./cases/whatsapp-assistant";
-import { xterraEdze } from "./cases/xterra-edze";
 import { zivaana } from "./cases/zivaana";
 import { workPage, type WorkCard } from "./work-page";
 
@@ -52,7 +51,6 @@ export const cases = [
   eubiq,
   edificioConstruction,
   saga,
-  xterraEdze,
   gler,
   enquiresCrm,
   sixtyOneDxb,

@@ -25,7 +25,7 @@ export type LocationHref = Route<`/locations/${LocationSlug}`>;
  *
  * Honesty: case studies are never presented as clients in the city unless the
  * case study itself names the city. Indian cases are "work for Indian
- * businesses"; only Edificio and Xterra Edze name Canada.
+ * businesses"; only Edificio names Canada.
  */
 export type Location = {
   slug: LocationSlug;
@@ -65,7 +65,7 @@ const priceAnswer =
 const ownershipAnswer =
   "You do. Code, hosting and accounts are set up in your name from day one, and the rights to the delivered work transfer to you once you have paid in full.";
 
-const [newDelhiOffice, ludhianaOffice, saintJohnOffice] = company.offices;
+const [newDelhiOffice, saintJohnOffice] = company.offices;
 
 export const locations = [
   {
@@ -128,7 +128,7 @@ export const locations = [
       eyebrow: "Proof",
       heading: "Work in New Delhi and across India",
       lede: "Material Matters, SAGA's distributor in New Delhi, runs its ERP and its online store on software we built. The rest are projects for other Indian companies.",
-      slugs: ["material-matters", "material-matters-estore", "enquires-crm", "eubiq", "powertrack", "xterra-edze"],
+      slugs: ["material-matters", "material-matters-estore", "enquires-crm", "eubiq", "powertrack"],
     },
     visit: {
       heading: "Visit our head office",
@@ -177,110 +177,6 @@ export const locations = [
       description:
         "Head office of PixelKrafts, an AI-native software company. Custom software, ERPs, AI agents, websites and mobile apps for businesses in Delhi NCR and across India.",
       areaServed: ["New Delhi", "Delhi NCR", "India"],
-      openingHours: indiaHours,
-    },
-  },
-  {
-    slug: "ludhiana",
-    office: ludhianaOffice,
-    meta: {
-      title: "Website development company in Ludhiana",
-      description:
-        "PixelKrafts has an office on Ferozepur Road, Ludhiana. We build websites, online stores, ERPs and AI agents for Punjab's makers and shops.",
-    },
-    hero: {
-      breadcrumb: [
-        { label: "Home", href: "/" },
-        { label: "Locations", href: "/locations" },
-        { label: "Ludhiana", href: "/locations/ludhiana" },
-      ],
-      eyebrow: "Office",
-      eyebrowDetail: "Ludhiana · Punjab",
-      heading: "Websites, stores and software,",
-      accent: "from our Ludhiana office.",
-      lede: "Our Ludhiana office is at Noble Enclave, on Ferozepur Road. We build websites, online stores, ERPs, apps and AI agents for manufacturers, exporters and shops in Punjab and across India.",
-      cta: ctas.primary,
-      secondaryCta: ctas.call,
-    },
-    summary: "On Ferozepur Road. Websites, online stores, ERPs and WhatsApp agents.",
-    build: {
-      eyebrow: "What we build here",
-      heading: "For businesses that make, export and sell",
-      lede: "Factories, exporters, wholesalers and shops need buyers to find them, see every product and get a quick answer. That is what we build.",
-      items: [
-        {
-          title: "Websites and product catalogues",
-          body: "Every range on its own page, with an enquiry form that reaches the right person. Fast on a phone.",
-          link: { label: "Website development", href: "/services/web-platforms" },
-        },
-        {
-          title: "Online stores",
-          body: "Payments, shipping, order updates and an admin your team runs without calling us.",
-          link: { label: "See Commerce OS", href: "/products/store-engine" },
-        },
-        {
-          title: "Quotes, stock and GST invoices",
-          body: "One system for orders, stock, GST invoices and purchase orders, instead of spreadsheets.",
-          link: { label: "See Business OS", href: "/products/business-os" },
-        },
-        {
-          title: "WhatsApp replies, day and night",
-          body: "An AI agent that answers customers on WhatsApp, sends order updates and hands hard questions to a person.",
-          link: { label: "See Chat OS", href: "/products/whatsapp-agent" },
-        },
-      ],
-    },
-    offerings: {
-      eyebrow: "Products and services",
-      heading: "Where Ludhiana businesses usually start",
-      lede: "Most start with a website or a store, then add the system behind it.",
-      slugs: ["web-platforms", "store-engine", "business-os", "whatsapp-agent", "mobile-apps", "custom-software"],
-    },
-    cases: {
-      eyebrow: "Proof",
-      heading: "Work for makers, exporters and shops in India",
-      lede: "Delivered projects for Indian manufacturers, exporters and shops. Each case study names the client and what we built.",
-      slugs: ["jk-global-trade", "the-box-co", "zivaana", "orosilver", "sanatan-gifts", "xterra-edze"],
-    },
-    visit: {
-      heading: "Visit our Ludhiana office",
-      lede: "Noble Enclave is on Ferozepur Road, opposite Hotel Park Plaza.",
-      notes: [
-        "Book a call first, so the right person is there when you arrive.",
-        "You can also start on WhatsApp: tell us the problem in plain words.",
-      ],
-    },
-    faq: {
-      heading: "Questions from Ludhiana businesses",
-      items: [
-        {
-          q: "Do you have an office in Ludhiana?",
-          a: "Yes. Our office is at SCO-2, LGF and SCO-1, 3rd Floor, Noble Enclave, opposite Hotel Park Plaza, Ferozepur Road, Ludhiana 141001. Our head office is in New Delhi.",
-        },
-        {
-          q: "Can you build a website for my factory or export business?",
-          a: "Yes. We build product websites and catalogues where buyers browse every range and ask for a quote. JK Global Trade, a spices and grains exporter, and The Box Co, a packaging factory with rates and minimums on every product, are two examples.",
-          link: { label: "See the JK Global Trade case study", href: "/work/jk-global-trade" },
-        },
-        {
-          q: "Can you build an online store for my shop?",
-          a: "Yes. We have built stores for ethnic wear, silver jewellery and handcrafted gifts, with payments, offers and an admin the owner runs. Commerce OS is our ready-made store if you want to start fast.",
-          link: { label: "See Commerce OS", href: "/products/store-engine" },
-        },
-        {
-          q: "Can my customers get answers on WhatsApp?",
-          a: "Yes. Chat OS, our WhatsApp AI agent, runs on the official WhatsApp Cloud API. It answers common questions day and night, sends order updates and passes anything tricky to a person on your team.",
-          link: { label: "See Chat OS", href: "/products/whatsapp-agent" },
-        },
-        { q: "How much does a website cost in Ludhiana?", a: priceAnswer },
-        { q: "Who owns the website and code?", a: ownershipAnswer },
-      ],
-    },
-    schema: {
-      name: `${company.name} Ludhiana`,
-      description:
-        "Ludhiana office of PixelKrafts. Websites, online stores, ERPs, apps and AI agents for manufacturers, exporters and shops in Punjab and across India.",
-      areaServed: ["Ludhiana", "Punjab", "India"],
       openingHours: indiaHours,
     },
   },
@@ -343,8 +239,8 @@ export const locations = [
     cases: {
       eyebrow: "Proof",
       heading: "Work in Canada",
-      lede: "Two delivered projects for companies that work in Canada. Each case study names the client and what we built.",
-      slugs: ["edificio-construction", "xterra-edze"],
+      lede: "A delivered project for a company that works in Canada. The case study names the client and what we built.",
+      slugs: ["edificio-construction"],
     },
     visit: {
       heading: "Our Saint John office",
@@ -363,7 +259,7 @@ export const locations = [
         },
         {
           q: "Have you worked with Canadian companies?",
-          a: "Yes. We built the website of Edificio Construction Management, a design-build firm in Mississauga, Saint John and Atlanta, and were technical consultant on the site of Xterra Edze, a brand, technology and AI firm in New Delhi, Ludhiana and Saint John.",
+          a: "Yes. We built the website of Edificio Construction Management, a design-build firm in Mississauga, Saint John and Atlanta.",
           link: { label: "See the Edificio case study", href: "/work/edificio-construction" },
         },
         {
@@ -406,9 +302,9 @@ type LocationsHub = {
 
 export const locationsHub = {
   meta: {
-    title: "Our offices: New Delhi, Ludhiana, Saint John",
+    title: "Our offices: New Delhi and Saint John",
     description:
-      "PixelKrafts has offices in New Delhi (head office) and Ludhiana in India, and in Saint John, Canada. See what we build from each and how to visit.",
+      "PixelKrafts has its head office in New Delhi, India, and an office in Saint John, Canada. See what we build from each and how to visit.",
   },
   hero: {
     breadcrumb: [
@@ -416,10 +312,10 @@ export const locationsHub = {
       { label: "Locations", href: "/locations" },
     ],
     eyebrow: "Locations",
-    eyebrowDetail: "New Delhi · Ludhiana · Saint John",
-    heading: "Three offices.",
+    eyebrowDetail: "New Delhi · Saint John",
+    heading: "Two offices.",
     accent: "One named lead for your project.",
-    lede: "Our head office is in New Delhi, with offices in Ludhiana and in Saint John, Canada. Wherever you are, one named lead runs your project from first reply to handover.",
+    lede: "Our head office is in New Delhi, with a second office in Saint John, Canada. Wherever you are, one named lead runs your project from first reply to handover.",
     cta: ctas.primary,
     secondaryCta: ctas.call,
   },

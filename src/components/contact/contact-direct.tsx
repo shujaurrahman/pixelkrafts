@@ -8,7 +8,7 @@ const { direct, hero } = contactPage;
 
 type ContactDirectProps = { className?: string };
 
-/** Every other way to reach the team, with the MSME registration and the Xterra Edze line underneath. */
+/** Every other way to reach the team, with the MSME registration underneath. */
 export function ContactDirect({ className }: ContactDirectProps) {
   return (
     <section id="direct" aria-labelledby="direct-title" className={className}>
@@ -41,14 +41,6 @@ export function ContactDirect({ className }: ContactDirectProps) {
         {direct.cta.label}
       </ButtonLink>
       <p className="mt-5 text-caption text-slate">{direct.registration}</p>
-      {/* In the flow of the sentence, so the comma after the link stays beside it. */}
-      <p className="text-caption text-pretty text-slate">
-        {direct.parent.text}{" "}
-        <InlineLink href={direct.parent.href} className="text-ink">
-          {direct.parent.label}
-        </InlineLink>
-        {direct.parent.after}
-      </p>
     </section>
   );
 }

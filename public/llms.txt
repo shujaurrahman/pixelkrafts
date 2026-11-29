@@ -4,8 +4,6 @@
 
 PixelKrafts builds software and works on AI search visibility. We do not run advertising, social media or branding campaigns.
 
-PixelKrafts is a vertical of Xterra Edze Private Limited (https://xterraedze.com/), a design, technology and AI company. Quotes, agreements and invoices may be issued by either company; each quote names the one the client contracts with.
-
 ## Products
 
 Ready-made systems, set up with a new client's data, brand and rules. Most were first built for a real client; Voice OS and Visibility OS are new in 2026.
@@ -48,7 +46,6 @@ Delivery is aligned with ISO/IEC 27001, SOC 2, ISO 9001 and ISO/IEC 42001 contro
 ## Offices
 
 - [New Delhi, India (head office)](https://www.pixelkrafts.in/locations/new-delhi): custom software, ERPs and AI agents for Delhi NCR and the rest of India. WeWork, 3rd Floor, Worldmark 6A, Aerocity, New Delhi 110037.
-- [Ludhiana, Punjab, India](https://www.pixelkrafts.in/locations/ludhiana): websites, online stores, GST-ready business software and WhatsApp AI agents for Punjab's factories, exporters and shops. Noble Enclave, Ferozepur Road, Ludhiana 141001.
 - [Saint John, New Brunswick, Canada](https://www.pixelkrafts.in/locations/saint-john): websites, AI agents and custom software for Canadian businesses. 120 University Avenue, Saint John, NB E2K 1Z3.
 - [All offices](https://www.pixelkrafts.in/locations)
 
@@ -77,7 +74,6 @@ Agents draft code, tests and docs, and run the checks. Engineers review every ch
 - Leadership: Shuja Ur Rahman (Co-Founder & Technical Lead), Syed Faizan Jeelani (Co-Founder & Creative Director), Rushil Munjal (Head of Client Partnerships), Monis Parvez (Project Lead)
 - Registered MSME (Udyam): UDYAM-UP-60-0038284
 - Head office: WeWork, 3rd Floor, Worldmark 6A, Aerocity, New Delhi 110037, India
-- Office: SCO-2, LGF · SCO-1, 3rd Floor, Noble Enclave, Opp. Hotel Park Plaza, Ferozepur Road, Ludhiana, Punjab 141001, India
 - Office: 120 University Avenue, Saint John, NB E2K 1Z3, Canada
 
 ## Contact

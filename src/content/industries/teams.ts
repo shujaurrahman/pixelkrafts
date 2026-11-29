@@ -41,6 +41,6 @@ export const teams: readonly Team[] = [
     problem: "Your website does not convert, and AI tools recommend your competitors.",
     first: "A faster, clearer website, then monthly work to get you named in AI answers.",
     offerings: ["ai-visibility", "ai-search-visibility", "web-platforms"],
-    cases: ["eubiq", "xterra-edze"],
+    cases: ["eubiq", "edificio-construction"],
   },
 ];

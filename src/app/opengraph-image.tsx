@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { markPaths } from "@/components/brand/logo";
+import { lockup, markPaths, wordmark } from "@/components/brand/logo";
 import { siteMeta } from "@/content/global";
 import { company } from "@/content/site";
 import { shareImage } from "@/lib/metadata";
@@ -73,12 +73,18 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          {/* The lockup in the logo's units of 113: the name 52 units tall, 26 right of the mark. */}
-          <div style={{ display: "flex", alignItems: "center", gap: 13 }}>
+          {/* The lockup as on the site: the name centred on the block, as in logo.tsx. */}
+          <div style={{ display: "flex", alignItems: "flex-end", gap: Math.round(((lockup.nameLeft - 113) * 56) / 113) }}>
             <Mark size={56} />
-            <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: "0.16em", color: colour.black }}>
-              {company.name.toUpperCase()}
-            </span>
+            <svg
+              viewBox={`0 0 ${wordmark.width} ${wordmark.height}`}
+              width={Math.round((wordmark.width * 56 * lockup.nameHeight) / 113 / wordmark.height)}
+              height={Math.round((56 * lockup.nameHeight) / 113)}
+              style={{ marginBottom: Math.round((56 * (113 - lockup.nameTop - lockup.nameHeight)) / 113) }}
+            >
+              <path fill={colour.black} d={wordmark.letters} />
+              <rect x={wordmark.square.x} y={wordmark.square.y} width={wordmark.square.size} height={wordmark.square.size} fill="#6a2ff0" />
+            </svg>
           </div>
           <span style={{ fontFamily: "IBM Plex Mono", fontSize: 20, color: colour.slate }}>{site.url.host}</span>
         </div>

@@ -51,8 +51,6 @@ type AboutPage = {
   whereWeWork: Section<Place>;
   offices: Section<Office>;
   companyDetails: Section<Detail>;
-  /** The card under the company details that says PixelKrafts is a vertical of Xterra Edze. */
-  parent: { eyebrow: string; body: string; link: { label: string; href: Href } };
   nextSteps: NextSteps;
 };
 
@@ -60,7 +58,7 @@ export const aboutPage = {
   meta: {
     title: "About: an AI-native software company in India",
     description:
-      "PixelKrafts is an AI-native software company in India, with offices in New Delhi, Ludhiana and Saint John and clients in India, the UAE, Canada and the US.",
+      "PixelKrafts is an AI-native software company in India, with offices in New Delhi and Saint John and clients in India, the UAE, Canada and the US.",
   },
   hero: {
     breadcrumb: [
@@ -68,7 +66,7 @@ export const aboutPage = {
       { label: "About", href: "/about" },
     ],
     eyebrow: "About",
-    eyebrowDetail: "New Delhi · Ludhiana · Saint John",
+    eyebrowDetail: "New Delhi · Saint John",
     heading: "An AI-native software company in India.",
     // Principle 1 below, in four words.
     accent: "AI helps. People decide.",
@@ -76,8 +74,7 @@ export const aboutPage = {
     cta: ctas.primary,
     secondaryCta: ctas.process,
   },
-  // The head office, then the cities our offices and case studies name. Ludhiana is
-  // left off the map: at this size it would sit on New Delhi. The offices list below names it.
+  // The head office, then the cities our offices and case studies name.
   reach: {
     office: {
       city: "New Delhi",
@@ -156,7 +153,7 @@ export const aboutPage = {
   },
   whereWeWork: {
     heading: "Where we work",
-    lede: "Three offices, in New Delhi, Ludhiana and Saint John, and case studies in four countries.",
+    lede: "Two offices, in New Delhi and Saint John, and case studies in four countries.",
     items: [
       {
         place: "India",
@@ -179,12 +176,7 @@ export const aboutPage = {
   // The registered record under "Where we work"; email and phone stay on /contact and in the footer.
   companyDetails: {
     heading: "Company details",
-    items: [companyFacts.name, companyFacts.parent, companyFacts.registration, companyFacts.office, companyFacts.hours],
-  },
-  parent: {
-    eyebrow: "A vertical of",
-    body: `${company.name} is a vertical of ${company.parent.name}, ${company.parent.description}. Same team, same offices. Quotes, agreements and invoices may come from ${company.parent.legalName}; your quote always names the company you contract with and pay.`,
-    link: { label: "Visit xterraedze.com", href: company.parent.url },
+    items: [companyFacts.name, companyFacts.registration, companyFacts.office, companyFacts.hours],
   },
   nextSteps,
 } as const satisfies AboutPage;

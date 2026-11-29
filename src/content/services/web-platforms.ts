@@ -141,7 +141,7 @@ export const webPlatforms = {
     ],
   },
   engage: buildEngage,
-  proof: ["eubiq", "edificio-construction", "xterra-edze"],
+  proof: ["eubiq", "edificio-construction"],
   faq: [
     {
       q: "Do you also help us get found on Google and AI?",
@@ -151,11 +151,6 @@ export const webPlatforms = {
     {
       q: "Can we update the site ourselves?",
       a: "Yes. We set up an easy editor and record a walkthrough, so your team can change text, photos and pages.",
-    },
-    {
-      q: "Are you a website development company in Ludhiana?",
-      a: "Yes. We have an office in Ludhiana, Punjab, and our head office in New Delhi. We build websites and online stores for businesses across India and abroad, and you are welcome to meet us in person.",
-      link: { label: "Our Ludhiana office", href: "/locations/ludhiana" },
     },
     {
       q: "Next.js or WordPress?",

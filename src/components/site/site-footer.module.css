@@ -49,24 +49,6 @@
   background-size: 100% 1px;
 }
 
-/* An office card, the whole card one link: it lifts and picks up a violet
-   edge, and its arrow nudges towards the city page. */
-.office {
-  transition:
-    translate 400ms var(--ease-out),
-    box-shadow 400ms var(--ease-out),
-    border-color 300ms,
-    background-color 300ms;
-}
-
-.office:focus-within {
-  border-color: rgb(106 47 240 / 0.45);
-}
-
-.arrow {
-  transition: translate 300ms var(--ease-out);
-}
-
 /* A contact row's icon, and a social button: they fill violet on hover. */
 .contact .tile,
 .social {
@@ -77,25 +59,9 @@
     translate 300ms var(--ease-out);
 }
 
-/* "A vertical of" and Xterra Edze's mark: slate, ink on hover. */
-.parent {
-  transition: color 250ms;
-}
-
 @media (hover: hover) {
   .link:hover {
     background-size: 100% 1px;
-  }
-
-  .office:hover {
-    translate: 0 -4px;
-    border-color: rgb(106 47 240 / 0.35);
-    background-color: var(--color-paper);
-    box-shadow: 0 24px 48px -28px rgb(59 20 145 / 0.45);
-  }
-
-  .office:hover .arrow {
-    translate: 4px 0;
   }
 
   .contact:hover .tile,
@@ -109,9 +75,6 @@
     translate: 0 -2px;
   }
 
-  .parent:hover {
-    color: var(--color-ink);
-  }
 }
 
 /* The name across the foot of the page in fading white, cut by the page's
@@ -122,9 +85,8 @@
   width: 100%;
   height: auto;
   margin-top: clamp(1.75rem, 5vw, 4rem);
-  margin-bottom: -4.5%;
-  font-family: var(--font-display);
-  font-weight: 500;
+  /* Cuts the foot of the letters at the page's edge. */
+  margin-bottom: -1.9%;
   user-select: none;
   pointer-events: none;
 }
@@ -153,11 +115,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .link,
-  .office,
-  .arrow,
   .contact .tile,
-  .social,
-  .parent {
+  .social {
     transition: none;
   }
 }

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/brand/logo";
-import { XterraEdzeLogo } from "@/components/brand/xterra-edze-logo";
+import { Logo, wordmark } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -42,9 +41,9 @@ const socialMarks: Record<string, ReactNode> = {
 /**
  * The footer: a paper card floating on a violet gradient, after Antino's. The
  * card holds the statement (with the calls to action, hidden on home, which
- * closes with its own), every page by group, how to reach us, the three
- * offices, the promises and Xterra Edze's mark, then the legal line. Under the
- * card the name runs large across the violet and rises as it scrolls in.
+ * closes with its own), every page by group, how to reach us, the offices as
+ * plain addresses, the promises, then the legal line. Under the card the name
+ * runs large across the violet and rises as it scrolls in.
  */
 export function SiteFooter() {
   return (
@@ -55,7 +54,7 @@ export function SiteFooter() {
         <div className={cx(styles.card, "tone-page rounded-panel px-5 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16")}>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
             <div>
-              <Link href="/" aria-label={footer.homeLabel} className="-m-1 inline-flex p-1 text-[1.875rem] leading-none sm:text-[2.125rem]">
+              <Link href="/" aria-label={footer.homeLabel} className="-m-1 inline-flex p-1 text-[1.75rem] leading-none sm:text-[2.25rem]">
                 <Logo />
               </Link>
               <p className="mt-8 max-w-[22ch] font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] font-medium tracking-[-0.02em] text-balance text-ink">
@@ -148,38 +147,21 @@ export function SiteFooter() {
                 </SmartLink>
               </p>
             </div>
-            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {/* Plain addresses, side by side, split by a hairline: no cards. */}
+            <ul className="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-line">
               {footer.offices.items.map(({ href, office }) => (
-                // The city name is the card's link (stretched over the card); the
-                // map link sits above it, so the two never nest.
-                <li key={office.city} className={cx(styles.office, "group relative flex flex-col rounded-card border border-line bg-panel p-5 sm:p-6")}>
-                  <span className="flex items-start justify-between gap-4">
-                    <span className="flex items-center gap-3">
-                      <span className="grid size-10 flex-none place-items-center rounded-full bg-brand/10 text-brand">
-                        <Icon name="pin" className="size-5" />
-                      </span>
-                      <span>
-                        <SmartLink
-                          href={href}
-                          className="block font-display text-[1.0625rem] font-medium text-ink after:absolute after:inset-0 after:rounded-card"
-                        >
-                          {office.city}
-                        </SmartLink>
-                        <span className="block text-caption text-slate">
-                          {office.kind} · {office.country}
-                        </span>
-                      </span>
+                <li key={office.city} className="sm:px-8 sm:first:ps-0 sm:last:pe-0">
+                  <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <SmartLink href={href} className={cx(styles.link, "font-display text-[1.25rem] font-medium text-ink hover:text-brand")}>
+                      {office.city}
+                    </SmartLink>
+                    <span className="font-mono text-micro text-slate uppercase">
+                      {office.kind} · {office.country}
                     </span>
-                    <Icon name="arrow" className={cx(styles.arrow, "size-5 text-faint group-hover:text-brand")} />
-                  </span>
-                  <span className="mt-5 block text-small text-slate">
-                    {office.lines.slice(0, -1).map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </span>
-                  <SmartLink href={office.map} className={cx(styles.link, "relative z-10 mt-auto self-start pt-5 text-caption font-medium text-brand")}>
+                  </p>
+                  <p className="mt-3 text-small text-graphite">{office.lines.slice(0, -1).join(", ")}</p>
+                  <SmartLink href={office.map} className={cx(styles.link, "mt-3 inline-flex items-center gap-1.5 text-caption font-medium text-brand")}>
+                    <Icon name="pin" className="size-4" />
                     {footer.offices.mapLabel}
                   </SmartLink>
                 </li>
@@ -198,22 +180,10 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            {/* Xterra Edze's mark in one colour, so the footer keeps a single accent. */}
-            <SmartLink href={footer.parent.href} className={cx(styles.parent, "inline-flex min-h-hit items-center gap-3 self-start text-slate lg:self-auto")}>
-              <span className="font-mono text-micro uppercase">{footer.parent.label}</span>
-              <XterraEdzeLogo className="text-[1.125rem]" />
-            </SmartLink>
           </div>
 
           <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 text-caption text-slate lg:flex-row lg:items-end lg:justify-between">
-            <div className="grid gap-1">
-              <p>{footer.copyright.replace("{year}", String(year))}</p>
-              <p>{footer.parent.line}</p>
-              <p>
-                {footer.contact.registration.label}:{" "}
-                <span className="whitespace-nowrap tabular-nums">{footer.contact.registration.number}</span>
-              </p>
-            </div>
+            <p>{footer.copyright.replace("{year}", String(year))}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-micro uppercase lg:justify-end">
               {footer.legal.map((link) => (
                 <li key={link.href}>
@@ -234,16 +204,17 @@ export function SiteFooter() {
       </Container>
 
       {/* The name, large across the violet, cut by the bottom edge of the page. */}
-      <svg aria-hidden="true" viewBox="0 0 1000 150" className={cx(styles.wordmark, "px-gutter")}>
+      <svg aria-hidden="true" viewBox={`0 0 ${wordmark.width} ${wordmark.height}`} className={cx(styles.wordmark, "px-gutter")}>
         <defs>
-          <linearGradient id="footer-wordmark" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="footer-wordmark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={wordmark.height}>
             <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0.04" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0.06" />
           </linearGradient>
         </defs>
-        <text x="500" y="138" textAnchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fontSize="176" fill="url(#footer-wordmark)">
-          PIXELKRAFTS
-        </text>
+        <g fill="url(#footer-wordmark)">
+          <path d={wordmark.letters} />
+          <rect x={wordmark.square.x} y={wordmark.square.y} width={wordmark.square.size} height={wordmark.square.size} />
+        </g>
       </svg>
     </footer>
   );

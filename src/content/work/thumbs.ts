@@ -39,7 +39,6 @@ export const caseThumbs = {
   eubiq: { frame: "browser", bar: live("eubiq.in") },
   "edificio-construction": { frame: "browser", bar: live("edificiocmi.com") },
   saga: { frame: "browser", bar: live("61saga.com") },
-  "xterra-edze": { frame: "browser", bar: live("xterraedze.com") },
   gler: { frame: "browser", bar: live("61gler.com") },
   "enquires-crm": {
     frame: "browser",

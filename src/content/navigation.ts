@@ -193,7 +193,7 @@ const company_ = {
     image: companyImage,
     alt: "A dotted world map with India, the UAE, Canada and the US lit in violet, and arcs from New Delhi to Dubai, Saint John and the US.",
     eyebrow: "Company",
-    title: "Offices in New Delhi, Ludhiana and Saint John. Clients in four countries.",
+    title: "Offices in New Delhi and Saint John. Clients in four countries.",
     href: "/about",
   },
   groups: [
@@ -202,7 +202,7 @@ const company_ = {
       items: [
         { label: "About", href: "/about", description: "Who we are, our leaders and the standards we build to" },
         { label: "How we work", href: "/process", description: "From first call to launch, step by step" },
-        { label: "Offices", href: "/locations", description: "New Delhi, Ludhiana and Saint John" },
+        { label: "Offices", href: "/locations", description: "New Delhi and Saint John" },
       ],
     },
     {
