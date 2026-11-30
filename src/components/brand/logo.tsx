@@ -83,6 +83,17 @@ type LogoProps = {
  */
 export const lockup = { nameTop: 43.95, nameHeight: 50.05, nameLeft: 128 } as const;
 const nameScale = lockup.nameHeight / wordmark.height;
+
+/**
+ * Centring the lockup in a row leaves the name sitting low: the spark reaches
+ * the top of the 113-unit box, so the name's baseline lands 94/113 down, a
+ * third of an em below the middle. Menu and button text is Instrument Sans
+ * (ascent 0.970, descent 0.250), which puts its baseline half its cap height
+ * below the middle of its line: 5.4px at the 0.9375rem the header uses. Lift
+ * the lockup by the difference and the name sits on the menu's line at any
+ * logo size, in a header of any height.
+ */
+export const onMenuBaseline = "translate-y-[calc(0.3375rem_-_0.33186em)]";
 const lockupWidth = Math.ceil(lockup.nameLeft + wordmark.width * nameScale);
 
 /**

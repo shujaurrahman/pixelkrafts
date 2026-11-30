@@ -56,7 +56,7 @@ export const homePage = {
     eyebrow: "For traders, distributors and manufacturers",
     heading: "Your sales, stock and invoices,",
     accent: "run on WhatsApp and AI.",
-    lede: "Orders and questions come in on WhatsApp. The AI answers with your live stock and prices, makes the quote and the invoice, and your team sees it all on one screen. We build it around how you already work, and can link it to Tally or the billing software you use now.",
+    lede: "Orders come in on WhatsApp. The AI checks your stock, sends the quote and raises the GST invoice, right in the chat. Your team sees it all on one screen.",
     cta: ctas.primary,
     secondaryCta: ctas.call,
     paths: [
