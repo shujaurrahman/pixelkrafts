@@ -1,6 +1,7 @@
 /* How we start, as five steps joined by a line. At rest every step is done.
    While it plays, the steps light one after another and the step in focus
-   plays its small panel. Down the side on narrow screens, across at 1080px. */
+   plays its small panel. Across in a row that scrolls on a phone, down the
+   side from 600px, across in five columns at 1080px. */
 
 .steps {
   display: grid;
@@ -257,5 +258,38 @@
 
   .panel {
     min-height: 184px;
+  }
+}
+
+/* On a phone the steps sit side by side in a row that scrolls (see Rail),
+   each most of the screen wide so the next one peeks in, joined by the same
+   line as on a wide screen. */
+@media (width < 600px) {
+  .steps {
+    display: flex;
+    width: max-content;
+    gap: 12px;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .step {
+    display: block;
+    flex: none;
+    width: calc((100vw - 2 * var(--spacing-gutter)) * 0.8);
+    scroll-snap-align: start;
+  }
+
+  .link {
+    top: 17px;
+    right: -6px;
+    bottom: auto;
+    left: 46px;
+    width: auto;
+    height: 2px;
+  }
+
+  .link::after {
+    scale: 0 1;
+    transform-origin: left;
   }
 }

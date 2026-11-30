@@ -44,9 +44,9 @@ export function ProductHero({ product, crumbs }: ProductHeroProps) {
       <Container>
         <Breadcrumb items={crumbs} />
 
-        <div className="mt-10 grid gap-y-8 sm:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-14">
+        <div className="mt-6 grid gap-y-6 sm:mt-14 sm:gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-14">
           <div>
-            <p className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-pill border border-line bg-paper py-1 ps-1 pe-3.5 text-caption shadow-card">
+            <p className="mb-5 inline-flex max-w-full sm:mb-6 items-center gap-2.5 rounded-pill border border-line bg-paper py-1 ps-1 pe-3.5 text-caption shadow-card">
               <span className="grid size-7 flex-none place-items-center rounded-full bg-brand text-paper">
                 <Icon name={product.icon} className="size-4" />
               </span>
@@ -56,7 +56,8 @@ export function ProductHero({ product, crumbs }: ProductHeroProps) {
               </span>
               <span className="truncate text-slate">{product.descriptor}</span>
             </p>
-            <h1 className="text-page leading-[1.04] text-balance">
+            {/* A little smaller on a phone, so the headline takes fewer lines and the demo shows sooner. */}
+            <h1 className="text-page leading-[1.04] text-balance max-sm:text-[2rem]">
               <ToneText runs={lead} />
               {accent.length ? (
                 <span className="block">
@@ -69,7 +70,7 @@ export function ProductHero({ product, crumbs }: ProductHeroProps) {
 
           <div className="lg:pb-2">
             <p className="text-lede text-pretty text-copy">{hero.lede}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <ButtonLink href={productStory.cta.href}>{productStory.cta.label}</ButtonLink>
               <ButtonLink href={productStory.secondaryCta.href} variant="dark">
                 {productStory.secondaryCta.label}
@@ -78,7 +79,7 @@ export function ProductHero({ product, crumbs }: ProductHeroProps) {
           </div>
         </div>
 
-        <PlayGate threshold={0.2} className="mt-12 sm:mt-16">
+        <PlayGate threshold={0.2} className="mt-8 sm:mt-16">
           {engines?.length ? (
             <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
               <span className="me-1 w-full text-center font-mono text-micro text-muted uppercase sm:w-auto">
@@ -114,11 +115,11 @@ export function ProductHero({ product, crumbs }: ProductHeroProps) {
 
         <section
           aria-label={productStory.numbers.label}
-          className="mt-14 border-t border-line pt-8 pb-section-tight sm:mt-16"
+          className="mt-10 border-t border-line pt-8 pb-section-tight sm:mt-16"
         >
           <p className="text-center font-mono text-micro text-muted uppercase">{story.origin}</p>
           {numbers?.length ? (
-            <dl className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
+            <dl className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
               {numbers.map((item) => (
                 // A dl group holds only its dt and dd. The icon sits in the dd, drawn into
                 // the empty first column and centred on the seam between value and label.

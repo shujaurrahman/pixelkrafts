@@ -19,10 +19,10 @@ export function CaseApproach({ steps }: { steps: readonly Step[] }) {
             <span aria-hidden="true" className={styles.marker}>
               {String(index + 1).padStart(2, "0")}
             </span>
-            <div className="flex h-full flex-col rounded-card bg-paper p-6 ring-1 ring-line">
+            <div className="flex h-full flex-col rounded-card bg-paper p-5 ring-1 ring-line sm:p-6">
               <p className="font-mono text-micro text-accent uppercase">{step.label}</p>
               <h3 className="mt-3 text-title text-balance">{step.title}</h3>
-              <p className="mt-3 mb-6 text-small text-pretty text-copy">{step.body}</p>
+              <p className="mt-2 mb-4 text-small text-pretty text-copy sm:mt-3 sm:mb-6">{step.body}</p>
               <p className="mt-auto flex gap-2.5 border-t border-divider pt-4 text-caption text-pretty text-muted">
                 <Icon name="check" className="mt-px size-4 text-accent" stroke={2} />
                 <span>

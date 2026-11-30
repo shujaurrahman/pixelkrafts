@@ -17,13 +17,14 @@ export function SectorStrip() {
   const { reach } = workPage;
   return (
     <Section id="reach" tone="tint" spacing="compact" divider aria-labelledby={headingId}>
-      <Container className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <Container className="grid gap-x-16 gap-y-8 sm:gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
-          <SectionHeader id={headingId} eyebrow={reach.eyebrow} title={reach.heading} accent={reach.accent} className="mb-10" />
+          <SectionHeader id={headingId} eyebrow={reach.eyebrow} title={reach.heading} accent={reach.accent} className="mb-10 max-sm:mb-6" />
           <h3 className="font-mono text-micro text-muted uppercase">{reach.marketsLabel}</h3>
-          <ul className="mt-3 border-t border-divider">
+          {/* Two countries to a row on a phone; one ledger line each from 600px. */}
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 border-t border-divider sm:block">
             {reach.markets.map((market) => (
-              <li key={market.name} className="flex items-baseline justify-between gap-6 border-b border-divider py-3.5">
+              <li key={market.name} className="flex items-baseline justify-between gap-6 border-b border-divider py-3 sm:py-3.5">
                 <span className="font-display text-title">{market.name}</span>
                 <span className="font-mono text-caption text-muted tabular-nums">
                   {pad(market.count)}

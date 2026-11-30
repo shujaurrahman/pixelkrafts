@@ -1,43 +1,30 @@
-import monisParvez from "@/assets/team/monis-parvez.webp";
 import shujaUrRahman from "@/assets/team/shuja-ur-rahman.webp";
-import syedFaizanJeelani from "@/assets/team/syed-faizan-jeelani.webp";
 import type { Leader } from "@/content/types";
 
 /**
- * Zooms a photo into its tile: the point that stays fixed, in percent of the
- * tile, and the zoom factor. Tuned for the 4:5 tiles on /about. Photos without
- * one fill the tile from the centre.
+ * Zooms a photo into its frame: the point that stays fixed, in percent of the
+ * frame, and the zoom factor. Photos without one fill the frame from the centre.
  */
 export type PhotoCrop = { x: number; y: number; zoom: number };
 
 export type TeamMember = Leader & { crop?: PhotoCrop };
 
-// The founders, then the project lead. Monis's photo is cut to the tiles'
-// 4:5 already, so it needs no crop. Anyone added without a photo and a
-// title shows as a compact entry with their initials (the monogram) instead.
-export const leadership = [
-  {
-    name: "Shuja Ur Rahman",
-    title: "Co-Founder & Technical Lead",
-    bio: "Full-stack developer. Leads engineering, AI integration and system architecture.",
-    photo: { image: shujaUrRahman, alt: "Shuja Ur Rahman" },
-    crop: { x: 55, y: 38, zoom: 2.7 },
-    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/shujaurrahman/" }],
-  },
-  {
-    name: "Syed Faizan Jeelani",
-    title: "Co-Founder & Creative Director",
-    bio: "Creative technologist. Leads UI/UX and product design.",
-    photo: { image: syedFaizanJeelani, alt: "Syed Faizan Jeelani" },
-    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/syed-faizan-jeelani-811378250/" }],
-  },
-  {
-    name: "Monis Parvez",
-    title: "Project Lead",
-    bio: "Plans and runs client projects, from kickoff to each weekly release.",
-    photo: { image: monisParvez, alt: "Monis Parvez" },
-    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/monis-parvez-061684224/" }],
-  },
-] as const satisfies readonly TeamMember[];
+/** The founder, shown on the home page and on /about. The site names no one else. */
+export const founder = {
+  name: "Shuja Ur Rahman",
+  title: "Founder & CEO",
+  bio: "Full-stack developer. Leads engineering, AI integration and system architecture.",
+  photo: { image: shujaUrRahman, alt: "Shuja Ur Rahman, founder of PixelKrafts" },
+  crop: { x: 55, y: 38, zoom: 2.7 },
+  links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/shujaurrahman/" }],
+} as const satisfies TeamMember;
 
-export const leadersLine = "You hear from one of these people, not a sales queue.";
+/** The founder's note, in the founder's own words, for the founder block. */
+export const founderNote = {
+  eyebrow: "From the founder",
+  heading: "You work with the people who build it.",
+  note: [
+    "I started PixelKrafts to build software that businesses actually use every day: orders that come in on WhatsApp and reach the stock book, quotes that go out in minutes, invoices nobody has to type twice.",
+    "When you write to us, you hear from me or the engineer building your project, not a sales team. We agree the plan and the price in writing before any work starts.",
+  ],
+} as const;

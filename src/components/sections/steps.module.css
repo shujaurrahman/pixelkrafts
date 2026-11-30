@@ -100,6 +100,17 @@
   color: var(--tone-accent);
 }
 
+/* On a phone the steps sit a little closer; the line still meets the next marker. */
+@media (width < 600px) {
+  .steps {
+    gap: 20px;
+  }
+
+  .step:not(:last-child)::after {
+    bottom: -14px;
+  }
+}
+
 /* Two columns from tablet up: the title column fits the longest title (up to
    15rem past the marker), so every description starts on the same line. */
 @media (width >= 760px) {

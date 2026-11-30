@@ -13,6 +13,7 @@ import type { Figure } from "@/content/types";
 import { workPage, type WorkCard } from "@/content/work";
 import { caseThumbs, type CaseThumb, type ThumbBar } from "@/content/work/thumbs";
 import { cx } from "@/lib/cx";
+import { snapCard, snapRow } from "./snap-row";
 
 type HomeCaseShowcaseProps = (typeof homePage)["showcase"];
 type Flagship = (typeof workPage.flagship.items)[number];
@@ -53,7 +54,8 @@ export function HomeCaseShowcase({
           accent={accent}
           action={<TextLink href={link.href}>{link.label}</TextLink>}
         />
-        <Reveal as="ul" stagger={90} className="grid gap-4 md:grid-cols-12 lg:gap-5">
+        {/* On phones the cases run in one row that scrolls sideways. */}
+        <Reveal as="ul" stagger={90} className={cx("grid gap-4 md:grid-cols-12 lg:gap-5", snapRow)}>
           {cases.map(({ card, phone, thumb, flagship }) => {
             const wide = thumb.frame === "browser";
             return (
@@ -61,6 +63,7 @@ export function HomeCaseShowcase({
                 key={card.slug}
                 className={cx(
                   "flex",
+                  snapCard,
                   flagship ? (wide ? "md:col-span-7" : "md:col-span-5") : "md:col-span-6",
                 )}
               >
@@ -97,7 +100,7 @@ function CaseTile({ card, phone, thumb, flagship, readLabel, selfReported }: Cas
   return (
     <article className="zoom-host lift relative flex w-full flex-col overflow-hidden rounded-panel bg-paper ring-1 ring-line">
       <Stage card={card} phone={phone} thumb={thumb} compact={!flagship} />
-      <div className="flex flex-1 flex-col gap-3 p-6 lg:p-7">
+      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6 lg:p-7">
         <p className="font-mono text-micro text-slate uppercase">{card.kind}</p>
         <h3 className="font-display text-heading text-balance">{card.name}</h3>
         <p className="max-w-[36rem] text-small text-pretty text-copy">{flagship?.summary ?? card.title}</p>

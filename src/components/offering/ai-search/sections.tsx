@@ -12,6 +12,7 @@ import { Icon } from "@/components/ui/icon";
 import { Illustrative } from "@/components/ui/illustrative";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
+import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
 import { TextLink } from "@/components/ui/text-link";
 import { ctas } from "@/content/global";
 import { offeringHref, offerings } from "@/content/offerings";
@@ -32,21 +33,23 @@ export function Shift({ problem }: { problem: Service["problem"] }) {
       <Container>
         <SectionHeader id="shift-heading" eyebrow={shift.eyebrow} title={shift.heading} accent={shift.accent} lede={shift.lede} />
         <PlayGate className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] lg:gap-0">
-          <figure className="flex flex-col rounded-panel border border-line bg-paper p-5 sm:p-6">
+          <figure className="flex flex-col rounded-panel border border-line bg-paper p-4 sm:p-6">
             <figcaption className="font-mono text-micro text-slate uppercase">{shift.then.label}</figcaption>
-            <div aria-hidden="true" className="mt-4 flex items-center gap-2.5 rounded-pill border border-line px-4 py-2.5 text-small">
+            <div aria-hidden="true" className="mt-3 flex items-center gap-2.5 rounded-pill border border-line px-4 py-2.5 text-small sm:mt-4">
               <Icon name="search" className="size-4 text-slate" />
               {shift.then.query}
             </div>
-            <ol className="mt-4 grid gap-2.5">
+            {/* On phones the page of links shows five rows, not six: "you" in fourth place still reads. */}
+            <ol className="mt-3 grid gap-1.5 sm:mt-4 sm:gap-2.5">
               {[0, 1, 2, 3, 4, 5].map((index) => {
                 const you = index === shift.then.you - 1;
                 return (
                   <li
                     key={index}
                     className={cx(
-                      "flex items-center gap-3 rounded-card px-3 py-2",
+                      "flex items-center gap-3 rounded-card px-3 py-1.5 sm:py-2",
                       you ? "bg-brand-soft ring-1 ring-brand/25" : "bg-panel",
+                      index === 5 && "max-sm:hidden",
                     )}
                   >
                     <span aria-hidden="true" className="w-4 font-mono text-micro text-faint tabular-nums">
@@ -65,16 +68,16 @@ export function Shift({ problem }: { problem: Service["problem"] }) {
                 );
               })}
             </ol>
-            <p className="mt-auto pt-5 text-small text-copy">{shift.then.note}</p>
+            <p className="mt-auto pt-4 text-small text-copy sm:pt-5">{shift.then.note}</p>
           </figure>
 
           <div aria-hidden="true" className="flex items-center justify-center py-1 lg:py-0">
-            <span className={cx(styles.flowArrowY, "h-10 lg:hidden")} />
+            <span className={cx(styles.flowArrowY, "h-6 sm:h-10 lg:hidden")} />
             <span className={cx(styles.flowArrow, "hidden h-0.5 w-12 lg:block")} />
             <Icon name="arrow" className="hidden size-4 -translate-x-1 text-brand lg:block" />
           </div>
 
-          <figure className="flex flex-col rounded-panel border border-line bg-paper p-5 sm:p-6">
+          <figure className="flex flex-col rounded-panel border border-line bg-paper p-4 sm:p-6">
             <figcaption className="font-mono text-micro text-slate uppercase">{shift.now.label}</figcaption>
             <p className="mt-4 ml-auto max-w-[85%] rounded-panel rounded-br-xs bg-ink px-4 py-2.5 text-small text-paper">
               {shift.now.question}
@@ -97,13 +100,15 @@ export function Shift({ problem }: { problem: Service["problem"] }) {
                 </p>
               </div>
             </div>
-            <p className="mt-auto pt-5 text-small font-medium text-ink">{shift.now.note}</p>
+            <p className="mt-auto pt-4 text-small font-medium text-ink sm:pt-5">{shift.now.note}</p>
           </figure>
         </PlayGate>
         <Illustrative className="mt-4 block" />
 
-        <h3 className="mt-20 mb-8 text-heading text-balance">{problem.heading}</h3>
-        <ProblemCards items={problem.items} />
+        <h3 id="shift-problem-heading" className="mt-12 mb-6 text-heading text-balance sm:mt-20 sm:mb-8">
+          {problem.heading}
+        </h3>
+        <ProblemCards items={problem.items} labelledBy="shift-problem-heading" />
       </Container>
     </Section>
   );
@@ -160,24 +165,25 @@ export function Terms({ plain }: { plain: Service["plain"] }) {
     <Section id="aeo-geo" aria-labelledby="terms-heading">
       <Container>
         <SectionHeader id="terms-heading" eyebrow={terms.eyebrow} title={terms.heading} accent={terms.accent} lede={plain.body} />
-        <Reveal as="ul" stagger={90} className="grid gap-4 md:grid-cols-3">
+        {/* On phones the three terms sit in one row that scrolls sideways, so they read side by side as on desktop. */}
+        <Reveal as="ul" stagger={90} rail="sm" className={cx("grid gap-4 md:grid-cols-3", snapRowSm)}>
           {terms.items.map((item) => (
-            <li key={item.key} className="flex flex-col rounded-card bg-paper ring-1 ring-line">
-              <div aria-hidden="true" className="wash-panel m-2 grid h-32 content-center rounded-sm px-6">
+            <li key={item.key} className={cx("flex flex-col rounded-card bg-paper ring-1 ring-line", snapCardSm)}>
+              <div aria-hidden="true" className="wash-panel m-2 grid h-24 content-center rounded-sm px-6 sm:h-32">
                 <TermArt term={item.key} />
               </div>
-              <div className="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-5">
+              <div className="flex flex-1 flex-col p-5 pt-3 sm:p-7 sm:pt-5">
                 <p className="flex items-baseline justify-between gap-3">
                   <span className={cx("font-display text-display", item.key !== "SEO" && "text-brand-vivid")}>{item.key}</span>
                   <span className="text-right font-mono text-micro text-slate uppercase">{item.name}</span>
                 </p>
                 <h3 className="mt-3 text-title text-balance">{item.goal}</h3>
-                <Checklist items={item.needs} className="mt-5 border-b-0" />
+                <Checklist items={item.needs} className="mt-3 border-b-0 sm:mt-5" />
               </div>
             </li>
           ))}
         </Reveal>
-        <p className="mt-8 flex items-center gap-3 text-small text-copy">
+        <p className="mt-6 flex items-center gap-3 text-small text-copy sm:mt-8">
           <Icon name="layers" className="size-5 flex-none text-brand" />
           {terms.note}
         </p>
@@ -198,9 +204,10 @@ export function Factors() {
       <Container>
         <SectionHeader id="factors-heading" eyebrow={factors.eyebrow} title={factors.heading} accent={factors.accent} lede={factors.lede} />
         <PlayGate threshold={0.2}>
-          <Reveal as="ul" stagger={80} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {/* On phones the five factors scroll sideways in one row, like the five columns on desktop. */}
+          <Reveal as="ul" stagger={80} rail="sm" className={cx("grid gap-3 sm:grid-cols-2 lg:grid-cols-5", snapRowSm)}>
             {factors.items.map((item, index) => (
-              <li key={item.title} className="ink-raised flex flex-col p-5">
+              <li key={item.title} className={cx("ink-raised flex flex-col p-5", snapCardSm)}>
                 <div className="flex items-center justify-between">
                   <Icon name={item.icon} className="size-6 text-brand-bright" />
                   <span aria-hidden="true" className="font-mono text-micro text-on-ink-muted">
@@ -230,7 +237,7 @@ export function Factors() {
               <span className={cx(styles.bus, styles.busRight, "flex-1")} />
             </div>
           </div>
-          <span aria-hidden="true" className={cx(styles.stem, "mx-auto block h-10")} />
+          <span aria-hidden="true" className={cx(styles.stem, "mx-auto block h-6 sm:h-10")} />
 
           <figure className="tone-paper mx-auto max-w-2xl rounded-panel p-5 shadow-float sm:p-7">
             <figcaption className="flex items-center justify-between gap-3">
@@ -278,8 +285,9 @@ export function Loop({ steps }: { steps: Service["steps"] }) {
     <Section id="monthly" aria-labelledby="loop-heading">
       <Container>
         <SectionHeader id="loop-heading" eyebrow={loop.eyebrow} title={steps.heading} lede={steps.lede} />
-        <PlayGate className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[24rem]">
+        <PlayGate className="grid items-center gap-8 sm:gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          {/* The ring is smaller on phones; the four steps beside it carry the words. */}
+          <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[15rem] sm:max-w-[24rem]">
             <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
               <circle cx="50" cy="50" r="40.6" fill="none" stroke="var(--color-line-strong)" strokeWidth="0.4" strokeDasharray="1 1.6" />
               <g className={styles.orbit}>
@@ -301,28 +309,29 @@ export function Loop({ steps }: { steps: Service["steps"] }) {
             ))}
             <div className="absolute inset-0 grid place-content-center text-center">
               <Icon name="repeat" className="mx-auto size-6 text-brand" />
-              <p className="mt-2 font-display text-heading">{loop.centre}</p>
+              <p className="mt-2 font-display max-sm:text-title sm:text-heading">{loop.centre}</p>
             </div>
           </div>
 
           <div>
-            <div className="mb-4 flex gap-4 rounded-card border border-dashed border-line-strong p-5">
+            <div className="mb-3 flex gap-4 rounded-card border border-dashed border-line-strong p-4 sm:mb-4 sm:p-5">
               <Icon name="compass" className="size-5 flex-none text-graphite" />
               <p className="text-small text-copy">
                 <span className="font-mono text-micro text-ink uppercase">{loop.start.label}</span>
                 <span className="mt-1 block">{loop.start.body}</span>
               </p>
             </div>
-            <ol className="grid gap-3 sm:grid-cols-2">
+            {/* Two by two at every width, so the month reads as one square, not a long list. */}
+            <ol className="grid grid-cols-2 gap-3">
               {steps.items.map((step, index) => (
                 <li
                   key={step.title}
                   style={vars({ "--delay": delays[index] })}
-                  className={cx(styles.loopStep, "rounded-card border border-line bg-paper p-5 sm:p-6")}
+                  className={cx(styles.loopStep, "rounded-card border border-line bg-paper p-4 sm:p-6")}
                 >
                   <p className="font-mono text-micro text-brand uppercase">{step.when}</p>
-                  <h3 className="mt-3 text-title text-balance">{step.title}</h3>
-                  <p className="mt-1.5 text-small text-pretty text-copy">{step.body}</p>
+                  <h3 className="mt-2 text-balance max-sm:text-[1.0625rem] max-sm:leading-snug sm:mt-3 sm:text-title">{step.title}</h3>
+                  <p className="mt-1.5 text-pretty text-copy max-sm:text-caption sm:text-small">{step.body}</p>
                 </li>
               ))}
             </ol>
@@ -353,7 +362,7 @@ export function Report() {
     <Section id="report" tone="tint" aria-labelledby="report-heading">
       <Container>
         <SectionHeader id="report-heading" eyebrow={report.eyebrow} title={report.heading} accent={report.accent} lede={report.lede} />
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-12">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-12">
           <PlayGate threshold={0.25}>
             <figure>
               <div className="overflow-hidden rounded-panel border border-line bg-paper shadow-card">
@@ -485,9 +494,10 @@ export function Report() {
             </figure>
           </PlayGate>
 
-          <Reveal as="ol" stagger={90} className="grid gap-6">
+          {/* On phones the four notes on the report scroll sideways in one row under it. */}
+          <Reveal as="ol" stagger={90} rail="sm" className={cx("grid gap-6", snapRowSm)}>
             {report.callouts.map((callout, index) => (
-              <li key={callout.title} className="flex gap-4 border-t border-line pt-5">
+              <li key={callout.title} className={cx("flex gap-4 border-t border-line pt-5", snapCardSm)}>
                 <span className="grid size-7 flex-none place-items-center rounded-full bg-ink font-mono text-caption text-paper">{index + 1}</span>
                 <div>
                   <h3 className="text-title">{callout.title}</h3>
@@ -499,15 +509,15 @@ export function Report() {
         </div>
 
         {product ? (
-          <div className="mt-16 rounded-panel border border-line bg-paper p-6 sm:p-8">
+          <div className="mt-10 rounded-panel border border-line bg-paper p-5 sm:mt-16 sm:p-8">
             <Eyebrow className="mb-4">{tracker.eyebrow}</Eyebrow>
             <h3 className="text-heading">{tracker.heading}</h3>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <div className="rounded-card bg-brand-soft/60 p-5 ring-1 ring-brand/20">
+            <div className="mt-5 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-2">
+              <div className="rounded-card bg-brand-soft/60 p-4 ring-1 ring-brand/20 sm:p-5">
                 <p className="font-mono text-micro text-brand uppercase">{tracker.service.label}</p>
                 <p className="mt-2 text-small text-pretty">{tracker.service.body}</p>
               </div>
-              <div className="flex flex-col rounded-card bg-panel p-5 ring-1 ring-line">
+              <div className="flex flex-col rounded-card bg-panel p-4 ring-1 ring-line sm:p-5">
                 <p className="font-mono text-micro text-slate uppercase">{tracker.product.label}</p>
                 <p className="mt-2 text-small text-pretty">
                   <span className="font-medium">{product.name}.</span> {product.short}
@@ -534,9 +544,9 @@ export function Limits() {
       <Container>
         <SectionHeader id="limits-heading" eyebrow={limits.eyebrow} title={limits.heading} accent={limits.accent} lede={limits.lede} />
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-card bg-paper p-6 ring-1 ring-brand/25 sm:p-8">
+          <div className="rounded-card bg-paper p-5 ring-1 ring-brand/25 sm:p-8">
             <h3 className="font-mono text-micro text-brand uppercase">{limits.promise.label}</h3>
-            <ul className="mt-5 grid gap-3.5">
+            <ul className="mt-4 grid gap-2.5 sm:mt-5 sm:gap-3.5">
               {limits.promise.items.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-base">
                   <Tick className="mt-0.5" />
@@ -545,9 +555,9 @@ export function Limits() {
               ))}
             </ul>
           </div>
-          <div className="rounded-card bg-panel-2 p-6 sm:p-8">
+          <div className="rounded-card bg-panel-2 p-5 sm:p-8">
             <h3 className="font-mono text-micro text-slate uppercase">{limits.cannot.label}</h3>
-            <ul className="mt-5 grid gap-3.5">
+            <ul className="mt-4 grid gap-2.5 sm:mt-5 sm:gap-3.5">
               {limits.cannot.items.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-base text-copy">
                   <span className="mt-0.5 grid size-5 flex-none place-items-center rounded-full border border-line-strong text-slate">
@@ -559,7 +569,7 @@ export function Limits() {
             </ul>
           </div>
         </div>
-        <div className="tone-ink relative isolate mt-4 overflow-hidden rounded-panel px-6 py-12 sm:px-12 sm:py-16">
+        <div className="tone-ink relative isolate mt-4 overflow-hidden rounded-panel px-5 py-9 sm:px-12 sm:py-16">
           <div aria-hidden="true" className="brand-glow absolute -top-24 -right-24 -z-10 size-96" />
           <p className={cx(styles.line, "max-w-[30em] font-display text-heading text-balance")}>
             {words.map((word, index) => (
@@ -580,7 +590,7 @@ export function Ourselves() {
   const { ourselves } = story;
   return (
     <Section id="our-site" tone="tint" aria-labelledby="ourselves-heading">
-      <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <Container className="grid gap-12 max-sm:gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div>
           <SectionHeader id="ourselves-heading" eyebrow={ourselves.eyebrow} title={ourselves.heading} lede={ourselves.lede} className="mb-8" />
           <Checklist items={ourselves.points} />

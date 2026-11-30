@@ -125,6 +125,25 @@
   }
 }
 
+/* A phone keeps the same band, with the rows a little closer together. */
+@media (width < 600px) {
+  .stage {
+    height: 236px;
+  }
+
+  .top {
+    top: 36px;
+  }
+
+  .bottom {
+    top: 140px;
+  }
+
+  .hub {
+    top: 119px;
+  }
+}
+
 @media (width >= 760px) {
   .stage {
     height: 310px;

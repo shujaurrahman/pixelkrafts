@@ -18,9 +18,10 @@ type Insight = {
   published: string;
   // The body's word count at 200 words a minute, rounded up.
   readMinutes: number;
-  // The legacy artwork, shown only at the top of the article. Cards draw a
-  // brand cover from the topic and coverTone instead.
-  cover: { image: StaticImageData; alt: string };
+  // The legacy artwork, shown only at the top of the article, or null for a
+  // post written without any. Cards draw a brand cover from the topic and
+  // coverTone instead.
+  cover: { image: StaticImageData; alt: string } | null;
   coverTone: "ink" | "tint";
   // True when the copy deck rates the artwork weak: the article shows none,
   // and the file stays for a swap.
@@ -31,6 +32,290 @@ type Insight = {
 // Newest first, except the legacy eCommerce post, which is off the site's
 // subject (AI and software) and goes last.
 export const insights = [
+  {
+    slug: "how-distributors-take-orders-on-whatsapp-without-losing-them",
+    title: "How distributors take orders on WhatsApp without losing them",
+    meta: {
+      title: "WhatsApp orders for distributors",
+      description:
+        "Orders lost in chats, stock checked by phone, invoices typed twice. How distributors connect one WhatsApp number to stock, prices and GST invoices.",
+    },
+    excerpt:
+      "Your orders arrive on WhatsApp, but your stock, prices and invoices live somewhere else. Here is how to join them up, step by step, and still keep a person in charge.",
+    author: "PixelKrafts Team",
+    categories: ["AI & Automation"],
+    published: "2026-11-30T04:30:00.000Z",
+    readMinutes: 5,
+    cover: null,
+    coverTone: "ink",
+    typographicCover: false,
+    blocks: [
+      { type: "heading", level: 2, text: "The problem: orders get lost in chats" },
+      { type: "paragraph", spans: ["If you run a distribution business, most of your orders probably arrive on WhatsApp. A shop owner sends a photo of a handwritten list. A salesman forwards an order from the market. A regular buyer types “same as last week, plus 10 cartons”."] },
+      { type: "paragraph", spans: ["WhatsApp is good at getting messages to you. It is not good at keeping track of them. So the same problems show up in almost every business:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Orders are spread across many chats and many phones. One gets missed, and nobody notices until the buyer calls to ask where it is.",
+          "Someone phones the godown to ask if an item is in stock, then calls the buyer back. That can take hours.",
+          "Prices are sent from memory or from an old PDF, so two buyers get two different rates for the same item.",
+          "The order is typed again into Tally or the billing software to make the invoice. Typing it twice means twice the chance of a mistake.",
+          "When the person who looks after a buyer is on leave, nobody else knows what was promised.",
+        ],
+      },
+      { type: "paragraph", spans: ["None of this happens because your team is careless. It happens because the order lives in a chat, while the stock, the prices and the invoices live somewhere else."] },
+      { type: "heading", level: 2, text: "The fix: one number, connected to your records" },
+      { type: "paragraph", spans: ["The answer is not to stop using WhatsApp. Your buyers like it, and they will keep using it. The answer is to connect your WhatsApp number to the records you already keep."] },
+      { type: "paragraph", spans: ["Here is what that looks like for one order:"] },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "A buyer sends an order to your business WhatsApp number.",
+          "The system reads the message and matches each item to your product list.",
+          "It checks the stock and the right price for that buyer, then replies with a clear quote.",
+          "When the buyer says yes, the quote becomes an order, then a GST invoice. Nobody types it again.",
+          "Anything unusual, such as a big discount, an item it does not know or an upset buyer, goes to a person on your team with the full chat.",
+        ],
+      },
+      { type: "paragraph", spans: ["The software does the reading, matching and typing. Your people make the decisions: special rates, credit, and anything the system is not sure about. Every message is saved, so you can always check what was said and when."] },
+      { type: "paragraph", spans: ["This is not the same as a basic chatbot. A chatbot that only answers common questions can tell a buyer your opening hours. It cannot tell them whether their 40 cartons are in the godown today, because it is not connected to your stock. The value is in the connection, not the chat."] },
+      { type: "heading", level: 2, text: "What to connect" },
+      { type: "paragraph", spans: ["The system can only be as good as the records behind it. Before anything is built, write down where each of these lives today:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Stock: Tally, other billing or stock software, or a spreadsheet someone updates by hand.",
+          "Prices: one price list for everyone, or different rates by buyer, area or order size.",
+          "Buyers: names, numbers, GST details, credit limits and who looks after each account.",
+          "Invoices: which software makes them today, and who checks them before they go out.",
+        ],
+      },
+      { type: "paragraph", spans: ["You do not need perfect records to start. Many distributors keep stock in Tally and special rates in a spreadsheet, and that is fine. The first job is to agree which record is the true one for each fact, so the system never has to guess."] },
+      { type: "paragraph", spans: ["How each record connects depends on the software and the version you use. Some can be connected directly. Others need a regular export. We check this with you at the start, before we promise anything."] },
+      { type: "heading", level: 2, text: "A simple checklist to start" },
+      { type: "paragraph", spans: ["You can do most of this yourself, before you buy any software:"] },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Take orders on one business WhatsApp number, not on personal phones.",
+          "Make one clean product list with item codes, names, units and pack sizes.",
+          "Write down your price rules, including who gets special rates and why.",
+          "Pick the one place that holds the true stock count.",
+          "Save a few weeks of real order messages, including the messy ones with photos and voice notes.",
+          "Decide what always needs a person: new buyers, discounts, credit and complaints.",
+          "Choose who on your team takes over a chat when the system asks for help.",
+        ],
+      },
+      { type: "paragraph", spans: ["This checklist helps even if you never automate anything. It turns what is in people’s heads into rules the whole team can follow."] },
+      { type: "heading", level: 2, text: "Common questions" },
+      { type: "heading", level: 3, text: "Will buyers know they are talking to software?" },
+      { type: "paragraph", spans: ["They should. We suggest saying so in the first message. A buyer can always ask for a person, and the chat goes straight to your team."] },
+      { type: "heading", level: 3, text: "What if it gets an order wrong?" },
+      { type: "paragraph", spans: ["It works only from your product list, stock and price rules. When it is not sure, it asks a person instead of guessing. Your team can read and correct every chat."] },
+      { type: "heading", level: 3, text: "Do we need the WhatsApp Business API?" },
+      { type: "paragraph", spans: ["Yes. This runs on the official WhatsApp Cloud API from Meta, on a number and an account that you own. We help you set it up."] },
+      { type: "heading", level: 2, text: "Where PixelKrafts fits" },
+      {
+        type: "paragraph",
+        spans: [
+          "We build this in two parts. ",
+          { text: "Chat OS", href: "/products/whatsapp-agent" },
+          " is the WhatsApp side: it reads orders, checks stock, sends quotes at each buyer's rate and hands hard chats to your team. ",
+          { text: "Business OS", href: "/products/business-os" },
+          " is the records side: one catalogue, with quotes, orders, GST invoices and payments in one place. You can start with one and add the other later.",
+        ],
+      },
+      { type: "paragraph", spans: ["If your orders already arrive on WhatsApp, bring a few real chats and your product list to a first call. We will show you what can be connected, and what should stay with a person."] },
+    ],
+  },
+  {
+    slug: "does-chatgpt-recommend-your-business-how-to-check-in-10-minutes",
+    title: "Does ChatGPT recommend your business? How to check in 10 minutes",
+    meta: {
+      title: "Does ChatGPT recommend your business?",
+      description:
+        "A 10-minute self-check: ask ChatGPT, Gemini and Perplexity what your buyers ask, note who gets named, and see what makes AI tools name a business.",
+    },
+    excerpt:
+      "More buyers ask an AI tool before they choose. Here is a simple way to see whether it names you, who it names instead, and what you can fix this week.",
+    author: "PixelKrafts Team",
+    categories: ["AI Search"],
+    published: "2026-11-29T04:30:00.000Z",
+    readMinutes: 4,
+    cover: null,
+    coverTone: "tint",
+    typographicCover: false,
+    blocks: [
+      { type: "heading", level: 2, text: "Why this matters" },
+      { type: "paragraph", spans: ["More people now ask an AI tool what to buy and who to hire. They type a question into ChatGPT, Gemini or Perplexity and read one answer. That answer often names a few businesses. If yours is not one of them, the buyer may never reach your website."] },
+      { type: "paragraph", spans: ["The good news is that you can check where you stand yourself. You need about 10 minutes, a notebook, and no special tools."] },
+      { type: "heading", level: 2, text: "1. Write down five buyer questions" },
+      { type: "paragraph", spans: ["Think like a buyer who has never heard of you. Write down the questions they would type. Use their words, not the words on your brochure."] },
+      { type: "paragraph", spans: ["Mix three kinds of question:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Best-of questions, such as “Best office furniture supplier in Delhi?”",
+          "Problem questions, such as “How do I stop losing orders on WhatsApp?”",
+          "Comparison questions, such as “Which billing software is best for a small distributor?”",
+        ],
+      },
+      { type: "paragraph", spans: ["Add your city or area if location matters to your buyers. Leave your own business name out. You want to know whether AI names you without being asked."] },
+      { type: "heading", level: 2, text: "2. Ask three AI tools" },
+      { type: "paragraph", spans: ["Open ChatGPT, Gemini and Perplexity. If you can, use a private window or log out first, so your past chats do not shape the answer. Paste each question exactly as you wrote it."] },
+      { type: "paragraph", spans: ["Answers change from day to day and from person to person. One check is a snapshot, not a final score. For a clearer picture, ask the same questions again in a week or two."] },
+      { type: "heading", level: 2, text: "3. Note who gets named" },
+      { type: "paragraph", spans: ["Make a simple table, with one row for each question and one column for each tool. In each box, write down:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Whether your business was named",
+          "Which businesses were named instead",
+          "What the AI said about them, such as “clear prices” or “good reviews”",
+          "Which websites it pointed to, if it showed its sources",
+        ],
+      },
+      { type: "paragraph", spans: ["Perplexity, and many ChatGPT answers, show links to their sources. Those links are worth a close look. They tell you which pages and sites the AI is reading for your topic."] },
+      { type: "heading", level: 2, text: "4. Work out why" },
+      { type: "paragraph", spans: ["Now look at the businesses that did get named. They usually have a few things in common. AI tools repeat what they can read and trust, and five things make the biggest difference:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Clear service pages. One page for each thing you sell, saying what it is, who it is for and where you work. Not one vague page that says “we do everything”.",
+          "Plain answers to common questions. A page that answers “how long does it take?” gives AI something clear to repeat.",
+          "The same facts everywhere. Your name, address, phone number and services should match on your website, your Google Business Profile and every directory.",
+          "Real reviews. What real customers say about you, on sites people trust.",
+          "Being mentioned on other sites. Directories, industry guides, news and lists that name you. These are the sources AI tools often cite.",
+        ],
+      },
+      { type: "paragraph", spans: ["Then compare. If a competitor has a clear page for a service and you do not, that is your first gap. If your address is different on two directories, that is another."] },
+      { type: "heading", level: 2, text: "What you can fix this week" },
+      { type: "paragraph", spans: ["You do not need an agency to make a start. These steps cost nothing but time:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Write one clear page for your most important service.",
+          "Add a short list of questions and answers, using the questions from step 1.",
+          "Check your Google Business Profile and fix any old details.",
+          "Ask a few happy customers to leave an honest review.",
+          "Write your business name the same way everywhere it appears.",
+        ],
+      },
+      { type: "paragraph", spans: ["Do not buy fake reviews or stuff your pages with keywords. It is not honest, and it can damage the trust you are trying to build."] },
+      { type: "heading", level: 2, text: "What no one can promise" },
+      { type: "paragraph", spans: ["No one controls what an AI tool says. Anyone who guarantees you a spot in ChatGPT is guessing. What you can do is give AI tools clear, true reasons to name you, and keep checking what they say."] },
+      { type: "heading", level: 2, text: "Want us to run the check for you?" },
+      {
+        type: "paragraph",
+        spans: [
+          "If you would rather not do this yourself, ask us for our free AI check. We ask the AI tools your buyers use, and show you who they name and why. ",
+          { text: "Get the free AI check", href: "/services/ai-search-visibility" },
+        ],
+      },
+      { type: "paragraph", spans: ["If the check shows gaps, our AI search visibility service fixes them month by month and sends you a short report in plain words. If it does not make sense for you, you still keep what the check found."] },
+    ],
+  },
+  {
+    slug: "white-label-development-for-small-agencies-how-it-works",
+    title: "White-label development for small agencies: how it works",
+    meta: {
+      title: "White-label development for agencies",
+      description:
+        "How white-label development works for small marketing and design agencies: the scope, the NDA, your branding, the handover and setting your own margin.",
+    },
+    excerpt:
+      "Your clients ask for websites, apps and AI tools, but you have no developers. Here is how white-label development works, from the first brief to handover, under your name.",
+    author: "PixelKrafts Team",
+    categories: ["White-label"],
+    published: "2026-11-28T04:30:00.000Z",
+    readMinutes: 4,
+    cover: null,
+    coverTone: "ink",
+    typographicCover: false,
+    blocks: [
+      { type: "heading", level: 2, text: "The problem: clients ask for things you cannot build" },
+      { type: "paragraph", spans: ["Small marketing and design agencies hear the same requests again and again. A client loves the brand work and asks for a website with online booking. Another wants a mobile app, or an AI assistant on WhatsApp."] },
+      { type: "paragraph", spans: ["Without developers, you have three choices. Say no, and watch the client go to someone else. Hire developers you cannot keep busy all year. Or find a freelancer and hope the work arrives on time."] },
+      { type: "paragraph", spans: ["White-label development is a fourth choice. A development team builds the work under your brand. You sell it, you stay the face of it, and the client stays yours."] },
+      { type: "heading", level: 2, text: "1. Scope: agree what is being built" },
+      { type: "paragraph", spans: ["Every good project starts with a clear brief. You share what the client wants, your designs if you have them, and any dates the client gave you."] },
+      { type: "paragraph", spans: ["A clear scope answers these questions:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Which pages, screens or features are in, and which are out",
+          "Which tools and accounts the client already has, such as hosting, a domain or a payment gateway",
+          "Who writes the words and who supplies the images",
+          "What “done” means: which tests and checks the work must pass",
+        ],
+      },
+      { type: "paragraph", spans: ["We send back a fixed quote within 48 hours, with the scope and price in writing. Fixed means you know your cost before you price the client. If the client asks for something new later, it gets its own quote, so nobody is surprised."] },
+      { type: "heading", level: 2, text: "2. NDA: protect the client relationship" },
+      { type: "paragraph", spans: ["Before you send any client details, we sign your NDA. Everyone on your project is bound by a confidentiality agreement, for at least 5 years after delivery."] },
+      { type: "paragraph", spans: ["The paper is only half of it. We speak to your client only if you ask us to. We do not take work from your clients directly. And white-label work never appears on our site or in our pitches."] },
+      { type: "heading", level: 2, text: "3. Branding: everything carries your name" },
+      { type: "paragraph", spans: ["Your client should only ever see your agency. In practice, that means:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Preview links and test builds carry your brand",
+          "Emails and invites come from your domain or a neutral address",
+          "Docs, demos and handover files are in your name",
+          "Status notes are written so you can paste them into your own client report",
+          "No PixelKrafts branding anywhere",
+        ],
+      },
+      { type: "paragraph", spans: ["You get one named lead and a preview link every build day. You decide what to show the client, and when."] },
+      { type: "heading", level: 2, text: "4. Handover: the client gets everything" },
+      { type: "paragraph", spans: ["Before anything goes live, the work goes through tests, checks and your sign-off. Nothing ships without your approval."] },
+      { type: "paragraph", spans: ["At handover, the code, the docs and the logins go to you, or straight to your client if you prefer. The aim is simple: your client can run what they paid for without needing to call us."] },
+      { type: "paragraph", spans: ["After launch, you choose what happens next. You can sell your client a monthly care plan for updates and small fixes, and send that work to us. Or you can hand everything over and close the project. Both are fine."] },
+      { type: "heading", level: 2, text: "5. Margins: you set the price" },
+      { type: "paragraph", spans: ["We quote you. You price your client. The difference is your margin, and you decide how big it is."] },
+      { type: "paragraph", spans: ["A few tips for pricing well:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Count your own time. You will still run the client side: meetings, feedback and approvals.",
+          "Price what the client gets, not the hours it took to build.",
+          "Agree with your client, before work starts, how new requests will be priced.",
+          "Offer care after launch as its own monthly fee, so support is paid for and not given away.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Three ways to work together" },
+      { type: "paragraph", spans: ["Pick the one that matches how often you have build work:"] },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "One project: a single build for one of your clients, with a fixed scope and price.",
+          "Ongoing overflow: send projects whenever your team is full. One onboarding, then the same lead each time.",
+          "Embedded capability: we work as your agency’s AI or mobile department, with weekly releases.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Is white-label right for you?" },
+      { type: "paragraph", spans: ["It fits when your clients trust you, they ask for more than your team can build, and you would rather sell and manage the client than manage developers. It is not the right fit if you want to build that skill inside your own team. Then hiring is the better path."] },
+      {
+        type: "paragraph",
+        spans: [
+          "To see the full process and what we build, read ",
+          { text: "how white-label engineering works at PixelKrafts", href: "/white-label" },
+          ". Send us a brief, and we will sign your NDA before you share any client details.",
+        ],
+      },
+    ],
+  },
   {
     slug: "why-most-business-websites-fail-in-india-and-how-to-fix-it-in-2026",
     title: "Why most business websites fail in India (and how to fix it in 2026)",

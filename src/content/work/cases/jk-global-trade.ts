@@ -70,5 +70,5 @@ export const jkGlobalTrade = {
   card: { fact: "Buyers browse ranges and request a quote; no cart", image: cover },
   screens: { phone },
   media: { cover, gallery: [gallery1] },
-  attribution: "Delivered by PixelKrafts in May 2025. Built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+  attribution: "Delivered by PixelKrafts in May 2025. Built by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

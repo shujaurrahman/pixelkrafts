@@ -22,7 +22,7 @@ export function HandoverPackage({ id = "handover", heading, lede, tree, list }: 
           id={`${id}-tree`}
           className="lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start"
         />
-        <Checklist items={list} className="mt-8 lg:col-start-2 lg:row-start-2 lg:mt-0 lg:self-start" />
+        <Checklist items={list} className="mt-6 sm:mt-8 lg:col-start-2 lg:row-start-2 lg:mt-0 lg:self-start" />
       </Container>
     </Section>
   );

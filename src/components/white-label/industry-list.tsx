@@ -24,7 +24,7 @@ export function IndustryList({ id = "industries", heading, lede, items, link }: 
           {items.map((item, index) => (
             <div
               key={item.name}
-              className="grid gap-1 border-t border-divider py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:py-5"
+              className="grid gap-1 border-t border-divider py-3.5 sm:py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:py-5"
             >
               <dt className="flex items-baseline gap-4 text-body leading-snug font-medium text-balance">
                 <span aria-hidden="true" className="w-5 flex-none font-mono text-micro text-accent tabular-nums">

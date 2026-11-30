@@ -60,17 +60,17 @@ export function SiteFooter() {
     <footer className="relative isolate flow-root overflow-hidden supports-[overflow:clip]:overflow-clip">
       <div aria-hidden="true" className={styles.backdrop} />
 
-      <Container className="pt-14 sm:pt-20 lg:pt-24">
-        <div className={cx(styles.card, "tone-page rounded-panel px-5 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16")}>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+      <Container className="pt-10 sm:pt-20 lg:pt-24">
+        <div className={cx(styles.card, "tone-page rounded-panel px-5 py-8 sm:px-10 sm:py-14 lg:px-16 lg:py-16")}>
+          <div className="grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
             <div>
               <Link href="/" aria-label={footer.homeLabel} className="-m-1 inline-flex p-1 text-[1.75rem] leading-none sm:text-[2.25rem]">
                 <Logo />
               </Link>
-              <p className="mt-8 max-w-[22ch] font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] font-normal tracking-[-0.03em] text-balance text-ink">
+              <p className="mt-6 max-w-[22ch] font-display text-[clamp(2rem,4.4vw,3.5rem)] max-sm:text-[1.75rem] sm:mt-8 leading-[1.04] font-normal tracking-[-0.03em] text-balance text-ink">
                 {footer.statement.heading} <span className="block text-brand">{footer.statement.accent}</span>
               </p>
-              <p className="mt-6 max-w-[40rem] text-copy text-pretty text-graphite">{footer.statement.lede}</p>
+              <p className="mt-4 max-w-[40rem] text-copy sm:mt-6 text-pretty text-graphite">{footer.statement.lede}</p>
             </div>
             <div data-footer-cta className="grid gap-3 sm:flex sm:flex-wrap">
               <ButtonLink href={footer.cta.link.href} arrow>
@@ -85,7 +85,7 @@ export function SiteFooter() {
           <nav
             aria-label={footer.navLabel}
             className={cx(
-              "mt-14 grid grid-cols-[auto_auto] justify-between gap-x-6 gap-y-10 border-t border-line pt-12 md:grid-cols-[repeat(4,auto)] lg:mt-16",
+              "mt-10 grid grid-cols-[auto_auto] justify-between gap-x-6 gap-y-8 border-t border-line pt-8 sm:mt-14 sm:gap-y-10 sm:pt-12 md:grid-cols-[repeat(4,auto)] lg:mt-16",
               tracks,
             )}
           >
@@ -107,7 +107,7 @@ export function SiteFooter() {
 
           {/* How to reach us, then the offices, then the social links: one row from
               1080px; below it the social links come up beside the contacts. */}
-          <div className={cx("mt-12 grid gap-x-6 gap-y-10 border-t border-line pt-12 sm:grid-flow-dense sm:grid-cols-2", tracks)}>
+          <div className={cx("mt-8 grid gap-x-6 gap-y-8 border-t border-line pt-8 sm:mt-12 sm:grid-flow-dense sm:grid-cols-2 sm:gap-y-10 sm:pt-12", tracks)}>
             <div>
               <h2 className={labelClass}>{footer.contact.heading}</h2>
               <address className="mt-3.5 not-italic">
@@ -129,10 +129,11 @@ export function SiteFooter() {
               </address>
             </div>
 
-            {/* Two tracks wide; each office lines up with a column above it. */}
+            {/* Two tracks wide; each office lines up with a column above it. On a
+                phone the two offices sit side by side too, like the page links. */}
             <div className="sm:col-span-2 sm:grid sm:grid-cols-subgrid">
               <h2 className={cx(labelClass, "sm:col-span-2")}>{footer.offices.heading}</h2>
-              <ul className="mt-3.5 grid gap-y-8 sm:col-span-2 sm:grid-cols-subgrid">
+              <ul className="mt-3.5 grid gap-y-8 max-sm:grid-cols-2 max-sm:gap-x-5 sm:col-span-2 sm:grid-cols-subgrid">
                 {footer.offices.items.map(({ href, office }) => (
                   <li key={office.city} className="flex flex-col items-start text-small">
                     <SmartLink href={href} className="font-display text-[1.25rem] leading-snug font-medium text-ink transition-[color] hover:text-brand">
@@ -152,7 +153,8 @@ export function SiteFooter() {
                       <Icon name="pin" className="size-4" />
                       <span className="sweep">{footer.offices.mapLabel}</span>
                       <span className="sr-only">, {office.city}</span>
-                      <Icon name="arrow-up-right" className="size-3.5" />
+                      {/* Dropped in the narrow phone columns, where it would sit alone at the edge. */}
+                      <Icon name="arrow-up-right" className="size-3.5 max-sm:hidden" />
                     </SmartLink>
                   </li>
                 ))}
@@ -189,7 +191,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mt-12 border-t border-line pt-8">
+          <div className="mt-8 border-t border-line pt-6 sm:mt-12 sm:pt-8">
             <ul className="flex flex-wrap gap-x-8 gap-y-2 text-small">
               {footer.trust.map((item) => (
                 <li key={item.label} className="flex">

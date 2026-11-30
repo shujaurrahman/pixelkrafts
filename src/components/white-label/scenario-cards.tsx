@@ -47,10 +47,10 @@ export function ScenarioCards({ id = "scenarios", heading, lede, items }: Scenar
         <Reveal className="overflow-hidden rounded-panel border border-line bg-paper shadow-card">
           <Reveal as="ul" stagger={90} className="-mr-px -mb-px grid md:grid-cols-2">
             {items.map((item, index) => (
-              <li key={item.title} className="border-r border-b border-divider p-6 sm:p-8 lg:p-10">
+              <li key={item.title} className="border-r border-b border-divider p-5 sm:p-8 lg:p-10">
                 <span
                   aria-hidden="true"
-                  className="grid size-10 place-items-center rounded-sm border border-divider bg-paper text-accent"
+                  className="grid size-9 place-items-center rounded-sm border sm:size-10 border-divider bg-paper text-accent"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -64,8 +64,8 @@ export function ScenarioCards({ id = "scenarios", heading, lede, items }: Scenar
                     {icons[index]}
                   </svg>
                 </span>
-                <h3 className="mt-6 text-title">{item.title}</h3>
-                {item.body ? <p className="mt-2.5 max-w-[46ch] text-pretty text-copy">{item.body}</p> : null}
+                <h3 className="mt-4 text-title sm:mt-6">{item.title}</h3>
+                {item.body ? <p className="mt-2 max-w-[46ch] text-pretty text-copy max-sm:text-small sm:mt-2.5">{item.body}</p> : null}
               </li>
             ))}
           </Reveal>

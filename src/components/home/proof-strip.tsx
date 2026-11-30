@@ -14,20 +14,20 @@ export function HomeProofStrip({ stats }: ProofStripProps) {
     <section aria-label={stats.label} className="pt-6 pb-section-tight sm:pt-10">
       <Container>
         <PlayGate threshold={0.2}>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
             {stats.items.map((stat, index) => (
-              <Reveal key={stat.label} delay={50 + index * 70} className="flex flex-col items-center border-t border-line pt-6 text-center sm:pt-8">
-                <dt className="order-2 mt-3 text-small text-balance text-copy sm:text-body">{stat.label}</dt>
+              <Reveal key={stat.label} delay={50 + index * 70} className="flex flex-col items-center border-t border-line pt-5 text-center sm:pt-8">
+                <dt className="order-2 mt-2 text-small text-balance text-copy sm:mt-3 sm:text-body">{stat.label}</dt>
                 <dd className="order-1 flex flex-col items-center">
-                  <StatArt name={stat.art} className="mb-4 max-sm:h-14!" />
-                  <CountUp value={stat.value} className="font-display text-stat tabular-nums" />
+                  <StatArt name={stat.art} className="mb-3 max-sm:h-11! sm:mb-4" />
+                  <CountUp value={stat.value} className="font-display text-stat tabular-nums max-sm:text-[2.375rem]" />
                 </dd>
               </Reveal>
             ))}
           </dl>
         </PlayGate>
 
-        <ClientLogos className="mt-20 sm:mt-28" />
+        <ClientLogos className="mt-12 sm:mt-28" />
       </Container>
     </section>
   );

@@ -18,7 +18,7 @@ export function Checklist({ items, columns = 1, className = "" }: ChecklistProps
       {items.map((item) => {
         const entry = typeof item === "string" ? { title: item } : item;
         return (
-          <li key={entry.title} className="flex gap-3.5 border-t border-divider py-3.5 text-[15.5px] leading-[1.45]">
+          <li key={entry.title} className="flex gap-3.5 border-t border-divider py-3 text-[15.5px] sm:py-3.5 leading-[1.45]">
             <span aria-hidden="true" className="mt-[9px] size-1.5 flex-none rounded-[1.5px] bg-accent" />
             <span>
               <span className={titled ? "font-medium" : undefined}>{entry.title}</span>

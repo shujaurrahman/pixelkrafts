@@ -2,6 +2,7 @@ import { company } from "@/content/site";
 import { locationHref, locations } from "@/content/locations";
 import { offeringHref, offerings } from "@/content/offerings";
 import { insights } from "@/content/insights";
+import { partnersPage } from "@/content/partners";
 import type { FaqItem } from "@/content/types";
 import { cases } from "@/content/work";
 import { site } from "@/lib/site";
@@ -71,6 +72,18 @@ function build() {
       );
     }
   }
+
+  lines.push(
+    `## ${partnersPage.meta.title}`,
+    "",
+    `Page: ${url("/partners")}`,
+    "",
+    partnersPage.meta.description,
+    "",
+    ...partnersPage.steps.items.map((step) => `- ${step.title}: ${step.body}`),
+    "",
+    ...faqLines(partnersPage.faq.items),
+  );
 
   lines.push("## Case studies", "", "Real client projects. Each page has a fact you can check.", "");
   for (const study of cases) {

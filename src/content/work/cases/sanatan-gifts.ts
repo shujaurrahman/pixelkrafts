@@ -78,5 +78,5 @@ export const sanatanGifts = {
   card: { fact: "A shop, festival gift pages and buying guides in one store", image: cover },
   screens: { phone },
   media: { cover, gallery: [gallery1, gallery2] },
-  attribution: "Store built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+  attribution: "Store built by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

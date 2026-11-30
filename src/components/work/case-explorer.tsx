@@ -2,10 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Reveal } from "@/components/motion/reveal";
+import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
 import type { ServiceSlug } from "@/content/types";
 import type { WorkPage } from "@/content/work/work-page";
 import { cx } from "@/lib/cx";
-import { Reveal } from "@/components/motion/reveal";
 import styles from "./case-explorer.module.css";
 
 type Filter = ServiceSlug | "all";
@@ -93,8 +94,13 @@ export function CaseExplorer({ filters, items, closer }: CaseExplorerProps) {
         <AddressWatcher />
       </Suspense>
 
-      <div className={cx("mb-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4", styles.filters)}>
-        <div role="group" aria-label={ariaLabel} className="flex flex-wrap gap-2">
+      <div className={cx("mb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 sm:mb-10 sm:gap-y-4", styles.filters)}>
+        {/* On a phone the chips sit in one row that scrolls sideways, rather than wrapping to three. */}
+        <div
+          role="group"
+          aria-label={ariaLabel}
+          className="flex flex-wrap gap-2 max-sm:-mx-gutter max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-gutter max-sm:py-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+        >
           {chips.map((chip) => (
             <button
               key={chip.value}
@@ -102,7 +108,7 @@ export function CaseExplorer({ filters, items, closer }: CaseExplorerProps) {
               type="button"
               aria-pressed={chip.value === active}
               onClick={() => choose(chip.value)}
-              className="group inline-flex min-h-hit items-center gap-2.5 rounded-pill border border-divider bg-paper px-4 text-small font-medium transition-[color,background-color,border-color,scale] duration-(--duration-fast) ease-out hover:not-aria-pressed:border-brand/50 hover:not-aria-pressed:text-brand active:scale-[0.97] aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper motion-reduce:active:scale-100"
+              className="group inline-flex min-h-hit flex-none items-center gap-2.5 rounded-pill border border-divider bg-paper px-4 text-small font-medium transition-[color,background-color,border-color,scale] duration-(--duration-fast) ease-out hover:not-aria-pressed:border-brand/50 hover:not-aria-pressed:text-brand active:scale-[0.97] aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper motion-reduce:active:scale-100"
             >
               {chip.label}
               <span aria-hidden="true" className="font-mono text-micro text-muted tabular-nums group-aria-pressed:text-on-ink-muted">
@@ -116,17 +122,19 @@ export function CaseExplorer({ filters, items, closer }: CaseExplorerProps) {
         </p>
       </div>
 
-      <Reveal as="ul" stagger={90} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {/* Twenty-odd cases stacked would run a phone for fourteen screens, so there they scroll
+          sideways in a row; from 600px they sit in the grid. */}
+      <Reveal as="ul" stagger={90} className={cx("grid gap-6 md:grid-cols-2 lg:grid-cols-3", snapRowSm)}>
         {items.map((item) => {
           const on = shows(item, active);
           const entering = on && previous !== null && !shows(item, previous);
           return (
-            <li key={item.slug} hidden={!on} className={entering ? styles.enter : undefined}>
+            <li key={item.slug} hidden={!on} className={cx(snapCardSm, entering && styles.enter)}>
               {item.card}
             </li>
           );
         })}
-        {closer && visible > 0 ? <li>{closer}</li> : null}
+        {closer && visible > 0 ? <li className={snapCardSm}>{closer}</li> : null}
       </Reveal>
 
       {visible === 0 ? (

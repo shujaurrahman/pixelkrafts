@@ -19,6 +19,7 @@ const paths = [
   ...cases.map(({ slug }) => `/work/${slug}`),
   "/process",
   "/white-label",
+  "/partners",
   "/about",
   "/locations",
   ...locations.map(({ slug }) => `/locations/${slug}`),

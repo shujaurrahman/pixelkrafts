@@ -32,14 +32,14 @@ export function IndustryCard({ industry, as: Heading = "h3", className }: Indust
           <Icon name={industry.icon} className="size-5.5" />
         </span>
       </div>
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-5 sm:p-7">
         <Heading className="font-display text-title text-balance">
           <SmartLink href={industryHref(industry.slug)} className="after:absolute after:inset-0 focus-visible:outline-none">
             {industry.label}
           </SmartLink>
         </Heading>
         <p className="mt-2 text-small text-pretty text-copy">{industry.short}</p>
-        <p className="mt-5 font-mono text-micro text-slate uppercase">{industryLabels.first}</p>
+        <p className="mt-4 font-mono text-micro text-slate uppercase sm:mt-5">{industryLabels.first}</p>
         <ul className="mt-2 flex flex-wrap gap-1.5">
           {build.map((offering) => (
             <li key={offering.slug} className="rounded-pill bg-panel-2 px-2.5 py-1 text-caption text-copy">
@@ -49,7 +49,7 @@ export function IndustryCard({ industry, as: Heading = "h3", className }: Indust
         </ul>
         <span
           aria-hidden="true"
-          className="mt-auto inline-flex items-center gap-1.5 pt-6 text-small font-medium text-ink transition-colors duration-(--duration-base) group-hover/card:text-brand"
+          className="mt-auto inline-flex items-center gap-1.5 pt-4 text-small sm:pt-6 font-medium text-ink transition-colors duration-(--duration-base) group-hover/card:text-brand"
         >
           <span className="sweep">{industryLabels.explore}</span>
           <span className="transition-transform duration-(--duration-base) ease-out group-hover/card:translate-x-1 motion-reduce:transition-none">

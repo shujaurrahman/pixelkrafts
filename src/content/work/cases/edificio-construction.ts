@@ -89,5 +89,5 @@ export const edificioConstruction = {
     ],
   },
   attribution:
-    "Delivered by PixelKrafts, with ongoing IT partner support. Built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+    "Delivered by PixelKrafts, with ongoing IT partner support. Built by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

@@ -83,5 +83,5 @@ export const materialMattersEstore = {
       },
     ],
   },
-  attribution: "Store built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+  attribution: "Store built by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

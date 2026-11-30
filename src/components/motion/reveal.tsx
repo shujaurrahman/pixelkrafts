@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, type CSSProperties, type ReactNode } from "react";
+import { useMediaQuery } from "./use-media-query";
 
 type RevealTag = "div" | "section" | "li" | "article" | "ul" | "ol" | "dl" | "figure" | "header" | "aside";
 
@@ -13,6 +14,12 @@ type RevealProps = {
    * cards does. A number sets the step between children in milliseconds (70 by default).
    */
   stagger?: boolean | number;
+  /**
+   * The element is a row that scrolls sideways below this breakpoint (see
+   * ui/snap-row.ts). While it does, it is a tab stop, so a keyboard can scroll
+   * cards that hold no link; on wider screens it is a plain grid and is skipped.
+   */
+  rail?: "sm" | "md";
   className?: string;
   id?: string;
   role?: string;
@@ -20,6 +27,9 @@ type RevealProps = {
   "aria-labelledby"?: string;
   children: ReactNode;
 };
+
+// The breakpoints a rail scrolls below: sm and md in globals.css.
+const railQueries = { sm: "(width < 37.5rem)", md: "(width < 47.5rem)" } as const;
 
 // One observer for every Reveal on the page, rather than one each.
 const callbacks = new WeakMap<Element, () => void>();
@@ -50,8 +60,10 @@ function watch(element: Element, onShow: () => void) {
  * in turn. The motion runs on opacity and transform only, once, and readers
  * who prefer reduced motion (or have no script) see everything in place.
  */
-export function Reveal({ as: Tag = "div", delay, stagger, className, children, ...rest }: RevealProps) {
+export function Reveal({ as: Tag = "div", delay, stagger, rail, className, children, ...rest }: RevealProps) {
   const [shown, setShown] = useState(false);
+  // "not all" never matches, so a Reveal that is no rail never becomes a tab stop.
+  const scrolls = useMediaQuery(rail ? railQueries[rail] : "not all");
 
   const observe = useCallback((element: HTMLElement | null) => {
     if (!element) return;
@@ -72,6 +84,7 @@ export function Reveal({ as: Tag = "div", delay, stagger, className, children, .
       data-reveal={shown ? "shown" : "hidden"}
       data-stagger={stagger ? "" : undefined}
       className={className}
+      tabIndex={scrolls ? 0 : undefined}
       style={Object.keys(style).length ? (style as CSSProperties) : undefined}
       {...rest}
     >

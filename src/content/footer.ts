@@ -1,6 +1,8 @@
 import { ctas } from "@/content/global";
 import { locationHref, locations } from "@/content/locations";
 import { navigation, type NavMenu } from "@/content/navigation";
+import { products as productList } from "@/content/products";
+import { services } from "@/content/services";
 import { company } from "@/content/site";
 import type { Cta } from "@/content/types";
 
@@ -39,8 +41,15 @@ export const footer = {
   navLabel: "Footer",
   // The same links as the header menus, so the two never disagree.
   columns: [
-    column("Offerings", offerings),
-    column("Products", products),
+    // The menus show a short list; the footer lists every service and product.
+    {
+      title: offerings.label,
+      links: [
+        ...services.map(({ name, slug }) => ({ label: name, href: `/services/${slug}` as const })),
+        ...column("", offerings, (heading) => heading.startsWith("For agencies")).links,
+      ],
+    },
+    { title: products.label, links: productList.map(({ name, slug }) => ({ label: name, href: `/products/${slug}` as const })) },
     column("Industries", industries, (heading) => heading === "By industry"),
     {
       title: "Company",

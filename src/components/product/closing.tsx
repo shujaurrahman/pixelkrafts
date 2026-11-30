@@ -25,13 +25,16 @@ export function SafetySection({ items }: { items: Product["story"]["safety"] }) 
     <Section id="safety" aria-labelledby="safety-heading">
       <Container>
         <SectionHeader id="safety-heading" eyebrow={safety.eyebrow} title={<ToneText runs={safety.heading} />} />
-        <ul className="grid gap-4 md:grid-cols-3">
+        {/* On a phone each card puts its icon beside its title, so the three stack shorter. */}
+        <ul className="grid gap-3 sm:gap-4 md:grid-cols-3">
           {items.map((item, index) => (
-            <Reveal as="li" key={item.title} delay={index * 80} className="rounded-panel border border-line bg-paper p-6 sm:p-7">
-              <span className="grid size-11 place-items-center rounded-card bg-brand-soft text-brand">
-                <Icon name={item.icon} className="size-5" />
-              </span>
-              <h3 className="mt-6 font-display text-title text-balance">{item.title}</h3>
+            <Reveal as="li" key={item.title} delay={index * 80} className="rounded-panel border border-line bg-paper p-5 sm:p-7">
+              <div className="max-sm:flex max-sm:items-center max-sm:gap-3">
+                <span className="grid size-11 flex-none place-items-center rounded-card bg-brand-soft text-brand">
+                  <Icon name={item.icon} className="size-5" />
+                </span>
+                <h3 className="mt-6 font-display text-title text-balance max-sm:mt-0">{item.title}</h3>
+              </div>
               <p className="mt-2 text-small text-pretty text-copy">{item.body}</p>
             </Reveal>
           ))}
@@ -182,7 +185,7 @@ export function PromiseBand({ text, note }: Product["story"]["promise"]) {
   return (
     <section aria-label={promise.label} className="pb-section-tight">
       <Container>
-        <Reveal className="tone-brand relative isolate overflow-hidden rounded-panel bg-linear-120 from-brand-deep via-brand to-brand-vivid px-7 py-12 sm:px-12 sm:py-16 lg:px-16">
+        <Reveal className="tone-brand relative isolate overflow-hidden rounded-panel bg-linear-120 from-brand-deep via-brand to-brand-vivid px-6 py-9 sm:px-12 sm:py-16 lg:px-16">
           <div
             aria-hidden="true"
             className="absolute -top-1/2 -right-[12%] -z-10 aspect-square w-[34rem] rounded-full border border-on-brand-line"
@@ -191,11 +194,11 @@ export function PromiseBand({ text, note }: Product["story"]["promise"]) {
             aria-hidden="true"
             className="absolute -top-[20%] -right-[2%] -z-10 aspect-square w-[22rem] rounded-full border border-on-brand-line"
           />
-          <Eyebrow className="mb-8 text-paper">{promise.label}</Eyebrow>
+          <Eyebrow className="mb-5 text-paper sm:mb-8">{promise.label}</Eyebrow>
           <p className="max-w-[30ch] font-display text-[clamp(1.625rem,3.2vw,2.5rem)] leading-[1.18] text-balance text-paper">
             {text}
           </p>
-          <p className="mt-8 font-mono text-micro text-muted uppercase">{note}</p>
+          <p className="mt-5 font-mono text-micro text-muted uppercase sm:mt-8">{note}</p>
         </Reveal>
       </Container>
     </section>
@@ -210,11 +213,11 @@ export function ClosingCta({ product }: { product: Product }) {
   return (
     <section aria-labelledby="start-heading" className="pb-section">
       <Container>
-        <div className="wash-corner grid gap-12 rounded-panel px-7 py-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16 lg:px-16">
+        <div className="wash-corner grid gap-8 rounded-panel px-6 py-9 sm:gap-12 sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16 lg:px-16">
           <div>
             <ToneHeading id="start-heading" runs={cta.heading} className="text-display" />
             <p className="mt-5 max-w-[36em] text-lede text-pretty text-copy">{cta.lede}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
               <ButtonLink href={productStory.cta.href}>{productStory.cta.label}</ButtonLink>
               <ButtonLink href={productStory.secondaryCta.href} variant="secondary">
                 {productStory.secondaryCta.label}

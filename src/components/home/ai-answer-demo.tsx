@@ -137,9 +137,10 @@ function Demo({ steps, meter, caption }: AiAnswerDemoProps) {
             its page: a {share}% share of answers.
           </p>
 
+          {/* One column that never grows past the stage, so a long source address truncates instead of pushing the panels off a phone's edge. */}
           <div
             aria-hidden="true"
-            className="grid gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_7rem_minmax(0,7fr)] lg:gap-0 lg:px-8 lg:py-7"
+            className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_7rem_minmax(0,7fr)] lg:gap-0 lg:px-8 lg:py-7"
           >
             <Ask step={step} />
             <Wires step={step} />
@@ -182,7 +183,7 @@ function Ask({ step }: { step: number }) {
           </div>
         </div>
 
-        <div className="grid border-t border-divider p-4 sm:p-5">
+        <div className="grid grid-cols-[minmax(0,1fr)] border-t border-divider p-4 sm:p-5">
           <Layer on={step === 0} label="Sending to 4 assistants">
             <ul className="flex gap-2.5">
               {answers.map((answer, index) => (

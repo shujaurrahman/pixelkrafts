@@ -10,7 +10,7 @@ type SiteMeta = PageMeta & {
 };
 
 // The link-preview image repeats the home hero's line: plain, then accent.
-const ogImageLine = ["The AI-native software company,", "built to grow your business."] as const;
+const ogImageLine = ["Your sales, stock and invoices,", "run on WhatsApp and AI."] as const;
 
 // The defaults for any page without its own title and description. Page
 // titles are written without the brand, because the template adds it.

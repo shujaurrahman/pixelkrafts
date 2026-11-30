@@ -94,13 +94,13 @@ export function Handover({ id = "handover", heading, lede, tree, list }: Handove
   const headingId = `${id}-heading`;
   return (
     <Section id={id} aria-labelledby={headingId}>
-      <Container className="grid gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
+      <Container className="grid gap-6 sm:gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
         <div>
-          <SectionHeader id={headingId} title={heading} lede={lede} className="mb-8" />
+          <SectionHeader id={headingId} title={heading} lede={lede} className="mb-6 sm:mb-8" />
           {list.length ? (
             <ul className="border-b border-divider">
               {list.map((item) => (
-                <li key={item.title} className="border-t border-divider py-3.5 text-small">
+                <li key={item.title} className="border-t border-divider py-3 text-small sm:py-3.5">
                   <span className="font-medium">{item.title}</span>
                   {item.body ? <span className="block text-muted">{item.body}</span> : null}
                 </li>

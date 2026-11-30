@@ -78,5 +78,5 @@ export const zivaana = {
   card: { fact: "69 products in 21 categories, for women and kids", image: cover },
   screens: { phone },
   media: { cover, gallery: [gallery1] },
-  attribution: "Store built by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+  attribution: "Store built by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

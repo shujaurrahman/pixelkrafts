@@ -66,16 +66,16 @@ export function PageHero({
   const copy = (
     <div className={cx(centred ? "mx-auto max-w-[56rem] text-center" : "max-w-copy")}>
       {showEyebrow ? (
-        <Eyebrow detail={eyebrowDetail} className={cx("mb-6", centred && "justify-center")}>
+        <Eyebrow detail={eyebrowDetail} className={cx("mb-4 sm:mb-6", centred && "justify-center")}>
           {eyebrow}
         </Eyebrow>
       ) : null}
       <h1 className="text-page text-balance">{title}</h1>
       {lede ? (
-        <p className={cx("mt-6 max-w-[40em] text-lede text-pretty text-copy", centred && "mx-auto")}>{lede}</p>
+        <p className={cx("mt-4 max-w-[40em] text-lede sm:mt-6 text-pretty text-copy", centred && "mx-auto")}>{lede}</p>
       ) : null}
       {cta || secondaryCta ? (
-        <div className={cx("mt-9 flex flex-wrap gap-3", centred && "justify-center")}>
+        <div className={cx("mt-7 flex flex-wrap gap-3 sm:mt-9", centred && "justify-center")}>
           {cta ? <ButtonLink href={cta.href}>{cta.label}</ButtonLink> : null}
           {secondaryCta ? (
             <ButtonLink href={secondaryCta.href} variant="dark">
@@ -84,7 +84,7 @@ export function PageHero({
           ) : null}
         </div>
       ) : null}
-      {children ? <div className={cx("mt-6", centred && "flex justify-center")}>{children}</div> : null}
+      {children ? <div className={cx("mt-5 sm:mt-6", centred && "flex justify-center")}>{children}</div> : null}
     </div>
   );
 
@@ -93,10 +93,10 @@ export function PageHero({
       <DotField mask="page" className="absolute inset-x-0 top-0 -z-10 h-[min(100%,40rem)]" />
       <Container>
         {breadcrumb?.length ? (
-          <Breadcrumb items={breadcrumb} className={cx("mb-12 sm:mb-16", centred && "flex justify-center")} />
+          <Breadcrumb items={breadcrumb} className={cx("mb-6 sm:mb-16", centred && "flex justify-center")} />
         ) : null}
         {aside ? (
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+          <div className="grid gap-10 sm:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
             {copy}
             <div>{aside}</div>
           </div>
@@ -104,7 +104,7 @@ export function PageHero({
           copy
         )}
         {keyFacts?.length ? <KeyFacts facts={keyFacts} /> : null}
-        {media ? <div className="mt-14 sm:mt-16">{media}</div> : null}
+        {media ? <div className="mt-10 sm:mt-16">{media}</div> : null}
       </Container>
     </header>
   );
@@ -115,7 +115,7 @@ function KeyFacts({ facts }: { facts: readonly KeyFact[] }) {
   return (
     <dl
       className={cx(
-        "mt-14 grid gap-x-6 gap-y-8 sm:mt-16",
+        "mt-10 grid gap-x-6 gap-y-6 sm:mt-16 sm:gap-y-8",
         facts.length === 4 ? "grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3",
       )}
     >

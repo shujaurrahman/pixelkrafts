@@ -13,13 +13,13 @@ export function WhoDoesWhat({ heading, lede, items }: SectionData<PointCard>) {
         <span aria-hidden="true" className="signal-dot" />
         <h2 className="font-mono text-micro text-muted uppercase">{heading}</h2>
       </div>
-      <div className="grid gap-8 px-5 pt-6 pb-7 sm:grid-cols-2 sm:gap-10 sm:px-7">
+      <div className="grid gap-6 px-5 pt-5 pb-6 sm:grid-cols-2 sm:gap-10 sm:px-7 sm:pt-6 sm:pb-7">
         {items.map((side) => (
           <div key={side.title}>
             <h3 className="pb-3 text-title">{side.title}</h3>
             <ol>
               {side.points.map((point, index) => (
-                <li key={point} className="flex items-baseline gap-3 border-t border-divider py-3 text-small text-copy">
+                <li key={point} className="flex items-baseline gap-3 border-t border-divider py-2.5 text-small text-copy sm:py-3">
                   <span aria-hidden="true" className="font-mono text-micro text-accent tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>

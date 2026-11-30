@@ -12,7 +12,7 @@ export function Locations({ items, className }: LocationsProps) {
         <li key={item.place} className="border-t border-divider">
           <SmartLink
             href={item.href}
-            className="group grid min-h-hit grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-5"
+            className="group grid min-h-hit grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-4 sm:py-5"
           >
             <span className="text-title transition-colors duration-(--duration-fast) ease-out group-hover:text-accent">
               {item.place}

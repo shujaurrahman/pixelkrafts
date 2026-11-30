@@ -3,6 +3,8 @@ import { PlayGate } from "@/components/motion/play-gate";
 import { Reveal } from "@/components/motion/reveal";
 import { OfferingScreen } from "@/components/offering/screens";
 import { BlockArt } from "@/components/product/block-art";
+import { Rail } from "@/components/product/rail";
+import { railItem, railList } from "@/components/product/rail-classes";
 import { NextSteps } from "@/components/sections/next-steps";
 import { PageHero } from "@/components/sections/page-hero";
 import { ArrowSwap, ButtonLink } from "@/components/ui/button-link";
@@ -15,6 +17,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { nextSteps } from "@/content/global";
 import { offeringHref } from "@/content/offerings";
 import { products, productsHub } from "@/content/products";
+import { cx } from "@/lib/cx";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({ ...productsHub.meta, path: "/products" });
@@ -57,7 +60,7 @@ export default function ProductsPage() {
             aria-labelledby={`${featured.slug}-name`}
             className="scroll-mt-[calc(var(--header-h)+1.5rem)] overflow-hidden rounded-panel bg-panel-2 bg-[radial-gradient(55%_90%_at_100%_0%,rgb(123_47_247/0.28),transparent_70%),radial-gradient(50%_80%_at_70%_110%,rgb(167_139_250/0.38),transparent_70%),radial-gradient(40%_60%_at_0%_100%,rgb(196_165_255/0.2),transparent_70%)] ring-1 ring-line"
           >
-            <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 p-[clamp(1.5rem,3.6vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+            <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 p-[clamp(1.5rem,3.6vw,3.5rem)] sm:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
               <div className="flex flex-col items-start">
                 <span className="inline-flex items-center gap-2 rounded-pill bg-ink px-3 py-1 font-mono text-micro text-paper uppercase">
                   <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-bright animate-pulse-dot" />
@@ -106,45 +109,49 @@ export default function ProductsPage() {
             </div>
           </Reveal>
 
+          {/* On a phone the other products run in a row that scrolls, so the
+              list is one card tall; the chips above still jump to each. */}
           <PlayGate threshold={0.1} className="mt-6">
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((product, index) => {
-                const visual = product.story.blocks.visuals[0];
-                return (
-                  <Reveal as="li" key={product.slug} id={product.slug} delay={(index % 3) * 80} className="scroll-mt-[calc(var(--header-h)+1.5rem)]">
-                    <SmartLink
-                      href={offeringHref(product)}
-                      className="group group/link flex h-full flex-col overflow-hidden rounded-panel border border-line bg-paper transition-[border-color,translate,box-shadow] duration-(--duration-base) hover:-translate-y-1 hover:border-brand/40 hover:shadow-card focus-visible:border-brand motion-reduce:transition-none"
-                    >
-                      <BlockArt visual={visual} />
-                      <span className="flex flex-1 flex-col p-6">
-                        <span className="flex items-center gap-3">
-                          <span className="grid size-10 flex-none place-items-center rounded-card bg-brand-soft text-brand transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper">
-                            <Icon name={product.icon} className="size-5" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block font-display text-title">{product.name}</span>
-                            <span className="block font-mono text-micro text-slate uppercase">{product.descriptor}</span>
-                          </span>
-                        </span>
-                        <span className="mt-4 block flex-1 text-small text-pretty text-copy">{product.short}</span>
-                        <span className="mt-5 flex flex-wrap gap-1.5">
-                          {product.ships.items.slice(0, 3).map((item) => (
-                            <span key={item.title} className="rounded-pill bg-panel px-2.5 py-1 text-micro text-ink">
-                              {item.title}
+            <Rail label={list.heading}>
+              <ul className={cx("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", railList)}>
+                {rest.map((product, index) => {
+                  const visual = product.story.blocks.visuals[0];
+                  return (
+                    <Reveal as="li" key={product.slug} id={product.slug} delay={(index % 3) * 80} className={cx("scroll-mt-[calc(var(--header-h)+1.5rem)]", railItem)}>
+                      <SmartLink
+                        href={offeringHref(product)}
+                        className="group group/link flex h-full flex-col overflow-hidden rounded-panel border border-line bg-paper transition-[border-color,translate,box-shadow] duration-(--duration-base) hover:-translate-y-1 hover:border-brand/40 hover:shadow-card focus-visible:border-brand motion-reduce:transition-none"
+                      >
+                        <BlockArt visual={visual} />
+                        <span className="flex flex-1 flex-col p-5 sm:p-6">
+                          <span className="flex items-center gap-3">
+                            <span className="grid size-10 flex-none place-items-center rounded-card bg-brand-soft text-brand transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper">
+                              <Icon name={product.icon} className="size-5" />
                             </span>
-                          ))}
+                            <span className="min-w-0">
+                              <span className="block font-display text-title">{product.name}</span>
+                              <span className="block font-mono text-micro text-slate uppercase">{product.descriptor}</span>
+                            </span>
+                          </span>
+                          <span className="mt-4 block flex-1 text-small text-pretty text-copy">{product.short}</span>
+                          <span className="mt-5 flex flex-wrap gap-1.5">
+                            {product.ships.items.slice(0, 3).map((item) => (
+                              <span key={item.title} className="rounded-pill bg-panel px-2.5 py-1 text-micro text-ink">
+                                {item.title}
+                              </span>
+                            ))}
+                          </span>
+                          <span className="mt-6 inline-flex items-center gap-1.5 text-small font-medium text-ink group-hover:text-brand">
+                            {`${list.see} ${product.name}`}
+                            <ArrowSwap external={false} group="link" />
+                          </span>
                         </span>
-                        <span className="mt-6 inline-flex items-center gap-1.5 text-small font-medium text-ink group-hover:text-brand">
-                          {`${list.see} ${product.name}`}
-                          <ArrowSwap external={false} group="link" />
-                        </span>
-                      </span>
-                    </SmartLink>
-                  </Reveal>
-                );
-              })}
-            </ul>
+                      </SmartLink>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            </Rail>
           </PlayGate>
         </Container>
       </Section>
@@ -152,11 +159,11 @@ export default function ProductsPage() {
       <Section id="compare" aria-labelledby="compare-heading">
         <Container>
           <SectionHeader id="compare-heading" eyebrow={compare.eyebrow} title={compare.heading} align="center" />
-          <Reveal as="ul" stagger={120} className="mx-auto grid max-w-[64rem] gap-5 md:grid-cols-2">
+          <Reveal as="ul" stagger={120} className="mx-auto grid max-w-[64rem] gap-4 sm:gap-5 md:grid-cols-2">
             {compare.items.map((item, index) => (
               <li
                 key={item.title}
-                className={index === 0 ? "tone-ink flex flex-col rounded-panel p-7 sm:p-9" : "tone-paper flex flex-col rounded-panel p-7 ring-1 ring-line sm:p-9"}
+                className={index === 0 ? "tone-ink flex flex-col rounded-panel p-6 sm:p-9" : "tone-paper flex flex-col rounded-panel p-6 ring-1 ring-line sm:p-9"}
               >
                 <h3 className="font-display text-heading">{item.title}</h3>
                 <p className="mt-3 text-pretty text-copy">{item.body}</p>

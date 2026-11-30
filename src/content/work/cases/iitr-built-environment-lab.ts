@@ -44,7 +44,7 @@ export const iitrBuiltEnvironmentLab = {
   statusNote: "The website is live; the research is unpublished.",
   liveLink: { label: "Visit the lab site", href: "https://builtandenvironmentlab.vercel.app/" },
   summary:
-    "During a research internship at IIT Roorkee, our co-founder compared machine-learning models that detect fatigue from eye blinks, for use in building automation, and built the lab's website.",
+    "During a research internship at IIT Roorkee, our founder compared machine-learning models that detect fatigue from eye blinks, for use in building automation, and built the lab's website.",
   problem:
     "Which machine-learning model detects fatigue from eye blinks most accurately, for use in building automation?",
   approach: [
@@ -81,5 +81,5 @@ export const iitrBuiltEnvironmentLab = {
   card: { fact: "95% accuracy detecting fatigue from eye blinks (unpublished)", image: cover },
   media: { cover, gallery: [gallery1] },
   attribution:
-    "Built by our co-founder Shuja Ur Rahman during a research internship at IIT Roorkee (January to March 2025).",
+    "Built by our founder Shuja Ur Rahman during a research internship at IIT Roorkee (January to March 2025).",
 } as const satisfies WorkCase;

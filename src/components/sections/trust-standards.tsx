@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Section, type Tone } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SmartLink } from "@/components/ui/smart-link";
+import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
 import { type Certificate, partnerships, standards, trust } from "@/content/trust";
 import { cx } from "@/lib/cx";
 
@@ -18,7 +19,7 @@ const { labels } = trust.standards;
 /** A seal drawn for the band (not any standard body's mark): ticks round a shield, solid once certified. */
 function Seal({ certified }: { certified: boolean }) {
   return (
-    <svg viewBox="0 0 56 56" aria-hidden="true" className={cx("size-14 flex-none", certified ? "text-brand" : "text-graphite")}>
+    <svg viewBox="0 0 56 56" aria-hidden="true" className={cx("size-11 flex-none sm:size-14", certified ? "text-brand" : "text-graphite")}>
       <g stroke="currentColor" strokeWidth="1.25" fill="none" strokeLinecap="round">
         <circle cx="28" cy="28" r="26" strokeDasharray="1.5 3.2" opacity="0.55" />
         <circle cx="28" cy="28" r="20.5" opacity={certified ? 1 : 0.35} />
@@ -48,6 +49,7 @@ type TrustStandardsProps = { tone?: Tone; className?: string };
  * The standards each project is built to, as seal cards, then the partner
  * programmes (drawn only once there is a listing to link). A card says
  * "Certified", with the certificate's details, only while one is current.
+ * On a phone the seal cards scroll sideways in one row.
  */
 export function TrustStandards({ tone, className }: TrustStandardsProps) {
   return (
@@ -60,12 +62,15 @@ export function TrustStandards({ tone, className }: TrustStandardsProps) {
           lede={trust.standards.lede}
         />
 
-        <Reveal as="ul" stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal as="ul" stagger rail="sm" className={cx("grid gap-4 sm:grid-cols-2 lg:grid-cols-4", snapRowSm)}>
           {standards.map((standard) => {
             const { certificate } = standard;
             const certified = current(certificate);
             return (
-              <li key={standard.code} className="group flex flex-col rounded-card border border-line bg-panel p-6 transition-colors hover:border-brand/40">
+              <li
+                key={standard.code}
+                className={cx("group flex flex-col rounded-card border border-line bg-panel p-5 transition-colors hover:border-brand/40 sm:p-6", snapCardSm)}
+              >
                 <div className="flex items-start justify-between gap-4">
                   <span className="transition-transform duration-500 group-hover:rotate-[8deg]">
                     <Seal certified={certified} />
@@ -79,9 +84,9 @@ export function TrustStandards({ tone, className }: TrustStandardsProps) {
                     {certified ? trust.standards.certified : trust.standards.aligned}
                   </span>
                 </div>
-                <h3 className="mt-6 font-display text-title text-ink">{standard.code}</h3>
+                <h3 className="mt-4 font-display text-title text-ink sm:mt-6">{standard.code}</h3>
                 <p className="mt-1 text-caption text-slate">{standard.name}</p>
-                <p className="mt-5 border-t border-line pt-5 text-small text-pretty text-graphite">{standard.inPractice}</p>
+                <p className="mt-4 border-t border-line pt-4 text-small sm:mt-5 sm:pt-5 text-pretty text-graphite">{standard.inPractice}</p>
                 {certified ? (
                   <dl className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-caption">
                     <dt className="text-slate">{labels.issuer}</dt>
@@ -104,7 +109,7 @@ export function TrustStandards({ tone, className }: TrustStandardsProps) {
           })}
         </Reveal>
 
-        <p className="mt-6 max-w-[48rem] text-caption text-pretty text-slate">{trust.standards.note}</p>
+        <p className="mt-5 max-w-[48rem] text-caption sm:mt-6 text-pretty text-slate">{trust.standards.note}</p>
 
         {partnerships.length > 0 ? (
           <div className="mt-16 border-t border-line pt-12">

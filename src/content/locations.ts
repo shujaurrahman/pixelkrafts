@@ -184,9 +184,9 @@ export const locations = [
     slug: "saint-john",
     office: saintJohnOffice,
     meta: {
-      title: "Software and AI development in Saint John, NB",
+      title: "White-label software and AI development in Saint John, NB",
       description:
-        "PixelKrafts has an office at 120 University Avenue, Saint John, NB. We build AI agents, websites, apps and custom software for Canadian businesses.",
+        "PixelKrafts has an office at 120 University Avenue, Saint John, NB. We build websites, apps and AI agents for agencies under their brand, and check for free whether ChatGPT recommends your business.",
     },
     hero: {
       breadcrumb: [
@@ -196,22 +196,27 @@ export const locations = [
       ],
       eyebrow: "Office",
       eyebrowDetail: "Saint John · New Brunswick · Canada",
-      heading: "AI agents and software",
-      accent: "for Canadian businesses.",
-      lede: "Our Canadian office is at 120 University Avenue, Saint John. We build AI agents, websites, mobile apps and custom software for businesses in New Brunswick, across Canada and in the US, with a fixed plan and weekly releases.",
-      cta: ctas.primary,
-      secondaryCta: ctas.call,
+      heading: "Developers for your agency,",
+      accent: "and a free AI check for businesses.",
+      lede: "Does your agency sell websites, apps and AI, but have no developers? We build it under your brand and NDA, and you keep the client. Run a business instead? Start with a free check of whether ChatGPT recommends you.",
+      cta: ctas.whiteLabel,
+      secondaryCta: { label: "Get the free AI check", href: "/services/ai-search-visibility" },
     },
-    summary: "Our Canadian office. AI agents, websites and custom software for Canada and the US.",
+    summary: "Our Canadian office. White-label builds for agencies, and a free AI check for businesses.",
     build: {
       eyebrow: "What we build here",
-      heading: "Software for Canadian teams",
-      lede: "A site that wins work, AI that saves staff time, and software you own.",
+      heading: "For agencies and businesses in North America",
+      lede: "Agencies get developers without hiring. Businesses find out whether AI recommends them.",
       items: [
         {
-          title: "Company websites that win work",
-          body: "A page per service and per project, fast to load, and easy for your team to update.",
-          link: { label: "Website development", href: "/services/web-platforms" },
+          title: "White-label builds for agencies",
+          body: "No developers on your team? We build websites, apps and AI agents under your brand and NDA. You keep the client and set your own margin.",
+          link: { label: "White-label development", href: "/white-label" },
+        },
+        {
+          title: "Free check: does ChatGPT recommend your business?",
+          body: "We ask ChatGPT and other AI tools what your buyers ask. You see who they name, and what to fix first.",
+          link: { label: "AI search visibility (AEO and GEO)", href: "/services/ai-search-visibility" },
         },
         {
           title: "Websites in two languages",
@@ -223,18 +228,13 @@ export const locations = [
           body: "AI that answers calls and messages, books visits and passes hard cases to a person.",
           link: { label: "See Voice OS", href: "/products/voice-agent" },
         },
-        {
-          title: "Custom software and integrations",
-          body: "Portals, dashboards and tools that connect the systems you already pay for.",
-          link: { label: "Custom software development", href: "/services/custom-software" },
-        },
       ],
     },
     offerings: {
       eyebrow: "Products and services",
       heading: "Where Canadian businesses usually start",
       lede: "A ready-made product if one fits, or a build from scratch if it does not.",
-      slugs: ["web-platforms", "ai-agents", "voice-agent", "custom-software", "mobile-apps", "ai-search-visibility"],
+      slugs: ["ai-search-visibility", "web-platforms", "ai-agents", "voice-agent", "custom-software", "mobile-apps"],
     },
     cases: {
       eyebrow: "Proof",
@@ -268,6 +268,16 @@ export const locations = [
           link: ctas.call,
         },
         {
+          q: "Do you work with agencies under their brand?",
+          a: "Yes. We build websites, apps and AI agents for marketing and design agencies under their brand and NDA. We never contact your client unless you ask, and you set your own margin.",
+          link: { label: "See how white-label works", href: "/white-label" },
+        },
+        {
+          q: "What is the free AI check?",
+          a: "We ask ChatGPT and the other AI tools your buyers use the questions your buyers ask. You see which tools name you, which name your competitors, and a short list of what to fix first.",
+          link: { label: "See AI search visibility", href: "/services/ai-search-visibility" },
+        },
+        {
           q: "Can you build a website in English and French?",
           a: "Yes, we build sites with every page in two languages and a switch between them. GLER's site has all 481 text items in English and Russian. You give us or approve the French text.",
         },
@@ -278,7 +288,7 @@ export const locations = [
     schema: {
       name: `${company.name} Saint John`,
       description:
-        "Canadian office of PixelKrafts. AI agents, websites, mobile apps and custom software for businesses in New Brunswick, across Canada and in the US.",
+        "Canadian office of PixelKrafts. White-label websites, apps and AI agents for agencies, and AI search visibility for businesses in New Brunswick, across Canada and in the US.",
       areaServed: ["Saint John", "New Brunswick", "Canada", "United States"],
     },
   },

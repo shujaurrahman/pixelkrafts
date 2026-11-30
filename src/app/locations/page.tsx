@@ -45,7 +45,7 @@ export default function LocationsPage() {
                 <li
                   key={location.slug}
                   className={cx(
-                    "relative flex flex-col overflow-hidden rounded-panel border p-6 sm:p-7",
+                    "relative flex flex-col overflow-hidden rounded-panel border p-5 sm:p-7",
                     head ? "border-ink bg-ink text-paper" : "border-line bg-paper",
                   )}
                 >
@@ -67,7 +67,7 @@ export default function LocationsPage() {
                     </span>
                     <span className={head ? "text-on-ink-muted" : undefined}>{office.country}</span>
                   </p>
-                  <h3 className="relative mt-8 font-display text-[1.75rem] leading-none tracking-tight">
+                  <h3 className="relative mt-5 font-display text-[1.75rem] leading-none tracking-tight sm:mt-8">
                     <SmartLink href={locationHref(location.slug)} className="hover:underline">
                       {office.city}
                     </SmartLink>
@@ -84,7 +84,7 @@ export default function LocationsPage() {
                       </span>
                     ))}
                   </address>
-                  <div className="relative mt-6 flex flex-wrap gap-x-6 gap-y-1 text-small font-medium">
+                  <div className="relative mt-4 flex flex-wrap gap-x-6 gap-y-1 text-small font-medium sm:mt-6">
                     <SmartLink
                       href={locationHref(location.slug)}
                       className={cx(
@@ -116,7 +116,7 @@ export default function LocationsPage() {
       </Section>
 
       <Section id="reach" tone="tint" aria-labelledby="reach-heading">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <Container className="grid gap-10 max-sm:gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <SectionHeader
             id="reach-heading"
             title={reach.heading}

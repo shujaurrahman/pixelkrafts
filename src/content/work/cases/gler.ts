@@ -78,5 +78,5 @@ export const gler = {
   screens: { phone },
   media: { cover, gallery: [gallery1] },
   attribution:
-    "Built for GLER through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead. Product, film and photography are GLER's own.",
+    "Built for GLER through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Founder & CEO. Product, film and photography are GLER's own.",
 } as const satisfies WorkCase;

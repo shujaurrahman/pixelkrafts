@@ -45,8 +45,8 @@ export function Audience({ service, tone = "tint" }: { service: Service; tone?: 
         {audience ? (
           <Reveal as="ul" stagger={70} className="grid gap-px overflow-hidden rounded-card bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
             {audience.items.map((item) => (
-              <li key={item.title} className="flex gap-4 bg-paper p-6 sm:p-7">
-                <Icon name={item.icon} className="mt-0.5 size-6 flex-none text-brand" />
+              <li key={item.title} className="flex gap-3.5 bg-paper px-4 py-4.5 sm:gap-4 sm:p-7">
+                <Icon name={item.icon} className="mt-0.5 size-5 flex-none text-brand sm:size-6" />
                 <div>
                   <h3 className="font-display text-title text-balance">{item.title}</h3>
                   <p className="mt-1.5 text-small text-pretty text-copy">{item.body}</p>
@@ -56,7 +56,7 @@ export function Audience({ service, tone = "tint" }: { service: Service; tone?: 
           </Reveal>
         ) : null}
         {links.length ? (
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
             <p className="flex-none font-mono text-micro text-slate uppercase">{serviceLabels.industries.label}</p>
             <ul className="flex flex-wrap gap-2">
               {links.map((link) => (

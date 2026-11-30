@@ -24,7 +24,7 @@ export function PhaseList({ id = "phases", heading, lede, items, labels }: Phase
       <Container>
         <SectionHeader id={headingId} title={keepCompounds(heading)} lede={lede} />
         <ol
-          className="grid gap-7 lg:grid-cols-(--phases) lg:grid-rows-[repeat(3,auto)] lg:gap-x-7 lg:gap-y-2.5"
+          className="grid gap-5 sm:gap-7 lg:grid-cols-(--phases) lg:grid-rows-[repeat(3,auto)] lg:gap-x-7 lg:gap-y-2.5"
           style={{ "--phases": `repeat(${items.length}, minmax(0, 1fr))` } as CSSProperties}
         >
           {items.map((phase, index) => (
@@ -46,7 +46,7 @@ export function PhaseList({ id = "phases", heading, lede, items, labels }: Phase
               ) : null}
               <h3 className="pt-0.5 text-title lg:pt-0">{phase.title}</h3>
               <p className="max-w-[52ch] text-pretty text-copy">{phase.body}</p>
-              <p className="mt-1.5 self-stretch rounded-sm border border-divider bg-wash px-3.5 py-3 max-lg:max-w-sm lg:mt-1">
+              <p className="mt-1 self-stretch rounded-sm border border-divider bg-wash px-3.5 py-2.5 max-lg:max-w-sm sm:mt-1.5 sm:py-3 lg:mt-1">
                 {/* Screen readers get "Locked: …" as one run of text: a hidden colon
                     after the visible label would pick up a stray space. */}
                 <span aria-hidden="true" className="flex items-center gap-1.5 font-mono text-micro text-muted uppercase">

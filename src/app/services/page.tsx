@@ -16,7 +16,8 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({ ...servicesHub.meta, path: "/services" });
 
-// One numbered row of the overview; the whole row links to the page.
+// One numbered row of the overview; the whole row links to the page. On phones
+// the number sits beside the name instead of on a line of its own.
 function OfferingRow({
   number,
   name,
@@ -35,12 +36,12 @@ function OfferingRow({
   linkLabel: string;
 }) {
   return (
-    <article className="group/row relative grid gap-4 border-t border-line py-8 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-(--tone-focus) sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 lg:grid-cols-[6rem_minmax(0,5fr)_minmax(0,6fr)_auto] lg:gap-10 lg:py-10">
-      <span className="font-display text-heading text-faint tabular-nums transition-colors duration-(--duration-base) group-hover/row:text-brand group-has-[a:focus-visible]/row:text-brand">
+    <article className="group/row relative grid gap-4 border-t border-line py-8 max-sm:grid-cols-[2.25rem_minmax(0,1fr)] max-sm:items-center max-sm:gap-x-2 max-sm:gap-y-3 max-sm:py-5 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-(--tone-focus) sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 lg:grid-cols-[6rem_minmax(0,5fr)_minmax(0,6fr)_auto] lg:gap-10 lg:py-10">
+      <span className="font-display text-faint tabular-nums transition-colors max-sm:text-title sm:text-heading duration-(--duration-base) group-hover/row:text-brand group-has-[a:focus-visible]/row:text-brand">
         {number}
       </span>
       <div className="flex items-center gap-4">
-        <span className="grid size-11 flex-none place-items-center rounded-sm bg-panel-2 text-brand transition-colors duration-(--duration-base) group-hover/row:bg-brand group-hover/row:text-paper">
+        <span className="grid size-10 flex-none place-items-center rounded-sm bg-panel-2 text-brand transition-colors duration-(--duration-base) group-hover/row:bg-brand group-hover/row:text-paper sm:size-11">
           <Icon name={icon} className="size-5" />
         </span>
         <h3 className="font-display text-title text-balance">
@@ -49,7 +50,7 @@ function OfferingRow({
           </SmartLink>
         </h3>
       </div>
-      <div className="sm:col-start-2 lg:col-start-auto">
+      <div className="max-sm:col-span-2 sm:col-start-2 lg:col-start-auto">
         <p className="max-w-[34em] text-small text-pretty text-copy">{short}</p>
         <ul aria-label={`${name}: highlights`} className="mt-3 flex flex-wrap gap-1.5">
           {points.map((point) => (
@@ -100,14 +101,14 @@ export default function ServicesPage() {
         <Container>
           <SectionHeader id="offerings-heading" eyebrow={list.eyebrow} eyebrowDetail="01–07" title={list.heading} lede={list.lede} />
 
-          <article className="group/lead relative grid gap-8 overflow-hidden rounded-panel bg-panel p-6 ring-1 ring-line has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-(--tone-focus) sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:p-10">
+          <article className="group/lead relative grid gap-8 overflow-hidden rounded-panel bg-panel p-5 ring-1 max-sm:gap-6 ring-line has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-(--tone-focus) sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:p-10">
             <div>
               <div className="flex items-center gap-3">
                 <span className="font-display text-heading text-brand tabular-nums">{number(0)}</span>
                 <span className="rounded-pill bg-brand px-2.5 py-0.5 font-mono text-micro text-paper uppercase">{list.featured.label}</span>
                 <span className="font-mono text-micro text-slate uppercase">{list.featured.detail}</span>
               </div>
-              <h3 className="mt-6 font-display text-display text-balance">
+              <h3 className="mt-4 font-display text-display text-balance sm:mt-6">
                 <SmartLink href={offeringHref(lead)} className="focus-visible:outline-none">
                   {lead.name}
                 </SmartLink>
@@ -115,14 +116,14 @@ export default function ServicesPage() {
               <p className="mt-4 max-w-[34em] text-lede text-pretty text-copy">
                 {lead.hero.heading} <span className="text-brand-vivid">{lead.hero.accent}</span>
               </p>
-              <ul aria-label={`${lead.name}: highlights`} className="mt-6 flex flex-wrap gap-1.5">
+              <ul aria-label={`${lead.name}: highlights`} className="mt-5 flex flex-wrap gap-1.5 sm:mt-6">
                 {highlights(lead).map((point) => (
                   <li key={point} className="rounded-pill border border-line bg-paper px-2.5 py-0.5 text-caption text-slate">
                     {point}
                   </li>
                 ))}
               </ul>
-              <div className="mt-8">
+              <div className="mt-6 sm:mt-8">
                 <ButtonLink href={offeringHref(lead)}>{`See ${lead.name}`}</ButtonLink>
               </div>
             </div>
@@ -131,7 +132,7 @@ export default function ServicesPage() {
             </div>
           </article>
 
-          <Reveal as="ul" stagger={70} className="mt-10">
+          <Reveal as="ul" stagger={70} className="mt-8 sm:mt-10">
             {rest.map((service, index) => (
               <li key={service.slug}>
                 <OfferingRow
@@ -170,7 +171,7 @@ export default function ServicesPage() {
                 <li key={item.problem} className="border-t border-divider">
                   <SmartLink
                     href={offeringHref(answer)}
-                    className="group/pick flex min-h-20 items-center justify-between gap-6 py-5"
+                    className="group/pick flex min-h-20 items-center justify-between gap-6 py-5 max-sm:min-h-16 max-sm:gap-4 max-sm:py-4"
                   >
                     <span>
                       <span className="block text-lede text-balance">&ldquo;{item.problem}&rdquo;</span>
@@ -196,12 +197,13 @@ export default function ServicesPage() {
       <Section id="promises" aria-labelledby="promises-heading">
         <Container>
           <SectionHeader id="promises-heading" eyebrow={promises.eyebrow} title={promises.heading} />
-          <Reveal as="ul" stagger={90} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Two by two on phones too, so the four promises read as one block. */}
+          <Reveal as="ul" stagger={90} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {promises.items.map((item) => (
-              <li key={item.title} className="rounded-card border border-line p-6">
-                <Icon name={item.icon} className="size-7 text-brand" />
-                <h3 className="mt-5 font-display text-title">{item.title}</h3>
-                <p className="mt-2 text-small text-pretty text-copy">{item.body}</p>
+              <li key={item.title} className="rounded-card border border-line p-4 sm:p-6">
+                <Icon name={item.icon} className="size-6 text-brand sm:size-7" />
+                <h3 className="mt-3 font-display max-sm:text-[1.0625rem] max-sm:leading-snug sm:mt-5 sm:text-title">{item.title}</h3>
+                <p className="mt-1.5 text-pretty text-copy max-sm:text-caption sm:mt-2 sm:text-small">{item.body}</p>
               </li>
             ))}
           </Reveal>

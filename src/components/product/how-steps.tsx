@@ -37,7 +37,7 @@ export function HowSteps({ steps }: HowStepsProps) {
         const on = index <= step;
         const now = index === step;
         return (
-          <li key={item.title} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 pb-8 last:pb-0 lg:flex lg:flex-col lg:items-center lg:pb-0 lg:text-center">
+          <li key={item.title} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 pb-6 last:pb-0 sm:pb-8 lg:flex lg:flex-col lg:items-center lg:pb-0 lg:text-center">
             <span
               className={cx(
                 "relative z-1 grid size-12 place-items-center rounded-full ring-8 ring-paper transition-colors duration-500 motion-reduce:transition-none",

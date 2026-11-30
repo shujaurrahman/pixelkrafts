@@ -102,6 +102,9 @@ export type CaseSlug =
 export type OfferKey = ServiceSlug | "white-label";
 
 type InsightSlug =
+  | "how-distributors-take-orders-on-whatsapp-without-losing-them"
+  | "does-chatgpt-recommend-your-business-how-to-check-in-10-minutes"
+  | "white-label-development-for-small-agencies-how-it-works"
   | "market-research-for-ecommerce-business-turn-data-into-revenue"
   | "why-most-business-websites-fail-in-india-and-how-to-fix-it-in-2026"
   | "is-ai-replacing-it-jobs-in-india-the-truth-behind-2026-layoffs";

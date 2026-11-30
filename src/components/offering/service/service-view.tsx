@@ -60,20 +60,21 @@ export function ServiceView({ service }: { service: Service }) {
       {numbers?.length ? (
         <section aria-label={offeringLabels.numbers.eyebrow} className="border-y border-line bg-paper">
           <Container>
-            <Reveal as="dl" stagger={90} className="grid divide-line sm:grid-cols-3 sm:divide-x">
+            {/* Three figures side by side on a phone too, as on desktop; the icons wait for 600px. */}
+            <Reveal as="dl" stagger={90} className="grid grid-cols-3 divide-x divide-line">
               {numbers.map((item) => (
-                <div key={item.label} className="flex items-start gap-4 border-b border-line py-7 last:border-b-0 sm:border-b-0 sm:px-8 sm:first:ps-0">
-                  <span className="grid size-10 flex-none place-items-center rounded-sm bg-panel-2 text-brand">
+                <div key={item.label} className="flex items-start gap-4 py-5 max-sm:px-3 max-sm:first:ps-0 max-sm:last:pe-0 sm:px-8 sm:py-7 sm:first:ps-0">
+                  <span className="hidden size-10 flex-none place-items-center rounded-sm bg-panel-2 text-brand sm:grid">
                     <Icon name={item.icon} className="size-5" />
                   </span>
                   <div className="flex flex-col">
-                    <dt className="order-2 mt-1 text-small text-pretty text-copy">{item.label}</dt>
-                    <dd className="order-1 font-display text-heading tabular-nums">
+                    <dt className="order-2 mt-1 text-caption text-pretty text-copy sm:text-small">{item.label}</dt>
+                    <dd className="order-1 font-display tabular-nums max-sm:text-[1.375rem] max-sm:leading-tight sm:text-heading">
                       {/* "24/7" reads as a phrase, so it stays as written. */}
                       {item.value.includes("/") ? item.value : <CountUp value={item.value} />}
                     </dd>
                     {item.selfReported ? (
-                      <dd className="order-3 mt-2 font-mono text-micro text-faint uppercase">{offeringLabels.numbers.selfReported}</dd>
+                      <dd className="order-3 mt-2 font-mono text-micro break-words text-faint uppercase">{offeringLabels.numbers.selfReported}</dd>
                     ) : null}
                   </div>
                 </div>
@@ -86,7 +87,7 @@ export function ServiceView({ service }: { service: Service }) {
       <Section id="problem" tone="tint" aria-labelledby="problem-heading">
         <Container>
           <SectionHeader id="problem-heading" eyebrow={serviceLabels.problem} title={problem.heading} lede={problem.lede} />
-          <ProblemCards items={problem.items} />
+          <ProblemCards items={problem.items} labelledBy="problem-heading" />
         </Container>
       </Section>
 
@@ -115,7 +116,7 @@ export function ServiceView({ service }: { service: Service }) {
           <SectionHeader id="how-heading" eyebrow={serviceLabels.steps} title={steps.heading} lede={steps.lede} />
           <StepRail items={steps.items} />
           {worksWith?.length ? (
-            <div className="mt-16 rounded-card border border-line p-6 sm:p-7">
+            <div className="mt-10 rounded-card border border-line p-5 sm:mt-16 sm:p-7">
               <p className="font-mono text-micro text-slate uppercase">{serviceLabels.worksWith}</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {worksWith.map((tool) => (

@@ -11,12 +11,14 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SmartLink } from "@/components/ui/smart-link";
+import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
 import { TextLink } from "@/components/ui/text-link";
 import { labels, nextSteps, organizationRef } from "@/content/global";
 import { locationHref, locations, type Location } from "@/content/locations";
 import { offeringBySlug } from "@/content/offerings";
 import { company } from "@/content/site";
 import { workPage } from "@/content/work";
+import { cx } from "@/lib/cx";
 import { site } from "@/lib/site";
 
 /**
@@ -73,7 +75,7 @@ export function LocationView({ location }: { location: Location }) {
       <PageHero {...hero} aside={<OfficeCard office={office} />} />
 
       <Section id="build" aria-labelledby="build-heading" divider>
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <Container className="grid gap-10 max-sm:gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <SectionHeader id="build-heading" eyebrow={build.eyebrow} title={build.heading} lede={build.lede} className="mb-0" />
           <Checklist items={build.items} />
         </Container>
@@ -87,9 +89,10 @@ export function LocationView({ location }: { location: Location }) {
             title={offerings.heading}
             lede={offerings.lede}
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* On phones the offerings and the cases below each scroll sideways in one row, as on the home page. */}
+          <ul className={cx("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", snapRowSm)}>
             {offerings.slugs.map((offeringSlug) => (
-              <li key={offeringSlug}>
+              <li key={offeringSlug} className={snapCardSm}>
                 <OfferingCard offering={offeringBySlug(offeringSlug)} showKind />
               </li>
             ))}
@@ -106,10 +109,10 @@ export function LocationView({ location }: { location: Location }) {
             lede={cases.lede}
             action={<TextLink href="/work">See all work</TextLink>}
           />
-          <ul className={proof.length === 2 ? "grid gap-5 md:grid-cols-2" : "grid gap-5 md:grid-cols-2 lg:grid-cols-3"}>
+          <ul className={cx(proof.length === 2 ? "grid gap-5 md:grid-cols-2" : "grid gap-5 md:grid-cols-2 lg:grid-cols-3", snapRowSm)}>
             {proof.map((card) => (
-              <li key={card.slug}>
-                <CaseCard card={card} sizes="(min-width: 1080px) 33vw, (min-width: 760px) 50vw, 100vw" />
+              <li key={card.slug} className={snapCardSm}>
+                <CaseCard card={card} row sizes="(min-width: 1080px) 33vw, (min-width: 760px) 50vw, 100vw" />
               </li>
             ))}
           </ul>
@@ -117,7 +120,7 @@ export function LocationView({ location }: { location: Location }) {
       </Section>
 
       <Section id="visit" tone="tint" aria-labelledby="visit-heading">
-        <Container className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <Container className="grid gap-10 max-sm:gap-8 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeader id="visit-heading" title={visit.heading} lede={visit.lede} className="mb-6" />
             <Checklist items={visit.notes} />
@@ -127,12 +130,12 @@ export function LocationView({ location }: { location: Location }) {
           </div>
           <div>
             <h3 className="font-display text-title">Our other offices</h3>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-4 grid gap-3 sm:mt-5">
               {others.map((other) => (
                 <li key={other.slug}>
                   <SmartLink
                     href={locationHref(other.slug)}
-                    className="group/office flex items-center justify-between gap-4 rounded-card bg-paper p-5 ring-1 ring-line transition-shadow duration-(--duration-base) hover:shadow-card hover:ring-line-strong motion-reduce:transition-none"
+                    className="group/office flex items-center justify-between gap-4 rounded-card bg-paper p-4 ring-1 sm:p-5 ring-line transition-shadow duration-(--duration-base) hover:shadow-card hover:ring-line-strong motion-reduce:transition-none"
                   >
                     <span className="flex items-start gap-3">
                       <Icon name="pin" className="mt-1 size-5 flex-none text-brand" />

@@ -40,9 +40,9 @@ const people = company.stats[2] satisfies { label: "people" };
 
 export const whiteLabelPage = {
   meta: {
-    title: "White-label software engineering for agencies",
+    title: "White-label development for agencies",
     description:
-      "Websites, web apps, mobile apps, AI agents and custom software, built by our team under your brand and NDA. You keep the client and set the margin.",
+      "For marketing and design agencies with no developers: we build websites, web apps, mobile apps and AI agents under your brand and NDA. You keep the client and set the margin.",
   },
   hero: {
     breadcrumb: [
@@ -51,9 +51,9 @@ export const whiteLabelPage = {
     ],
     eyebrow: "For agencies",
     eyebrowDetail: "Under your brand · under\u00a0NDA",
-    heading: "Software under your brand,",
-    accent: "in as little as 7 days.",
-    lede: "We design, build and test websites, mobile apps, AI agents and custom software. You hand it to your client as your own work.",
+    heading: "Sell websites, apps and AI,",
+    accent: "without hiring developers.",
+    lede: "Small agencies turn down build work, or pass it to freelancers who vanish halfway. We design, build and test it under your brand and NDA. You hand it to your client as your own work.",
     cta: ctas.whiteLabel,
     secondaryCta: ctas.call,
   },
@@ -103,14 +103,15 @@ export const whiteLabelPage = {
   },
   scenarios: {
     heading: "Who uses white-label engineering",
+    lede: "Built for small marketing and design agencies that sell digital work but have no developers.",
     items: [
       {
-        title: "Agencies at capacity",
-        body: "You have won more work than your team can build. We take the overflow and build it to your standard.",
+        title: "Agencies that turn work away",
+        body: "You say no to build work, or hand it to freelancers who stop replying. Send it to us: one named lead, built to your standard.",
       },
       {
-        title: "Agencies missing a capability",
-        body: "Your client wants an AI agent or a mobile app. You sell it, we build it, and your team stays the face of it.",
+        title: "Agencies without developers",
+        body: "Your client wants a website, an app or an AI agent, and no one on your team can build it. You sell it, we build it, and your team stays the face of it.",
       },
       {
         title: "Product and SaaS companies",

@@ -20,6 +20,8 @@ import type { Href } from "@/content/types";
 import { cx } from "@/lib/cx";
 import { BlockArt } from "./block-art";
 import { HowSteps } from "./how-steps";
+import { Rail } from "./rail";
+import { railItem, railList } from "./rail-classes";
 import { ToneText } from "./tone-heading";
 import styles from "./view.module.css";
 
@@ -35,26 +37,30 @@ export function ProblemSection({ product }: Props) {
     <Section id="problem" tone="tint" aria-labelledby="problem-heading">
       <Container>
         <SectionHeader id="problem-heading" eyebrow={productStory.problem.eyebrow} title={problem.heading} lede={problem.lede} />
+        {/* On a phone the problems sit side by side in a row that scrolls, so
+            all three take the height of one. */}
         <PlayGate>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {problem.items.map((item, index) => {
-              const mark = detail.problem[index];
-              return (
-                <Reveal as="li" key={item.title} delay={index * 80} className="overflow-hidden rounded-panel border border-line bg-paper">
-                  <div aria-hidden="true" className="dot-grid relative grid h-36 place-items-center border-b border-line">
-                    <span className="absolute top-4 left-5 font-mono text-micro text-brand tabular-nums">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {mark ? <ProblemMark mark={mark} /> : null}
-                  </div>
-                  <div className="p-6 sm:p-7">
-                    <h3 className="font-display text-title text-balance">{item.title}</h3>
-                    <p className="mt-2 text-small text-pretty text-copy">{item.body}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ol>
+          <Rail label={productStory.problem.eyebrow}>
+            <ol className={cx("grid gap-4 md:grid-cols-3", railList)}>
+              {problem.items.map((item, index) => {
+                const mark = detail.problem[index];
+                return (
+                  <Reveal as="li" key={item.title} delay={index * 80} className={cx("overflow-hidden rounded-panel border border-line bg-paper", railItem)}>
+                    <div aria-hidden="true" className="dot-grid relative grid h-32 place-items-center border-b border-line sm:h-36">
+                      <span className="absolute top-4 left-5 font-mono text-micro text-brand tabular-nums">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {mark ? <ProblemMark mark={mark} /> : null}
+                    </div>
+                    <div className="p-5 sm:p-7">
+                      <h3 className="font-display text-title text-balance">{item.title}</h3>
+                      <p className="mt-2 text-small text-pretty text-copy">{item.body}</p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </ol>
+          </Rail>
         </PlayGate>
       </Container>
     </Section>
@@ -102,24 +108,30 @@ export function BlocksSection({ product }: Props) {
           title={<ToneText runs={story.blocks.heading} />}
           lede={story.blocks.lede}
         />
+        {/* On a phone the six blocks run in a row that scrolls, each with its
+            icon beside its title, so the row is one card tall. */}
         <PlayGate threshold={0.15}>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ships.items.map((item, index) => {
-              const visual = story.blocks.visuals[index];
-              return (
-                <Reveal as="li" key={item.title} delay={(index % 3) * 80} className="overflow-hidden rounded-panel border border-line bg-paper">
-                  {visual ? <BlockArt visual={visual} /> : null}
-                  <div className="p-6 sm:p-7">
-                    <span className="grid size-10 place-items-center rounded-card bg-brand-soft text-brand">
-                      <Icon name={item.icon} className="size-5" />
-                    </span>
-                    <h3 className="mt-5 font-display text-title text-balance">{item.title}</h3>
-                    <p className="mt-2 text-small text-pretty text-copy">{item.body}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ul>
+          <Rail label={productStory.blocks.eyebrow}>
+            <ul className={cx("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", railList)}>
+              {ships.items.map((item, index) => {
+                const visual = story.blocks.visuals[index];
+                return (
+                  <Reveal as="li" key={item.title} delay={(index % 3) * 80} className={cx("overflow-hidden rounded-panel border border-line bg-paper", railItem)}>
+                    {visual ? <BlockArt visual={visual} /> : null}
+                    <div className="p-5 sm:p-7">
+                      <div className="max-sm:flex max-sm:items-center max-sm:gap-3">
+                        <span className="grid size-10 flex-none place-items-center rounded-card bg-brand-soft text-brand">
+                          <Icon name={item.icon} className="size-5" />
+                        </span>
+                        <h3 className="mt-5 font-display text-title text-balance max-sm:mt-0">{item.title}</h3>
+                      </div>
+                      <p className="mt-2 text-small text-pretty text-copy max-sm:mt-3">{item.body}</p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </ul>
+          </Rail>
         </PlayGate>
       </Container>
     </Section>
@@ -343,26 +355,29 @@ export function IndustriesSection({ product }: Props) {
     <Section id="industries" tone="tint" aria-labelledby="industries-heading">
       <Container>
         <SectionHeader id="industries-heading" eyebrow={labels.eyebrow} title={<ToneText runs={labels.heading} />} />
-        <Reveal as="ul" stagger={80} className={cx("grid gap-4 sm:grid-cols-2", items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
-          {items.map(({ id, body, solution }) => (
-            <li key={id}>
-              <SmartLink
-                href={(industryPages.has(id) ? `/industries/${id}` : `/industries#${id}`) as Href}
-                className="group group/link flex h-full flex-col rounded-panel border border-line bg-paper p-6 transition-[border-color,translate,box-shadow] duration-(--duration-base) hover:-translate-y-1 hover:border-brand/40 hover:shadow-card focus-visible:border-brand motion-reduce:transition-none"
-              >
-                <span className="grid size-11 place-items-center rounded-card bg-brand-soft text-brand transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper">
-                  <Icon name={solution?.icon ?? "building"} className="size-5" />
-                </span>
-                <span className="mt-6 font-display text-title text-balance">{solution?.label}</span>
-                <span className="mt-2 flex-1 text-small text-pretty text-copy">{body}</span>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-small font-medium text-ink group-hover:text-brand">
-                  {labels.link}
-                  <ArrowSwap external={false} group="link" />
-                </span>
-              </SmartLink>
-            </li>
-          ))}
-        </Reveal>
+        {/* A row that scrolls on a phone; each card is a link, so the keyboard reaches every one. */}
+        <Rail label={labels.eyebrow}>
+          <Reveal as="ul" stagger={80} className={cx("grid gap-4 sm:grid-cols-2", items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3", railList)}>
+            {items.map(({ id, body, solution }) => (
+              <li key={id} className={railItem}>
+                <SmartLink
+                  href={(industryPages.has(id) ? `/industries/${id}` : `/industries#${id}`) as Href}
+                  className="group group/link flex h-full flex-col rounded-panel border border-line bg-paper p-5 transition-[border-color,translate,box-shadow] duration-(--duration-base) hover:-translate-y-1 hover:border-brand/40 hover:shadow-card focus-visible:border-brand motion-reduce:transition-none sm:p-6"
+                >
+                  <span className="grid size-11 place-items-center rounded-card bg-brand-soft text-brand transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper">
+                    <Icon name={solution?.icon ?? "building"} className="size-5" />
+                  </span>
+                  <span className="mt-4 font-display text-title text-balance sm:mt-6">{solution?.label}</span>
+                  <span className="mt-2 flex-1 text-small text-pretty text-copy">{body}</span>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-small font-medium text-ink group-hover:text-brand">
+                    {labels.link}
+                    <ArrowSwap external={false} group="link" />
+                  </span>
+                </SmartLink>
+              </li>
+            ))}
+          </Reveal>
+        </Rail>
       </Container>
     </Section>
   );
@@ -376,32 +391,35 @@ export function ChangesSection({ product }: Props) {
     <Section id="changes" aria-labelledby="changes-heading">
       <Container>
         <SectionHeader id="changes-heading" eyebrow={labels.eyebrow} title={<ToneText runs={changes.heading} />} />
-        <Reveal as="ul" stagger={90} className="grid gap-4 md:grid-cols-3">
-          {changes.items.map((item) => (
-            <li key={item.title} className="flex flex-col rounded-panel border border-line bg-paper p-6 sm:p-7">
-              <p className="font-mono text-micro text-brand uppercase">
-                {labels.for} {item.who}
-              </p>
-              <h3 className="mt-4 font-display text-title text-balance">{item.title}</h3>
-              <div className="mt-5 grid gap-2.5">
-                <p className="flex gap-3 rounded-card bg-panel px-3.5 py-3 text-small text-slate">
-                  <Icon name="close" className="mt-0.5 size-4 flex-none text-faint" />
-                  <span>
-                    <span className="sr-only">{labels.before}: </span>
-                    {item.before}
-                  </span>
+        {/* The three before-and-afters sit side by side on a phone too, in a row that scrolls. */}
+        <Rail label={labels.eyebrow}>
+          <Reveal as="ul" stagger={90} className={cx("grid gap-4 md:grid-cols-3", railList)}>
+            {changes.items.map((item) => (
+              <li key={item.title} className={cx("flex flex-col rounded-panel border border-line bg-paper p-5 sm:p-7", railItem)}>
+                <p className="font-mono text-micro text-brand uppercase">
+                  {labels.for} {item.who}
                 </p>
-                <p className="flex gap-3 rounded-card bg-brand-soft px-3.5 py-3 text-small text-ink">
-                  <Icon name="check" className="mt-0.5 size-4 flex-none text-brand" stroke={2.25} />
-                  <span>
-                    <span className="sr-only">{labels.after}: </span>
-                    {item.after}
-                  </span>
-                </p>
-              </div>
-            </li>
-          ))}
-        </Reveal>
+                <h3 className="mt-4 font-display text-title text-balance">{item.title}</h3>
+                <div className="mt-5 grid gap-2.5">
+                  <p className="flex gap-3 rounded-card bg-panel px-3.5 py-3 text-small text-slate">
+                    <Icon name="close" className="mt-0.5 size-4 flex-none text-faint" />
+                    <span>
+                      <span className="sr-only">{labels.before}: </span>
+                      {item.before}
+                    </span>
+                  </p>
+                  <p className="flex gap-3 rounded-card bg-brand-soft px-3.5 py-3 text-small text-ink">
+                    <Icon name="check" className="mt-0.5 size-4 flex-none text-brand" stroke={2.25} />
+                    <span>
+                      <span className="sr-only">{labels.after}: </span>
+                      {item.after}
+                    </span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+        </Rail>
       </Container>
     </Section>
   );
@@ -467,28 +485,31 @@ export function ExploreSection({ product }: Props) {
           title={labels.heading}
           action={<TextLink href={labels.all.href}>{labels.all.label}</TextLink>}
         />
-        <Reveal as="ul" stagger={70} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((item) => (
-            <li key={item.slug}>
-              <SmartLink
-                href={offeringHref(item)}
-                className="group flex h-full items-start gap-4 rounded-panel border border-line bg-paper p-5 transition-[border-color,translate,box-shadow] duration-(--duration-base) hover:-translate-y-1 hover:border-brand/40 hover:shadow-card focus-visible:border-brand motion-reduce:transition-none"
-              >
-                <span className="grid size-11 flex-none place-items-center rounded-card bg-brand-soft text-brand transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper">
-                  <Icon name={item.icon} className="size-5" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="font-display text-title">{item.name}</span>
-                    <Icon name="arrow" className="size-4 flex-none text-faint transition-[translate,color] duration-(--duration-base) group-hover:translate-x-1 group-hover:text-brand motion-reduce:transition-none" />
+        {/* The other products in a row that scrolls on a phone, rather than six cards down the page. */}
+        <Rail label={labels.eyebrow}>
+          <Reveal as="ul" stagger={70} className={cx("grid gap-3 sm:grid-cols-2 lg:grid-cols-3", railList)}>
+            {others.map((item) => (
+              <li key={item.slug} className={railItem}>
+                <SmartLink
+                  href={offeringHref(item)}
+                  className="group flex h-full items-start gap-4 rounded-panel border border-line bg-paper p-5 transition-[border-color,translate,box-shadow] duration-(--duration-base) hover:-translate-y-1 hover:border-brand/40 hover:shadow-card focus-visible:border-brand motion-reduce:transition-none"
+                >
+                  <span className="grid size-11 flex-none place-items-center rounded-card bg-brand-soft text-brand transition-colors duration-(--duration-base) group-hover:bg-brand group-hover:text-paper">
+                    <Icon name={item.icon} className="size-5" />
                   </span>
-                  <span className="mt-0.5 block font-mono text-micro text-brand uppercase">{item.descriptor}</span>
-                  <span className="mt-2 block text-small text-pretty text-copy">{item.short}</span>
-                </span>
-              </SmartLink>
-            </li>
-          ))}
-        </Reveal>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="font-display text-title">{item.name}</span>
+                      <Icon name="arrow" className="size-4 flex-none text-faint transition-[translate,color] duration-(--duration-base) group-hover:translate-x-1 group-hover:text-brand motion-reduce:transition-none" />
+                    </span>
+                    <span className="mt-0.5 block font-mono text-micro text-brand uppercase">{item.descriptor}</span>
+                    <span className="mt-2 block text-small text-pretty text-copy">{item.short}</span>
+                  </span>
+                </SmartLink>
+              </li>
+            ))}
+          </Reveal>
+        </Rail>
       </Container>
     </Section>
   );

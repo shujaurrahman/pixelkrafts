@@ -367,6 +367,24 @@
     }
   }
 
+  /* Phones (under 600px): the desktop rhythm, scaled to the hand. Section
+     padding, the gap under a header and the large headings shrink here only;
+     from 600px the clamps in @theme take over again, so tablets and desktops
+     are unchanged. Every heading stays well above body size. */
+  @media (width < 37.5rem) {
+    :root {
+      --spacing-section: 3rem;
+      --spacing-section-tight: 2.25rem;
+      --spacing-head: 1.75rem;
+      --text-hero: clamp(2.125rem, 1.25rem + 3.6vw, 2.5rem);
+      --text-page: 2rem;
+      --text-display: 1.75rem;
+      --text-display--line-height: 1.12;
+      --text-stat: 2.5rem;
+      --text-metric: 2.5rem;
+    }
+  }
+
   html {
     color-scheme: light;
   }

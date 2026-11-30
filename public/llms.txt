@@ -9,7 +9,7 @@ PixelKrafts builds software and works on AI search visibility. We do not run adv
 Ready-made systems, set up with a new client's data, brand and rules. Most were first built for a real client; Voice OS and Visibility OS are new in 2026.
 
 - [Visibility OS, AI visibility tracker](https://www.pixelkrafts.in/products/ai-visibility): shows how often ChatGPT, Gemini, Claude and other AI assistants name a business, and what to fix. Pairs with the AI search visibility service.
-- [Chat OS, WhatsApp AI agent](https://www.pixelkrafts.in/products/whatsapp-agent): answers customers on WhatsApp, day and night, and sends them updates.
+- [Chat OS, WhatsApp orders and invoices](https://www.pixelkrafts.in/products/whatsapp-agent): WhatsApp connected to stock, price lists and billing. A dealer asks in the chat; it checks stock, sends a quote at their rate, books the order and raises the GST invoice. Unusual chats go to a person.
 - [Voice OS, AI phone receptionist](https://www.pixelkrafts.in/products/voice-agent): answers calls day and night in Hindi, English and other chosen languages, books visits, passes hard calls to a person and sends a note of every call.
 - [Lead OS, AI lead inbox](https://www.pixelkrafts.in/products/lead-desk): every enquiry from email, chat and calls in one list, typed in by AI.
 - [Business OS, quotes-to-invoices system](https://www.pixelkrafts.in/products/business-os): quotes, orders, stock, invoices and payments in one system the whole team uses.
@@ -21,13 +21,14 @@ Ready-made systems, set up with a new client's data, brand and rules. Most were 
 
 Built from scratch around how a client works.
 
-- [AI search visibility](https://www.pixelkrafts.in/services/ai-search-visibility): getting a business named when people ask ChatGPT, Gemini, Claude, Perplexity or Google AI. AEO (answer engine optimisation) and GEO (generative engine optimisation). We check which AI answers name the business, publish clear answers and facts AI tools can trust, and report every month. No one can guarantee a place in AI answers, and we do not claim to.
+- [AI search visibility](https://www.pixelkrafts.in/services/ai-search-visibility): getting a business named when people ask ChatGPT, Gemini, Claude, Perplexity or Google AI. AEO (answer engine optimisation) and GEO (generative engine optimisation). We check which AI answers name the business, publish clear answers and facts AI tools can trust, and report every month. It starts with a free check of which AI tools name the business. No one can guarantee a place in AI answers, and we do not claim to.
 - [AI agents & automation](https://www.pixelkrafts.in/services/ai-agents): AI helpers that do repeat work inside a company's tools, and ask a person before anything risky.
 - [Tech consulting](https://www.pixelkrafts.in/services/tech-consulting): clear advice before a business spends: architecture, AI, build or buy, cloud costs and security basics.
 - [Websites & web apps](https://www.pixelkrafts.in/services/web-platforms): fast websites, stores and portals that bring in customers and that the team can update.
 - [Mobile apps](https://www.pixelkrafts.in/services/mobile-apps): iPhone and Android apps from one codebase, tested on the client's own phone first.
 - [Custom software](https://www.pixelkrafts.in/services/custom-software): ERP, CRM, dashboards and integrations built around how the team already works.
-- [White-label engineering](https://www.pixelkrafts.in/white-label): any of the above, built under a partner's brand and NDA. We never contact the partner's client unless asked.
+- [White-label development](https://www.pixelkrafts.in/white-label): for marketing and design agencies without developers. Any of the above, built under a partner's brand and NDA. We never contact the partner's client unless asked.
+- [Referrals for CAs and Tally partners](https://www.pixelkrafts.in/partners): Chartered Accountants, Tally partners and accountants introduce clients who still run sales on WhatsApp and paper. We build the software; the books stay in Tally and the accounting work stays with the partner. Referral terms are agreed in writing before the first introduction.
 
 ## Industries
 
@@ -71,7 +72,7 @@ Agents draft code, tests and docs, and run the checks. Engineers review every ch
 - 8+ years building software
 - 15+ people: engineers, designers, AI and QA specialists
 - 30+ clients, including companies in India, the UAE, Canada and the US
-- Leadership: Shuja Ur Rahman (Co-Founder & Technical Lead), Syed Faizan Jeelani (Co-Founder & Creative Director), Monis Parvez (Project Lead)
+- Founder: Shuja Ur Rahman (Founder & CEO)
 - Registered MSME (Udyam): UDYAM-UP-60-0038284
 - Head office: WeWork, 3rd Floor, Worldmark 6A, Aerocity, New Delhi 110037, India
 - Office: 120 University Avenue, Saint John, NB E2K 1Z3, Canada
@@ -88,6 +89,6 @@ Agents draft code, tests and docs, and run the checks. Engineers review every ch
 
 - [Full reference](https://www.pixelkrafts.in/llms-full.txt): every product, service, office FAQ, case study and article in one text file
 - [Work](https://www.pixelkrafts.in/work): delivered projects, each with a fact you can check
-- [About](https://www.pixelkrafts.in/about): leadership and how we work
+- [About](https://www.pixelkrafts.in/about): the founder and how we work
 - [Insights](https://www.pixelkrafts.in/insights): articles from our team
 - [Terms](https://www.pixelkrafts.in/terms), [NDA policy](https://www.pixelkrafts.in/nda), [Security](https://www.pixelkrafts.in/security), [Privacy](https://www.pixelkrafts.in/privacy), [Refunds](https://www.pixelkrafts.in/refund)

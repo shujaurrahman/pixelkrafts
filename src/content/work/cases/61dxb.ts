@@ -93,5 +93,5 @@ export const sixtyOneDxb = {
     ],
   },
   attribution:
-    "Built for The Sixty One (61 FZCO), Dubai. Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+    "Built for The Sixty One (61 FZCO), Dubai. Engineering led by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

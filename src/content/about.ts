@@ -1,12 +1,10 @@
 import { ctas, nextSteps } from "@/content/global";
 import { company, companyFacts, type Office } from "@/content/site";
-import { leadersLine, leadership } from "@/content/team";
 import type {
   Detail,
   Hero,
   Href,
   IconName,
-  Leader,
   Metric,
   NextSteps,
   PageMeta,
@@ -46,7 +44,6 @@ type AboutPage = {
   reach: Reach;
   numbers: Section<Metric>;
   principles: Section<TitledItem>;
-  leadership: Section<Leader>;
   team: Section<Discipline>;
   whereWeWork: Section<Place>;
   offices: Section<Office>;
@@ -120,14 +117,9 @@ export const aboutPage = {
       },
     ],
   },
-  leadership: {
-    heading: "Leadership",
-    lede: leadersLine,
-    items: leadership,
-  },
   team: {
     heading: "The wider team",
-    lede: "Specialists in four disciplines work with the leads on every build.",
+    lede: "Specialists in four disciplines work with the founder on every build.",
     items: [
       {
         title: "Engineering",

@@ -17,7 +17,7 @@ export const labTracker = {
   },
   title: "Lab Tracker: students' lab work followed through GitHub, with reports for teachers",
   client: "Department of Computer Science, Aligarh Muslim University",
-  clientNote: "Built by a student team; our co-founder built the navigation UI",
+  clientNote: "Built by a student team; our founder built the navigation UI",
   industry: "Education",
   location: "Aligarh, India",
   services: ["Custom software", "Websites & web apps"],
@@ -46,19 +46,19 @@ export const labTracker = {
     {
       label: "Navigate",
       title: "One door per role",
-      body: "Separate ways in for students, faculty and instructors, plus a resources section. Our co-founder built this navigation UI.",
-      signOff: "Built by our co-founder",
+      body: "Separate ways in for students, faculty and instructors, plus a resources section. Our founder built this navigation UI.",
+      signOff: "Built by our founder",
     },
   ],
   whatWeBuilt: [
     { icon: "code", title: "GitHub sync", body: "Lab work synced from students' GitHub repositories" },
     { icon: "clock", title: "Weekly problems", body: "Weekly problems set by teachers" },
     { icon: "chart", title: "Teacher reports", body: "Automated reports for teachers" },
-    { icon: "compass", title: "Role-based navigation", body: "Navigation for students, faculty and instructors (our co-founder's part)" },
+    { icon: "compass", title: "Role-based navigation", body: "Navigation for students, faculty and instructors (our founder's part)" },
   ],
   outcomes: [{ text: "Automated reports cut teachers' manual reporting effort by 60%", selfReported: true }],
   card: { fact: "60% less manual reporting for teachers", image: cover },
   media: { cover, gallery: [] },
   attribution:
-    "Built by a student team at Aligarh Muslim University in October 2024; our co-founder Shuja Ur Rahman built the navigation UI.",
+    "Built by a student team at Aligarh Muslim University in October 2024; our founder Shuja Ur Rahman built the navigation UI.",
 } as const satisfies WorkCase;

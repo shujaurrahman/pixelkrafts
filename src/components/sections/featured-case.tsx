@@ -35,7 +35,7 @@ export function FeaturedCase({ featured, status, aboveFold = false }: FeaturedCa
 
   return (
     <Section id="featured-case" divider aria-labelledby={headingId}>
-      <Container className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+      <Container className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
         {aboveFold ? film : <Reveal>{film}</Reveal>}
         {/* The copy follows the film's reveal by a beat; a film that shows at once leaves nothing to follow. */}
         <Reveal delay={aboveFold ? undefined : 70}>
@@ -43,13 +43,13 @@ export function FeaturedCase({ featured, status, aboveFold = false }: FeaturedCa
             <Eyebrow>{eyebrow}</Eyebrow>
             {status}
           </div>
-          <h2 id={headingId} className="mt-5 text-display text-balance">
+          <h2 id={headingId} className="mt-3 text-display text-balance sm:mt-5">
             {heading}
           </h2>
           <p className="mt-4 max-w-[34em] text-lede text-pretty text-copy">{lede}</p>
-          <dl className="mt-7">
+          <dl className="mt-5 sm:mt-7">
             {facts.map((fact) => (
-              <div key={fact.label} className="border-t border-divider py-4 last:border-b">
+              <div key={fact.label} className="border-t border-divider py-3 last:border-b sm:py-4">
                 <dt className="font-mono text-micro text-muted uppercase">{fact.label}</dt>
                 <dd className="mt-2 text-small text-pretty">{fact.value}</dd>
               </div>

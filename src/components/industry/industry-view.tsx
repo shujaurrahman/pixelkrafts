@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
+import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
 import { TextLink } from "@/components/ui/text-link";
 import { ctas, nextSteps, organizationRef } from "@/content/global";
 import { industryCases, industryHref, industryLabels, resolveOffering, type Industry } from "@/content/industries";
@@ -80,13 +81,23 @@ export function IndustryView({ industry }: { industry: Industry }) {
             <Reveal
               as="ul"
               stagger={110}
-              className={cx("grid gap-5", cases.length === 2 && "md:grid-cols-2", cases.length > 2 && "md:grid-cols-2 lg:grid-cols-3")}
+              className={cx(
+                "grid gap-5",
+                cases.length === 2 && "md:grid-cols-2",
+                cases.length > 2 && "md:grid-cols-2 lg:grid-cols-3",
+                // Two or more cases scroll sideways in one row on phones.
+                cases.length > 1 && snapRowSm,
+              )}
             >
               {cases.map((card) => (
-                <li key={card.slug} className={cx(cases.length > 2 && "last:md:col-span-2 last:lg:col-span-1")}>
+                <li
+                  key={card.slug}
+                  className={cx(cases.length > 2 && "last:md:col-span-2 last:lg:col-span-1", cases.length > 1 && snapCardSm)}
+                >
                   <CaseCard
                     card={card}
                     lead={cases.length === 1}
+                    row={cases.length > 1}
                     sizes={
                       cases.length === 1
                         ? "(min-width: 1080px) 58vw, 100vw"

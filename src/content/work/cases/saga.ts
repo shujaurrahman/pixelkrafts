@@ -96,5 +96,5 @@ export const saga = {
     ],
   },
   attribution:
-    "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead. Film, renders and photography are SAGA's own.",
+    "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Founder & CEO. Film, renders and photography are SAGA's own.",
 } as const satisfies WorkCase;

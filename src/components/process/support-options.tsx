@@ -18,8 +18,8 @@ const paths: Record<SupportIcon, string> = {
 
 /**
  * What can follow the handover: the options ruled into one white panel, each
- * under its icon, with no prices. One across on phones, two from 600px and four
- * from 1080px, so every row is full.
+ * under its icon, with no prices. Two across on phones and tablets, with tighter
+ * cards on phones, and four from 1080px, so every row is full.
  */
 export function SupportOptions({ id = "support", heading, lede, items }: SupportOptionsProps) {
   const headingId = `${id}-heading`;
@@ -28,12 +28,12 @@ export function SupportOptions({ id = "support", heading, lede, items }: Support
       <Container>
         <SectionHeader id={headingId} title={heading} lede={lede} />
         <Reveal className="overflow-hidden rounded-panel border border-line bg-paper shadow-card">
-          <Reveal as="ul" stagger={90} className="-mr-px -mb-px grid sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal as="ul" stagger={90} className="-mr-px -mb-px grid grid-cols-2 lg:grid-cols-4">
             {items.map((item) => (
-              <li key={item.title} className="border-r border-b border-line p-6 sm:p-7">
+              <li key={item.title} className="border-r border-b border-line p-4 sm:p-7">
                 <span
                   aria-hidden="true"
-                  className="grid size-10 place-items-center rounded-sm border border-line bg-paper text-accent"
+                  className="grid size-9 place-items-center rounded-sm border border-line bg-paper text-accent sm:size-10"
                 >
                   <svg
                     viewBox="0 0 20 20"
@@ -47,8 +47,8 @@ export function SupportOptions({ id = "support", heading, lede, items }: Support
                     <path d={paths[item.icon]} />
                   </svg>
                 </span>
-                <h3 className="mt-6 text-title text-balance">{item.title}</h3>
-                {item.body ? <p className="mt-2.5 text-pretty text-copy">{item.body}</p> : null}
+                <h3 className="mt-3 text-balance max-sm:text-[1.0625rem] max-sm:leading-snug sm:mt-6 sm:text-title">{item.title}</h3>
+                {item.body ? <p className="mt-1.5 text-pretty text-copy max-sm:text-caption sm:mt-2.5">{item.body}</p> : null}
               </li>
             ))}
           </Reveal>

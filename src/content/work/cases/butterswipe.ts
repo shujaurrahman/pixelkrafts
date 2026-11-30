@@ -21,7 +21,7 @@ export const butterswipe = {
   status: "in-production",
   statusNote: "Private admin panel, with no public link.",
   summary:
-    "Butterswipe is an SEO-audit SaaS. Our co-founder built its admin panel, for orders, finance, analytics and users, as one of four developers on a Next.js team, shipping every change through pull requests.",
+    "Butterswipe is an SEO-audit SaaS. Our founder built its admin panel, for orders, finance, analytics and users, as one of four developers on a Next.js team, shipping every change through pull requests.",
   problem: "How does the team behind an SEO-audit SaaS see its orders, money, usage and users in one place?",
   approach: [
     {
@@ -45,5 +45,5 @@ export const butterswipe = {
   outcomes: [],
   card: { fact: "Orders, finance, analytics and users in one admin panel", image: null },
   media: { cover: null, gallery: [] },
-  attribution: "Admin panel built by our co-founder Shuja Ur Rahman, one of four developers on the Next.js team.",
+  attribution: "Admin panel built by our founder Shuja Ur Rahman, one of four developers on the Next.js team.",
 } as const satisfies WorkCase;

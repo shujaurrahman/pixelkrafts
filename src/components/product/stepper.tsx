@@ -7,6 +7,7 @@ import { Icon } from "@/components/ui/icon";
 import { productStory } from "@/content/products/story-shared";
 import type { ProductStory } from "@/content/types";
 import { cx } from "@/lib/cx";
+import { Rail } from "./rail";
 import styles from "./stepper.module.css";
 
 type Start = ProductStory["start"];
@@ -46,27 +47,31 @@ function Steps({ start }: { start: Start }) {
   const reached = play === "running" ? tick : panels.length;
 
   return (
-    <ol className={styles.steps}>
-      {panels.map((panel, index) => {
-        const state = index < reached ? styles.done : index === reached ? styles.now : styles.next;
-        return (
-          <li key={labels.steps[index]} className={cx(styles.step, state)}>
-            <span aria-hidden="true" className={styles.dot}>
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            {index < panels.length - 1 ? <span aria-hidden="true" className={styles.link} /> : null}
-            <div className="lg:mt-6">
-              <h3 className="font-display text-title">{labels.steps[index]}</h3>
-              <p className="mt-1 text-small text-pretty text-accent">{panel.sub}</p>
-              <div className={styles.panel}>
-                <p className="mb-3 font-mono text-micro text-muted uppercase">{labels.panels[index]}</p>
-                {panel.body}
+    // On a phone the five steps run across in a row that scrolls, as they do
+    // on a wide screen, instead of five panels down the page.
+    <Rail label={labels.eyebrow}>
+      <ol className={styles.steps}>
+        {panels.map((panel, index) => {
+          const state = index < reached ? styles.done : index === reached ? styles.now : styles.next;
+          return (
+            <li key={labels.steps[index]} className={cx(styles.step, state)}>
+              <span aria-hidden="true" className={styles.dot}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {index < panels.length - 1 ? <span aria-hidden="true" className={styles.link} /> : null}
+              <div className="max-sm:mt-4 lg:mt-6">
+                <h3 className="font-display text-title">{labels.steps[index]}</h3>
+                <p className="mt-1 text-small text-pretty text-accent">{panel.sub}</p>
+                <div className={styles.panel}>
+                  <p className="mb-3 font-mono text-micro text-muted uppercase">{labels.panels[index]}</p>
+                  {panel.body}
+                </div>
               </div>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+            </li>
+          );
+        })}
+      </ol>
+    </Rail>
   );
 }
 

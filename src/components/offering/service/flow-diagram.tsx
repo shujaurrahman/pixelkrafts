@@ -12,13 +12,14 @@ import styles from "./service.module.css";
 type Flow = NonNullable<Service["flow"]>;
 type Column = Flow["inputs"];
 
+// On a phone each column's items sit two to a row, so the three boxes stack shorter.
 function NodeList({ column }: { column: Column }) {
   return (
-    <div className="ink-raised p-5">
+    <div className="ink-raised p-4 sm:p-5">
       <h3 className="font-mono text-micro text-on-ink-muted uppercase">{column.label}</h3>
-      <ul className="mt-4 grid gap-2">
+      <ul className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:grid-cols-1">
         {column.items.map((item) => (
-          <li key={item.label} className="flex items-center gap-3 rounded-sm border border-on-ink-line-soft bg-white/3 px-3 py-2.5 text-small">
+          <li key={item.label} className="flex items-center gap-2.5 rounded-sm border border-on-ink-line-soft bg-white/3 px-3 py-2.5 text-caption sm:gap-3 sm:text-small">
             <Icon name={item.icon} className="size-4 flex-none text-brand-bright" />
             {item.label}
           </li>
@@ -31,7 +32,7 @@ function NodeList({ column }: { column: Column }) {
 function Wire() {
   return (
     <div aria-hidden="true" className="flex items-center justify-center">
-      <span className={cx(styles.wireY, "h-10 lg:hidden")} />
+      <span className={cx(styles.wireY, "h-6 sm:h-10 lg:hidden")} />
       <span className={cx(styles.wireX, "hidden w-full lg:block")} />
     </div>
   );
@@ -51,18 +52,18 @@ export function FlowDiagram({ flow }: { flow: Flow }) {
         >
           <NodeList column={flow.inputs} />
           <Wire />
-          <div className={cx(styles.core, "rounded-panel bg-white/5 p-6 sm:p-7")}>
+          <div className={cx(styles.core, "rounded-panel bg-white/5 p-5 sm:p-7")}>
             <p className="flex items-center gap-2 font-mono text-micro text-brand-bright uppercase">
               <span aria-hidden="true" className="signal-dot" />
               {flow.core.label}
             </p>
             <h3 className="mt-3 font-display text-heading">{flow.core.title}</h3>
-            <ul className="mt-5 grid grid-cols-2 gap-2">
+            <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-5">
               {flow.core.tiles.map((tile, index) => (
                 <li
                   key={tile.label}
                   style={{ "--i": index } as CSSProperties}
-                  className={cx(styles.tile, "flex flex-col gap-3 rounded-sm border border-on-ink-line bg-white/3 p-3 text-small")}
+                  className={cx(styles.tile, "flex flex-col gap-2 rounded-sm border border-on-ink-line bg-white/3 p-3 text-caption sm:gap-3 sm:text-small")}
                 >
                   <Icon name={tile.icon} className="size-5 text-brand-bright" />
                   {tile.label}

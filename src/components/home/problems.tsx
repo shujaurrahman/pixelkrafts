@@ -6,7 +6,9 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { SmartLink } from "@/components/ui/smart-link";
 import type { homePage } from "@/content/home";
 import { offeringBySlug, offeringHref } from "@/content/offerings";
+import { cx } from "@/lib/cx";
 import { ProblemScene } from "./problem-scenes";
+import { snapCard, snapRow } from "./snap-row";
 
 type HomeProblemsProps = (typeof homePage)["problems"];
 
@@ -16,14 +18,15 @@ type HomeProblemsProps = (typeof homePage)["problems"];
  */
 export function HomeProblems({ eyebrow, heading, accent, lede, fixLabel, items }: HomeProblemsProps) {
   return (
-    <Section id="problems" aria-labelledby="problems-heading">
+    <Section id="problems" tone="tint" aria-labelledby="problems-heading">
       <Container>
         <SectionHeader id="problems-heading" eyebrow={eyebrow} title={heading} accent={accent} lede={lede} />
-        <Reveal as="ul" stagger={90} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        {/* On phones the cards run in one row that scrolls sideways. */}
+        <Reveal as="ul" stagger={90} className={cx("grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5", snapRow)}>
           {items.map((item) => {
             const offering = offeringBySlug(item.offering);
             return (
-              <li key={item.scene} className="group/problem lift sweep-host relative rounded-card bg-paper p-2 ring-1 ring-line">
+              <li key={item.scene} className={cx("group/problem lift sweep-host relative rounded-card bg-paper p-2 ring-1 ring-line", snapCard)}>
                 <PlayGate threshold={0.6}>
                   <ProblemScene scene={item.scene} />
                 </PlayGate>

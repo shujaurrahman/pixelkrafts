@@ -19,7 +19,7 @@ export const arzi = {
   },
   title: "Arzi: photos, signatures and documents fitted to each form's rules, on the phone",
   client: "Arzi",
-  clientNote: "Our co-founder's own product, built solo",
+  clientNote: "Our founder's own product, built solo",
   industry: "Govtech and public services",
   location: "India",
   services: ["Websites & web apps", "AI agents & automation"],
@@ -73,5 +73,5 @@ export const arzi = {
   ],
   card: { fact: "Fits a 3.2 MB phone photo to a form's 20–50 KB rule, on the phone", image: cover },
   media: { cover, gallery: [] },
-  attribution: "Built solo by our co-founder Shuja Ur Rahman: product, design and engineering (2026 to now).",
+  attribution: "Built solo by our founder Shuja Ur Rahman: product, design and engineering (2026 to now).",
 } as const satisfies WorkCase;

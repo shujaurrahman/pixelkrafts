@@ -10,14 +10,14 @@ export function TeamCard({ team, cases }: { team: Team; cases: readonly WorkCard
   const labels = industryLabels.team;
 
   return (
-    <article className="flex h-full flex-col rounded-panel bg-paper p-6 ring-1 ring-line sm:p-8">
+    <article className="flex h-full flex-col rounded-panel bg-paper p-5 ring-1 ring-line sm:p-8">
       <div className="flex items-center gap-3">
         <span className="grid size-11 place-items-center rounded-sm bg-brand-soft text-brand">
           <Icon name={team.icon} className="size-5.5" />
         </span>
         <h3 className="font-display text-heading">{team.label}</h3>
       </div>
-      <dl className="mt-6 grid gap-5">
+      <dl className="mt-5 grid gap-4 sm:mt-6 sm:gap-5">
         <div>
           <dt className="font-mono text-micro text-brand uppercase">{labels.problem}</dt>
           <dd className="mt-1.5 text-lede text-pretty">{team.problem}</dd>

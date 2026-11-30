@@ -30,7 +30,7 @@ export function MoreInsights({ id = "more", heading, link, posts, readingTimeTem
             </TextLink>
           }
         />
-        <InsightList posts={posts} readingTimeTemplate={readingTimeTemplate} />
+        <InsightList posts={posts} readingTimeTemplate={readingTimeTemplate} rail />
       </Container>
     </Section>
   );

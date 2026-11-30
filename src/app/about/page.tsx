@@ -3,7 +3,7 @@ import { DisciplineList } from "@/components/about/discipline-list";
 import { FeatureList } from "@/components/about/feature-list";
 import { Locations } from "@/components/about/locations";
 import { ReachMap } from "@/components/about/reach-map";
-import { TeamGrid } from "@/components/about/team-grid";
+import { FounderNote } from "@/components/sections/founder-note";
 import { NextSteps } from "@/components/sections/next-steps";
 import { Offices } from "@/components/sections/offices";
 import { PageHero } from "@/components/sections/page-hero";
@@ -15,7 +15,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { aboutPage } from "@/content/about";
 import { pageMetadata } from "@/lib/metadata";
 
-const { meta, hero, reach, numbers, principles, leadership, team, whereWeWork, offices, companyDetails, nextSteps } = aboutPage;
+const { meta, hero, reach, numbers, principles, team, whereWeWork, offices, companyDetails, nextSteps } = aboutPage;
 
 export const metadata = pageMetadata({ title: meta.title, description: meta.description, path: "/about" });
 
@@ -35,7 +35,7 @@ export default function AboutPage() {
 
       <TrustStandards />
 
-
+      <FounderNote tone="tint" />
 
       <Section id="team" aria-labelledby="team-heading">
         <Container>
@@ -54,10 +54,10 @@ export default function AboutPage() {
             className="lg:col-start-1 lg:row-start-1"
           />
           <Locations items={whereWeWork.items} className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start" />
-          <div className="mt-12 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
+          <div className="mt-8 sm:mt-12 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
             <CompanyDetails heading={companyDetails.heading} items={companyDetails.items} />
           </div>
-          <Offices {...offices} as="h3" className="mt-16 lg:col-span-2 lg:row-start-3" />
+          <Offices {...offices} as="h3" className="mt-10 sm:mt-16 lg:col-span-2 lg:row-start-3" />
         </Container>
       </Section>
 

@@ -28,7 +28,7 @@ export function AiSearchHero({ service }: { service: Service }) {
       <Container>
         <Crumbs
           items={[{ label: "Home", href: "/" }, serviceLabels.hub, { label: service.name, href: offeringHref(service) }]}
-          className="mb-12 flex justify-center sm:mb-16"
+          className="mb-8 flex justify-center sm:mb-16"
         />
         <PlayGate className="mx-auto max-w-[60rem] text-center">
           <Eyebrow detail={`${hero.index} / ${service.name}`} className="mb-7 justify-center">
@@ -48,7 +48,7 @@ export function AiSearchHero({ service }: { service: Service }) {
               {ctas.call.label}
             </ButtonLink>
           </div>
-          <div className="mt-12 flex flex-col items-center gap-4">
+          <div className="mt-8 flex flex-col items-center gap-4 sm:mt-12">
             <p className="font-mono text-micro text-muted uppercase">{hero.checks}</p>
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-slate">
               {hero.engines.map((engine) => (
@@ -61,7 +61,7 @@ export function AiSearchHero({ service }: { service: Service }) {
           </div>
         </PlayGate>
 
-        <div className="wash-panel mt-14 rounded-panel p-3 sm:mt-16 sm:p-6 lg:p-10">
+        <div className="wash-panel mt-10 rounded-panel p-3 sm:mt-16 sm:p-6 lg:p-10">
           <div className="mx-auto max-w-[68rem]">
             <AnswerBoard demo={story.demo} engines={hero.engines} />
           </div>

@@ -176,6 +176,26 @@ li:first-child > .part {
   }
 }
 
+/* A phone gets a smaller stack and closer rows in the list, so the two
+   together take less than a screen and a half. */
+@media (width < 600px) {
+  .iso {
+    min-height: 320px;
+  }
+
+  .stack {
+    --lift: 34px;
+    width: 180px;
+    height: 180px;
+    margin-top: 30px;
+    transform: rotateX(60deg) rotate(-36deg) translateZ(-52px);
+  }
+
+  .part {
+    padding: 14px 0 16px;
+  }
+}
+
 @media (width >= 760px) {
   .iso {
     min-height: 480px;

@@ -118,7 +118,7 @@ function Stop({ stop, labels, last, detailed }: StopProps) {
   return (
     <li
       className={cx(
-        "relative py-6 pr-5 pl-12 sm:pr-7 sm:pl-14 lg:grid lg:gap-x-10 lg:py-7",
+        "relative py-5 pr-5 pl-12 sm:py-6 sm:pr-7 sm:pl-14 lg:grid lg:gap-x-10 lg:py-7",
         detailed
           ? "lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]"
           : "lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] xl:row-span-6 xl:grid-cols-1 xl:grid-rows-subgrid xl:px-6 xl:pt-14 xl:pb-7",
@@ -126,11 +126,12 @@ function Stop({ stop, labels, last, detailed }: StopProps) {
       )}
       style={{ "--from": from, "--span": span } as CSSProperties}
     >
-      {/* The stop's dot and, but for the last stop, the line on to the next dot. */}
+      {/* The stop's dot and, but for the last stop, the line on to the next dot. Both
+          sit level with the day label, so they move up with the phone's tighter padding. */}
       <span
         aria-hidden="true"
         className={cx(
-          "absolute top-[1.6875rem] left-5 z-2 size-2.5 rounded-full bg-accent sm:left-6 lg:top-[1.9375rem]",
+          "absolute top-[1.4375rem] left-5 z-2 size-2.5 rounded-full bg-accent sm:top-[1.6875rem] sm:left-6 lg:top-[1.9375rem]",
           across && "xl:top-[1.6875rem]",
           last && "ring-4 ring-accent/25",
           styles.dot,
@@ -153,7 +154,7 @@ function Stop({ stop, labels, last, detailed }: StopProps) {
         <span
           aria-hidden="true"
           className={cx(
-            "absolute top-8 left-6 z-1 h-full w-0.5 bg-divider sm:left-7 lg:top-9",
+            "absolute top-7 left-6 z-1 h-full w-0.5 bg-divider sm:top-8 sm:left-7 lg:top-9",
             across && "xl:top-[1.9375rem] xl:left-[1.8125rem] xl:h-0.5 xl:w-full",
           )}
         >
@@ -168,7 +169,7 @@ function Stop({ stop, labels, last, detailed }: StopProps) {
         </h3>
       </div>
 
-      <div className={cx("mt-4 lg:mt-0", across && "xl:contents")}>
+      <div className={cx("mt-3 sm:mt-4 lg:mt-0", across && "xl:contents")}>
         <dl
           className={cx(
             "grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5",
@@ -219,11 +220,11 @@ type HoldProps = NonNullable<WeekRailProps["hold"]> & { id: string; tree: readon
 // What the client owns on Day 7: the heading, lede and list beside the file tree.
 function Hold({ id, heading, lede, list, tree }: HoldProps) {
   return (
-    <Reveal className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
+    <Reveal className="mt-10 grid gap-6 sm:mt-14 sm:gap-8 lg:mt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
       <div>
         <h3 className="text-heading text-balance">{heading}</h3>
         {lede ? <p className="mt-3 max-w-[34em] text-lede text-pretty text-muted">{lede}</p> : null}
-        {list?.length ? <Checklist items={list} className="mt-7" /> : null}
+        {list?.length ? <Checklist items={list} className="mt-5 sm:mt-7" /> : null}
       </div>
       <HandoverTree tree={tree} id={`${id}-tree`} />
     </Reveal>

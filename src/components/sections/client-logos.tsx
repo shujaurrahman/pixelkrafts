@@ -61,7 +61,7 @@ export function ClientLogos({ label = clientLogos.label, surface = "light", clas
   return (
     <div className={className}>
       <p className="text-center font-mono text-eyebrow text-pretty text-muted uppercase">{label}</p>
-      <div className="mt-8 overflow-hidden py-1 mask-x-from-85% mask-x-to-100% motion-reduce:mask-none sm:mt-10">
+      <div className="mt-6 overflow-hidden py-1 mask-x-from-85% mask-x-to-100% motion-reduce:mask-none sm:mt-10">
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused] has-[:focus-visible]:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:justify-center [&>ul]:motion-reduce:flex-wrap [&>ul]:motion-reduce:justify-center [&>ul]:motion-reduce:gap-y-8 [&>ul]:motion-reduce:pe-0">
           {row(false)}
           {row(true)}

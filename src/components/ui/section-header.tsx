@@ -38,7 +38,7 @@ export function SectionHeader({
   const copy = (
     <Reveal stagger={90} className={cx("max-w-[52rem]", centered && "mx-auto text-center")}>
       {eyebrow ? (
-        <Eyebrow detail={eyebrowDetail} className={cx("mb-5", centered && "justify-center")}>
+        <Eyebrow detail={eyebrowDetail} className={cx("mb-3 sm:mb-5", centered && "justify-center")}>
           {eyebrow}
         </Eyebrow>
       ) : null}
@@ -55,7 +55,7 @@ export function SectionHeader({
         ) : null}
       </Heading>
       {lede ? (
-        <p className={cx("mt-5 max-w-[38em] text-lede text-pretty text-copy", centered && "mx-auto")}>{lede}</p>
+        <p className={cx("mt-3 max-w-[38em] text-lede text-pretty text-copy sm:mt-5", centered && "mx-auto")}>{lede}</p>
       ) : null}
     </Reveal>
   );
@@ -67,7 +67,7 @@ export function SectionHeader({
   return (
     <div
       className={cx(
-        "mb-head flex flex-wrap gap-x-8 gap-y-5",
+        "mb-head flex flex-wrap gap-x-8 gap-y-4 sm:gap-y-5",
         centered ? "flex-col items-center" : "items-end justify-between",
         className,
       )}

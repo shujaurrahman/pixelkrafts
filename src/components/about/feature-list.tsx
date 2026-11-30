@@ -24,7 +24,7 @@ export function FeatureList({ items, numbered = false, columns = 2, className }:
           key={item.title}
           delay={index * 70}
           className={cx(
-            "relative border-t border-divider pt-6 pb-9 md:pb-10",
+            "relative border-t border-divider pt-5 pb-6 sm:pt-6 sm:pb-9 md:pb-10",
             numbered && "grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[3.5rem_minmax(0,1fr)]",
           )}
         >
@@ -37,7 +37,7 @@ export function FeatureList({ items, numbered = false, columns = 2, className }:
           <div>
             <h3 className="text-title text-balance">{item.title}</h3>
             {item.body ? (
-              <p className="mt-3 max-w-[34em] text-body text-pretty text-copy">{item.body}</p>
+              <p className="mt-2 max-w-[34em] text-body text-pretty text-copy sm:mt-3">{item.body}</p>
             ) : null}
             {item.link ? (
               <TextLink href={item.link.href} arrow className="mt-2">

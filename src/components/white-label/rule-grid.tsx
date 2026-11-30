@@ -33,7 +33,7 @@ export function RuleGrid({ id = "rules", heading, lede, items }: RuleGridProps) 
               <li
                 key={rule.title}
                 className={cx(
-                  "border-r border-b border-on-ink-line-soft p-6 sm:p-7 lg:p-8",
+                  "border-r border-b border-on-ink-line-soft p-5 sm:p-7 lg:p-8",
                   index === last && "md:col-span-full md:flex md:items-end md:justify-between md:gap-10",
                 )}
               >
@@ -41,7 +41,7 @@ export function RuleGrid({ id = "rules", heading, lede, items }: RuleGridProps) 
                   <span aria-hidden="true" className="block font-mono text-micro text-accent tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-5 text-title text-balance">{rule.title}</h3>
+                  <h3 className="mt-3 text-title text-balance sm:mt-5">{rule.title}</h3>
                   {rule.body ? (
                     <p className="mt-2 max-w-[52ch] text-small text-pretty text-copy">{rule.body}</p>
                   ) : null}

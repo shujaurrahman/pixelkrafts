@@ -10,13 +10,13 @@ export const aiSearchVisibility = {
   meta: {
     title: "AI search visibility: AEO and GEO services",
     description:
-      "AEO and GEO services: we find the questions buyers ask ChatGPT, Gemini, Claude, Perplexity and Google AI, fix the gaps, publish what AI needs to name you and report every month.",
+      "AEO and GEO services. Start with a free check: does ChatGPT recommend your business? Then we fix the gaps, publish what AI needs to name you and report every month.",
   },
   hero: {
     eyebrow: "Service",
     heading: "Get recommended by ChatGPT",
     accent: "when your customers ask AI.",
-    lede: "More people now ask AI what to buy and who to hire. We give AI tools clear, true reasons to name your business, and show you every month what they said.",
+    lede: "More people now ask AI what to buy and who to hire, and it names only a few businesses. Start with a free check: we ask ChatGPT and other AI tools what your buyers ask, and show you who they name and what to fix.",
   },
   screen: "ai-search",
   problem: {
@@ -57,7 +57,7 @@ export const aiSearchVisibility = {
     heading: "What we do for you",
     lede: "Done for you, not another dashboard to learn.",
     items: [
-      { icon: "search", title: "AI visibility check", body: "We ask AI tools the questions your buyers ask and record who gets named." },
+      { icon: "search", title: "Free AI check", body: "We ask AI tools the questions your buyers ask and record who gets named." },
       { icon: "target", title: "Gap map", body: "Where competitors are mentioned and you are not, and the reason why." },
       { icon: "pen", title: "Pages AI can read", body: "Clear answer pages, FAQs and comparisons, written in your voice." },
       { icon: "code", title: "Structured data", body: "Schema markup, llms.txt and clean page structure, so machines understand you." },
@@ -90,13 +90,17 @@ export const aiSearchVisibility = {
   },
   engage: {
     heading: "Ways to work with us",
-    lede: "Start with a check to see where you stand. Keep going only if it makes sense.",
+    lede: "Start with a free check to see where you stand. Keep going only if it makes sense.",
     items: [
       {
-        name: "Visibility check",
-        term: "One time",
-        for: "See where you stand today, before you commit to more.",
-        points: ["Your buyers' questions, asked in each AI tool", "Who gets named, and why", "A short list of the first fixes"],
+        name: "Free AI check",
+        term: "Free · one time",
+        for: "Does ChatGPT recommend your business? Find out before you spend anything.",
+        points: [
+          "Your buyers' questions, asked in ChatGPT and other AI tools",
+          "Which tools name you, and which name your competitors",
+          "A short list of what to fix first",
+        ],
       },
       {
         name: "Monthly programme",
@@ -118,6 +122,10 @@ export const aiSearchVisibility = {
     {
       q: "What are AEO and GEO?",
       a: "AEO means answer engine optimisation: making your business the answer when someone asks an AI a question. GEO means generative engine optimisation: getting named inside AI-written results. They are the new cousins of SEO.",
+    },
+    {
+      q: "What do I get from the free check?",
+      a: "We ask ChatGPT and the other AI tools your buyers use the questions your buyers ask. You see which tools name you, which name your competitors instead, and a short list of what to fix first. You do not have to buy anything after it.",
     },
     {
       q: "Can you guarantee ChatGPT will recommend us?",
@@ -170,7 +178,7 @@ export const aiSearchStory = {
       { id: "google-ai", label: "Google AI" },
     ],
     checks: "We check answers from",
-    cta: { label: "Ask for a visibility check", href: "/contact" },
+    cta: { label: "Get the free AI check", href: "/contact" },
   },
   demo: {
     title: "Brightroof Solar · AI answer check",
@@ -366,7 +374,7 @@ export const aiSearchStory = {
     product: { label: "Our product" },
   },
   cta: {
-    heading: "What does AI say about your business today?",
-    lede: "Ask for a visibility check. We ask the AI tools your buyers use, and show you who they name.",
+    heading: "Free check: does ChatGPT recommend your business?",
+    lede: "We ask ChatGPT and the other AI tools your buyers use the questions your buyers ask. You see which tools name you, which name your competitors, and what to fix first.",
   },
 } as const;

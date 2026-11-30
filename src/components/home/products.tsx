@@ -29,7 +29,7 @@ export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProduc
   return (
     <Section id="products" aria-labelledby="home-products-heading">
       <Container>
-        <Reveal stagger={90} className="mb-[clamp(1.5rem,2.6vw,2rem)] flex flex-col gap-5">
+        <Reveal stagger={90} className="mb-[clamp(1.5rem,2.6vw,2rem)] flex flex-col gap-3 sm:gap-5">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 id="home-products-heading" className="max-w-[62.5rem] text-display text-balance">
             {heading}
@@ -44,7 +44,7 @@ export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProduc
               key={slug}
               className="overflow-hidden rounded-panel bg-panel-2 bg-[radial-gradient(55%_90%_at_100%_0%,rgb(123_47_247/0.3),transparent_70%),radial-gradient(50%_80%_at_70%_110%,rgb(167_139_250/0.42),transparent_70%),radial-gradient(40%_60%_at_0%_100%,rgb(196_165_255/0.22),transparent_70%)]"
             >
-              <div className="grid items-center gap-[clamp(1.5rem,3.4vw,3.5rem)] p-[clamp(1.75rem,3.6vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pe-0">
+              <div className="grid items-center gap-[clamp(1.5rem,3.4vw,3.5rem)] p-[clamp(1.75rem,3.6vw,3.5rem)] max-sm:p-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pe-0">
                 <div className="flex flex-col items-start gap-4">
                   <div className="flex flex-col gap-1.5">
                     <h3 className="font-display text-heading">
@@ -57,7 +57,7 @@ export function HomeProducts({ eyebrow, heading, note, link, items }: HomeProduc
                     </h3>
                     <p className="text-body font-medium text-brand-vivid">{subtitle}</p>
                   </div>
-                  <p className="max-w-[32.5rem] text-[1.0625rem] leading-[1.6] text-copy">{body}</p>
+                  <p className="max-w-[32.5rem] text-body leading-[1.6] text-copy sm:text-[1.0625rem]">{body}</p>
                   <ul className="flex w-full flex-col gap-3 border-y border-line-strong/60 py-4">
                     {points.map((point) => (
                       <li key={point.title} className="flex flex-col gap-0.5">

@@ -20,19 +20,19 @@ export function CtaBand({ id = "cta", tone, eyebrow, heading, lede, cta, seconda
       <Container>
         <div
           className={cx(
-            "relative isolate overflow-hidden rounded-panel px-5 py-14 text-center sm:px-10 lg:py-20",
+            "relative isolate overflow-hidden rounded-panel px-5 py-10 text-center sm:px-10 sm:py-14 lg:py-20",
             tone === "quiet" ? "border border-line bg-paper" : "wash-panel",
           )}
         >
           {tone === "quiet" ? null : (
             <div aria-hidden="true" className="dot-grid absolute inset-0 -z-10 opacity-60 mask-radial-from-10% mask-radial-to-75%" />
           )}
-          {eyebrow ? <Eyebrow className="mb-5 justify-center">{eyebrow}</Eyebrow> : null}
+          {eyebrow ? <Eyebrow className="mb-3 justify-center sm:mb-5">{eyebrow}</Eyebrow> : null}
           <h2 id={headingId} className="mx-auto max-w-[22em] text-display text-balance">
             {heading}
           </h2>
-          <p className="mx-auto mt-5 max-w-[36em] text-lede text-pretty text-copy">{lede}</p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <p className="mx-auto mt-3 max-w-[36em] sm:mt-5 text-lede text-pretty text-copy">{lede}</p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-9">
             <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
             {secondaryCta ? (
               <ButtonLink href={secondaryCta.href} variant="dark">

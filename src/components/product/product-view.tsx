@@ -69,7 +69,7 @@ export function ProductView({ product }: { product: ProductPage }) {
 
       <Section id="think" tone="tint" aria-labelledby="think-heading">
         <Container>
-          <Reveal stagger={110} className="mb-head grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+          <Reveal stagger={110} className="mb-head grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
             <ToneHeading id="think-heading" runs={story.think.heading} className="text-display" />
             <p className="border-s-2 border-brand ps-5 text-lede text-pretty text-copy">{story.think.aside}</p>
           </Reveal>
@@ -79,7 +79,7 @@ export function ProductView({ product }: { product: ProductPage }) {
       </Section>
 
       <Section id="plain" aria-labelledby="plain-heading">
-        <Container className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
+        <Container className="grid grid-cols-[minmax(0,1fr)] gap-8 sm:gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
           <div>
             <SectionHeader
               id="plain-heading"
@@ -109,7 +109,7 @@ export function ProductView({ product }: { product: ProductPage }) {
           <ToneHeading
             as="p"
             runs={story.parts.statement}
-            className="mt-[clamp(3rem,6vw,5rem)] max-w-[30ch] font-display text-[clamp(1.625rem,3.2vw,2.625rem)] leading-[1.15]"
+            className="mt-10 max-w-[30ch] sm:mt-[clamp(3rem,6vw,5rem)] font-display text-[clamp(1.625rem,3.2vw,2.625rem)] leading-[1.15]"
           />
         </Container>
       </Section>
@@ -141,9 +141,9 @@ export function ProductView({ product }: { product: ProductPage }) {
           />
           <Stepper start={story.start} />
           <p className="mt-6 font-mono text-micro text-faint uppercase">{productStory.start.note}</p>
-          <div className="mt-12 grid gap-6 rounded-panel border border-line bg-paper p-6 sm:p-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center">
+          <div className="mt-8 grid gap-4 rounded-panel border border-line bg-paper p-5 sm:mt-12 sm:gap-6 sm:p-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center">
             <p className="font-mono text-eyebrow text-brand uppercase">{productStory.start.rules.label}</p>
-            <Reveal as="ol" stagger={80} className="grid gap-5 sm:grid-cols-2">
+            <Reveal as="ol" stagger={80} className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               {productStory.start.rules.items.map((rule, index) => (
                 <li key={rule} className="flex gap-4">
                   <span aria-hidden="true" className="font-mono text-caption text-brand tabular-nums">

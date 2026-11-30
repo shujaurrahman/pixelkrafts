@@ -137,5 +137,5 @@ export const powertrack = {
     ],
   },
   attribution:
-    "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+    "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

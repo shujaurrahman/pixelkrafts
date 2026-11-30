@@ -82,5 +82,5 @@ export const whatsappAssistant = {
   card: { fact: "1,000+ recipients a day, 78% open rate (self-reported)", image: cover },
   media: { cover, gallery: [] },
   attribution:
-    "Built for The Sixty One (61 FZCO), Dubai. Engineering by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+    "Built for The Sixty One (61 FZCO), Dubai. Engineering by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

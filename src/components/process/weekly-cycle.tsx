@@ -30,7 +30,7 @@ export function WeeklyCycle({ id = "weekly", heading, lede, items, footnote }: W
           >
             {/* From 1080px the note waits for the steps' line to draw; stacked, it shows with its row. */}
             <Reveal
-              className="mt-8 lg:relative lg:col-[1/-2] lg:mt-6 lg:[--reveal-delay:900ms] lg:mr-[-43px] lg:ml-[13px] lg:h-13 lg:rounded-b-[18px] lg:border-[1.5px] lg:border-t-0 lg:border-dashed lg:border-line-strong"
+              className="mt-6 sm:mt-8 lg:relative lg:col-[1/-2] lg:mt-6 lg:[--reveal-delay:900ms] lg:mr-[-43px] lg:ml-[13px] lg:h-13 lg:rounded-b-[18px] lg:border-[1.5px] lg:border-t-0 lg:border-dashed lg:border-line-strong"
             >
               {/* The arrowhead points back up at the first step; the dot marks where the path leaves the last. */}
               <span

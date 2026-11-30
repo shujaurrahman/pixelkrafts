@@ -36,17 +36,17 @@ export function StatBand({ items, tone = "paper", heading, id = "numbers" }: Sta
             {heading}
           </h2>
         ) : null}
-        <Reveal as="ul" stagger={100} className="grid grid-cols-2 gap-y-9 nav:grid-cols-4">
+        <Reveal as="ul" stagger={100} className="grid grid-cols-2 gap-y-7 sm:gap-y-9 nav:grid-cols-4">
           {items.map((item, index) => (
             // Each figure spans two rows of the list, so a label that wraps keeps the lines beside it level.
             <li key={item.label} className={cx("row-span-2 grid grid-rows-subgrid gap-y-0 border-divider", ruleFor(index))}>
               <p>
-                <span className="block text-metric tabular-nums max-[559px]:text-5xl">
+                <span className="block text-metric tabular-nums">
                   {item.prefix ? <span className="text-[0.4em] tracking-[-0.02em] text-muted">{item.prefix} </span> : null}
                   <MetricValue value={item.value} count />
                   {item.unit ? <span className="text-[0.4em] tracking-[-0.02em]"> {item.unit}</span> : null}
                 </span>
-                <span className="mt-4 block font-mono text-eyebrow uppercase">
+                <span className="mt-3 block font-mono text-eyebrow uppercase sm:mt-4">
                   {item.label}
                 </span>
               </p>

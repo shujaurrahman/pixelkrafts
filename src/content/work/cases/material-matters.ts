@@ -146,5 +146,5 @@ export const materialMatters = {
     ],
   },
   attribution:
-    "Built for Material Matters through The Sixty One (61 FZCO). Engineering by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+    "Built for Material Matters through The Sixty One (61 FZCO). Engineering by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

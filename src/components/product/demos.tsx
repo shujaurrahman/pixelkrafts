@@ -7,36 +7,47 @@ import { productStory } from "@/content/products/story-shared";
 import type { ProductStory } from "@/content/types";
 import { cx } from "@/lib/cx";
 import styles from "./demos.module.css";
+import { Rail } from "./rail";
+import { railList } from "./rail-classes";
 
 type Watch = ProductStory["watch"];
 
 const order = (index: number) => ({ "--d": index }) as CSSProperties;
 const labels = productStory.watch;
 
-/** The five demos of what a product does, two by two with the tools across the bottom. */
+/**
+ * The five demos of what a product does, two by two with the tools across the
+ * bottom. On a phone they run in a row that scrolls, so the five take the
+ * height of one instead of five screens.
+ */
 export function Demos({ watch }: { watch: Watch }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
-      <ChartDemo chart={watch.chart} />
-      <FlowDemo flow={watch.flow} />
-      <BoardDemo board={watch.board} />
-      <RingDemo ring={watch.ring} />
-      <ToolsDemo tools={watch.tools} className="lg:col-span-2" />
-    </div>
+    <Rail label={labels.eyebrow}>
+      <div className={cx("grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2", railList)}>
+        <ChartDemo chart={watch.chart} />
+        <FlowDemo flow={watch.flow} />
+        <BoardDemo board={watch.board} />
+        <RingDemo ring={watch.ring} />
+        <ToolsDemo tools={watch.tools} className="lg:col-span-2" />
+      </div>
+    </Rail>
   );
 }
+
+/** A demo in the phone's row: a little wider than other cards, as each holds a picture, and only as tall as its own picture. */
+const demoItem = "max-sm:w-[calc((100vw_-_2*var(--spacing-gutter))*0.88)] max-sm:flex-none max-sm:snap-start max-sm:self-start";
 
 type DemoProps = { head: { label: string; heading: string }; className?: string; children: ReactNode };
 
 /** One demo: a mono label and a heading over its moving picture. */
 function Demo({ head, className, children }: DemoProps) {
   return (
-    <PlayGate as="figure" className={cx("flex flex-col rounded-panel border border-line bg-paper p-5 sm:p-7", className)}>
+    <PlayGate as="figure" className={cx("flex flex-col rounded-panel border border-line bg-paper p-5 sm:p-7", demoItem, className)}>
       <figcaption>
         <p className="font-mono text-eyebrow text-brand uppercase">{head.label}</p>
         <h3 className="mt-2.5 max-w-[26em] font-display text-title text-balance">{head.heading}</h3>
       </figcaption>
-      <div className="mt-7 flex flex-1 flex-col">{children}</div>
+      <div className="mt-5 flex flex-1 flex-col sm:mt-7">{children}</div>
     </PlayGate>
   );
 }

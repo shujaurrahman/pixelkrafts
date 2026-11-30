@@ -21,7 +21,7 @@ export function HomeCta({ eyebrow, heading, accent, lede, steps, cta, secondaryC
       <Container>
         <PlayGate
           threshold={0.3}
-          className="tone-ink relative isolate overflow-hidden rounded-panel px-5 pt-16 pb-10 sm:px-10 sm:pt-20 lg:px-16 lg:pt-24 lg:pb-16"
+          className="tone-ink relative isolate overflow-hidden rounded-panel px-5 pt-12 pb-6 sm:px-10 sm:pt-20 sm:pb-10 lg:px-16 lg:pt-24 lg:pb-16"
         >
           <div aria-hidden="true" className="ink-grid absolute inset-0 -z-10 mask-radial-from-5% mask-radial-to-70% mask-radial-at-top" />
           <div aria-hidden="true" className={cx(styles.rays, "-z-10")} />
@@ -29,11 +29,11 @@ export function HomeCta({ eyebrow, heading, accent, lede, steps, cta, secondaryC
 
           <div className="mx-auto flex max-w-[52rem] flex-col items-center text-center">
             {eyebrow ? <Eyebrow className="text-brand-bright">{eyebrow}</Eyebrow> : null}
-            <h2 id="home-cta-heading" className="mt-6 text-display text-balance text-paper">
+            <h2 id="home-cta-heading" className="mt-4 text-display text-balance text-paper sm:mt-6">
               {heading} <span className="block text-brand-bright">{accent}</span>
             </h2>
-            <p className="mt-6 max-w-[36rem] text-lede text-pretty text-copy">{lede}</p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <p className="mt-4 max-w-[36rem] text-lede text-pretty text-copy sm:mt-6">{lede}</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-9">
               <ButtonLink href={cta.href} arrow>
                 {cta.label}
               </ButtonLink>
@@ -43,7 +43,7 @@ export function HomeCta({ eyebrow, heading, accent, lede, steps, cta, secondaryC
             </div>
           </div>
 
-          <ol className="relative mt-16 grid gap-3 sm:mt-20 lg:grid-cols-3 lg:gap-10">
+          <ol className="relative mt-10 grid gap-2.5 sm:mt-20 sm:gap-3 lg:grid-cols-3 lg:gap-10">
             {/* The line through the numbers, from the first to the last. */}
             <span
               aria-hidden="true"
@@ -55,7 +55,7 @@ export function HomeCta({ eyebrow, heading, accent, lede, steps, cta, secondaryC
             {steps.map((step, index) => (
               <li
                 key={step.title}
-                className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-4 rounded-panel border border-on-ink-line bg-white/[0.03] p-5 backdrop-blur-sm lg:flex lg:flex-col lg:items-center lg:gap-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:text-center lg:backdrop-blur-none"
+                className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-4 rounded-panel border border-on-ink-line bg-white/[0.03] p-4 backdrop-blur-sm sm:p-5 lg:flex lg:flex-col lg:items-center lg:gap-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:text-center lg:backdrop-blur-none"
               >
                 {/* The list is ordered already, so the number is decoration. */}
                 <span

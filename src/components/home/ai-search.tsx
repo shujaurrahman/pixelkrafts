@@ -45,7 +45,7 @@ export function HomeAiSearch({
       <div aria-hidden="true" className="brand-glow absolute top-[60%] -left-72 -z-10 size-[34rem] opacity-50" />
 
       <Container>
-        <PlayGate threshold={0.5} className="mx-auto flex max-w-[56rem] flex-col items-center gap-6 text-center">
+        <PlayGate threshold={0.5} className="mx-auto flex max-w-[56rem] flex-col items-center gap-5 text-center sm:gap-6">
           <Eyebrow detail={eyebrowDetail}>{eyebrow}</Eyebrow>
           <h2 id="ai-search-heading" className="text-page text-balance">
             <span className="block">
@@ -66,14 +66,15 @@ export function HomeAiSearch({
           </h2>
           <p className="max-w-[40rem] text-lede leading-[1.55] text-copy">{lede}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <ButtonLink href={cta.href} arrow>
+            {/* On a phone the label is wider than the screen, so it may wrap to two lines there. */}
+            <ButtonLink href={cta.href} arrow className="max-sm:py-3 max-sm:whitespace-normal">
               {cta.label}
             </ButtonLink>
             <ButtonLink href={secondary.href} variant="secondary">
               {secondary.label}
             </ButtonLink>
           </div>
-          <div className="mt-4 flex flex-col items-center gap-3">
+          <div className="mt-2 flex flex-col items-center gap-3 sm:mt-4">
             <p className="font-mono text-micro tracking-[0.08em] text-muted uppercase">{engines.label}</p>
             <ul className="flex flex-wrap justify-center gap-2">
               {engines.marks.map((id) => (
@@ -97,11 +98,11 @@ export function HomeAiSearch({
           </div>
         </PlayGate>
 
-        <div className="mt-[clamp(3.5rem,7vw,6rem)]">
+        <div className="mt-[clamp(3.5rem,7vw,6rem)] max-sm:mt-10">
           <AiAnswerDemo steps={demo} meter={meter} caption={caption} />
         </div>
 
-        <p className="mx-auto mt-8 max-w-[40rem] text-center text-small text-muted">{note}</p>
+        <p className="mx-auto mt-6 max-w-[40rem] text-center text-small text-muted sm:mt-8">{note}</p>
       </Container>
     </Section>
   );

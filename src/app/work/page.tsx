@@ -58,7 +58,8 @@ export default function WorkPage() {
             items={explorer.items.map((card: WorkCard, index) => ({
               slug: card.slug,
               filters: card.filters,
-              card: <CaseCard card={card} index={index + 1} sizes={cardSizes} />,
+              // The explorer lays the cards in a sideways row on phones.
+              card: <CaseCard card={card} index={index + 1} sizes={cardSizes} row />,
             }))}
             closer={<GridCloser />}
           />

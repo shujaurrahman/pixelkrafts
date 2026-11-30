@@ -23,7 +23,7 @@ export function BringList({ id = "bring", heading, lede, items }: BringListProps
         />
         <ul className="rounded-panel border border-line bg-paper px-5 shadow-card sm:px-7">
           {items.map((item) => (
-            <li key={item.title} className="flex gap-3.5 border-t border-line py-4 text-small first:border-t-0">
+            <li key={item.title} className="flex gap-3.5 border-t border-line py-3 text-small first:border-t-0 sm:py-4">
               <svg
                 viewBox="0 0 16 16"
                 fill="none"

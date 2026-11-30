@@ -12,7 +12,7 @@ export const aiFeasibilityAnalyzer = {
   },
   title: "AI Integration Feasibility Analyzer: should this business adopt AI yet, and why",
   client: "AI Integration Feasibility Analyzer",
-  clientNote: "An applied-ML prototype built solo by our co-founder",
+  clientNote: "An applied-ML prototype built solo by our founder",
   industry: "AI adoption",
   location: "India",
   services: ["AI agents & automation"],
@@ -56,5 +56,5 @@ export const aiFeasibilityAnalyzer = {
   outcomes: [],
   card: { fact: "Every verdict comes with the signals that drove it", image: null },
   media: { cover: null, gallery: [] },
-  attribution: "Built solo by our co-founder Shuja Ur Rahman in November 2024: the data, the model and the Flask app.",
+  attribution: "Built solo by our founder Shuja Ur Rahman in November 2024: the data, the model and the Flask app.",
 } as const satisfies WorkCase;

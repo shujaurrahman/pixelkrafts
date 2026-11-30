@@ -7,9 +7,11 @@ import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
+import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
 import { nextSteps } from "@/content/global";
 import { industries, industriesHub, industryHref, teams } from "@/content/industries";
 import { workPage } from "@/content/work";
+import { cx } from "@/lib/cx";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -45,9 +47,10 @@ export default function IndustriesPage() {
             title={byIndustry.heading}
             lede={byIndustry.lede}
           />
-          <Reveal as="ul" stagger={90} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* On phones the industries, and the teams below, each scroll sideways in one row of cards. */}
+          <Reveal as="ul" stagger={90} className={cx("grid gap-5 sm:grid-cols-2 lg:grid-cols-3", snapRowSm)}>
             {industries.map((industry) => (
-              <li key={industry.slug} id={industry.slug} className={anchor}>
+              <li key={industry.slug} id={industry.slug} className={cx(anchor, snapCardSm)}>
                 <IndustryCard industry={industry} />
               </li>
             ))}
@@ -58,9 +61,9 @@ export default function IndustriesPage() {
       <Section id={byTeam.id} aria-labelledby={`${byTeam.id}-heading`} className={anchor}>
         <Container>
           <SectionHeader id={`${byTeam.id}-heading`} eyebrow={byTeam.eyebrow} title={byTeam.heading} lede={byTeam.lede} />
-          <Reveal as="ul" stagger={90} className="grid gap-5 lg:grid-cols-2">
+          <Reveal as="ul" stagger={90} className={cx("grid gap-5 lg:grid-cols-2", snapRowSm)}>
             {teams.map((team) => (
-              <li key={team.id} id={team.id} className={anchor}>
+              <li key={team.id} id={team.id} className={cx(anchor, snapCardSm)}>
                 <TeamCard
                   team={team}
                   cases={team.cases.flatMap((slug) => workPage.explorer.items.filter((card) => card.slug === slug))}

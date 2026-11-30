@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Icon } from "@/components/ui/icon";
+import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
 import type { BuiltItem } from "@/content/work/case-page";
 import { cx } from "@/lib/cx";
 
@@ -18,14 +19,18 @@ function spans(count: number, index: number) {
   return { lg, md };
 }
 
-/** What we built, as a grid of icon cards: a short name for each piece, then what it does. */
+/**
+ * What we built, as a grid of icon cards: a short name for each piece, then what it does.
+ * On phones the cards scroll sideways in one row, as they sit side by side on desktop.
+ */
 export function CaseBuilt({ items }: { items: readonly BuiltItem[] }) {
   const twoUp = items.length === 2 || items.length === 4;
   return (
     <Reveal
       as="ul"
       stagger={80}
-      className={cx("grid gap-4 md:grid-cols-2 lg:gap-6", twoUp ? "lg:grid-cols-2" : "lg:grid-cols-3")}
+      rail="sm"
+      className={cx("grid gap-4 md:grid-cols-2 lg:gap-6", twoUp ? "lg:grid-cols-2" : "lg:grid-cols-3", snapRowSm)}
     >
       {items.map((item, index) => {
         const { lg, md } = twoUp ? { lg: false, md: false } : spans(items.length, index);
@@ -34,7 +39,8 @@ export function CaseBuilt({ items }: { items: readonly BuiltItem[] }) {
           <li
             key={item.title}
             className={cx(
-              "relative flex flex-col overflow-hidden rounded-card p-6 ring-1 ring-line lg:p-7",
+              "relative flex flex-col overflow-hidden rounded-card p-5 ring-1 ring-line sm:p-6 lg:p-7",
+              snapCardSm,
               wide ? "wash-corner" : "bg-paper",
               md && "md:col-span-2",
               lg ? "lg:col-span-2" : md && "lg:col-span-1",
@@ -48,7 +54,7 @@ export function CaseBuilt({ items }: { items: readonly BuiltItem[] }) {
                 {String(index + 1).padStart(2, "0")}
               </span>
             </div>
-            <h3 className="mt-6 text-title text-balance">{item.title}</h3>
+            <h3 className="mt-4 text-title text-balance sm:mt-6">{item.title}</h3>
             <p className={cx("mt-2.5 text-small text-pretty text-copy", wide && "max-w-[60ch]")}>{item.body}</p>
           </li>
         );

@@ -32,7 +32,7 @@ export function Offices({ heading, lede, items, as: Heading = "h2", className }:
             <li
               key={office.city}
               className={cx(
-                "lift relative flex flex-col overflow-hidden rounded-panel border p-6",
+                "lift relative flex flex-col overflow-hidden rounded-panel border p-5 sm:p-6",
                 head ? "border-ink bg-ink text-paper" : "border-line bg-paper",
               )}
             >
@@ -54,8 +54,8 @@ export function Offices({ heading, lede, items, as: Heading = "h2", className }:
                 </span>
                 <span className={head ? "text-on-ink-muted" : undefined}>{office.country}</span>
               </p>
-              <p className="relative mt-8 font-display text-[1.75rem] leading-none tracking-tight">{office.city}</p>
-              <address className={cx("relative mt-4 flex-1 text-small not-italic", head ? "text-on-ink-muted" : "text-copy")}>
+              <p className="relative mt-5 font-display text-[1.75rem] sm:mt-8 leading-none tracking-tight">{office.city}</p>
+              <address className={cx("relative mt-3 flex-1 text-small not-italic sm:mt-4", head ? "text-on-ink-muted" : "text-copy")}>
                 {office.lines.map((line) => (
                   <span key={line} className="block">
                     {line}
@@ -65,7 +65,7 @@ export function Offices({ heading, lede, items, as: Heading = "h2", className }:
               <SmartLink
                 href={office.map}
                 className={cx(
-                  "group/map relative mt-6 inline-flex min-h-hit items-center gap-2 self-start text-small font-medium",
+                  "group/map relative mt-3 inline-flex sm:mt-6 min-h-hit items-center gap-2 self-start text-small font-medium",
                   head ? "text-paper hover:text-brand-bright" : "text-brand hover:underline",
                 )}
               >

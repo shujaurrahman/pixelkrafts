@@ -103,5 +103,5 @@ export const eubiq = {
     ],
   },
   attribution:
-    "Built for Eubiq India through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+    "Built for Eubiq India through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;

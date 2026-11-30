@@ -92,5 +92,5 @@ export const enquiresCrm = {
   card: { fact: "Keeps working if one AI provider goes down", image: cover },
   media: { cover, gallery: [] },
   attribution:
-    "Built for The Sixty One's brands. Engineering by Shuja Ur Rahman, Co-Founder & Technical Lead.",
+    "Built for The Sixty One's brands. Engineering by Shuja Ur Rahman, Founder & CEO.",
 } as const satisfies WorkCase;
