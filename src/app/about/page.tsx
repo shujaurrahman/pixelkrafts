@@ -35,18 +35,7 @@ export default function AboutPage() {
 
       <TrustStandards />
 
-      <Section id="leadership" tone="tint" aria-labelledby="leadership-heading">
-        {/* From 1080px the heading takes a third of the width and the three leaders sit in a row beside it, wide enough for a name on one line; narrower, the heading sits above them. */}
-        <Container className="grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-x-16">
-          <SectionHeader
-            id="leadership-heading"
-            title={leadership.heading}
-            lede={leadership.lede}
-            className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:mb-0 lg:self-start"
-          />
-          <TeamGrid items={leadership.items} />
-        </Container>
-      </Section>
+
 
       <Section id="team" aria-labelledby="team-heading">
         <Container>
