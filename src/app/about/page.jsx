@@ -41,6 +41,13 @@ export default function AboutPage() {
     fetchData();
   }, []);
 
+  const featuredFounders = founders.filter(
+    (founder) =>
+      typeof founder?.name === "string" &&
+      founder.name.trim() !== "" &&
+      Boolean(founder.image)
+  );
+
   return (
     <div className="w-full overflow-hidden">
       <Navbar />
@@ -62,29 +69,23 @@ export default function AboutPage() {
               </div>
 
               {/* Founders Section */}
-              {founders.length > 0 && (
+              {featuredFounders.length > 0 && (
                 <div className="mt-20">
                   <h2 className="text-4xl font-semibold text-white text-center mb-4">Meet the Founders</h2>
                   <p className="text-white/60 text-center mb-12 max-w-2xl mx-auto">The visionaries behind PixelKrafts, driving innovation and excellence in every project.</p>
-                  <div className={`grid ${founders.length === 1 ? 'md:grid-cols-1 max-w-xl mx-auto' : 'md:grid-cols-2'} gap-8`}>
-                    {founders.map((founder) => (
+                  <div className={`grid ${featuredFounders.length === 1 ? 'md:grid-cols-1 max-w-xl mx-auto' : 'md:grid-cols-2'} gap-8`}>
+                    {featuredFounders.map((founder) => (
                       <div key={founder._id} className="group relative bg-c-black-2/60 rounded-3xl overflow-hidden border border-c-purple-1/10 hover:border-c-purple-1/30 transition-all duration-500">
                         {/* Image Section */}
                         <div className="relative overflow-hidden">
                           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-c-black-2 to-transparent z-10" />
-                          {founder.image ? (
-                            <Image 
-                              src={urlFor(founder.image).width(600).height(500).url()} 
-                              width={600} 
-                              height={500} 
-                              alt={founder.name}
-                              className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
-                            />
-                          ) : (
-                            <div className="w-full aspect-[6/5] bg-gradient-to-br from-c-purple-1/20 to-c-blue-1/20 flex items-center justify-center">
-                              <span className="text-8xl">👨‍💻</span>
-                            </div>
-                          )}
+                          <Image
+                            src={urlFor(founder.image).width(600).height(500).url()}
+                            width={600}
+                            height={500}
+                            alt={founder.name}
+                            className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
+                          />
                           {/* Social Links Overlay */}
                           {founder.socialLinks && (
                             <div className="absolute bottom-4 right-4 z-20 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
