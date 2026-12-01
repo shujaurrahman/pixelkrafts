@@ -10,7 +10,6 @@ import { HomeProofStrip } from "@/components/home/proof-strip";
 import { HomeIndustries, HomeProcess } from "@/components/home/sections";
 import { AssuranceBand } from "@/components/sections/assurance-band";
 import { Faq } from "@/components/sections/faq";
-import { FounderNote } from "@/components/sections/founder-note";
 import { PlatformBand } from "@/components/sections/platform-band";
 import { Voices } from "@/components/sections/voices";
 import { siteMeta } from "@/content/global";
@@ -25,26 +24,24 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-// One story: the problems Indian traders and distributors have, the products that
-// fix them, real work and what clients say, then every service with white-label
-// for agencies, a note from the founder, AI search with its free check, the tools we build on, who it is
-// for, the practices we follow, how we work, questions and the call to act.
+// AI visibility first, as the newest offer, then the problems we fix, all seven
+// offerings, the products, real work, the tools we build on, who it is for, what
+// clients say, the practices we follow, how we work, questions and the call to act.
 // Surfaces alternate so each section reads as its own band.
 export default function HomePage() {
   return (
     <main id="main">
       <HomeHero {...homePage.hero} />
       <HomeProofStrip stats={homePage.stats} />
-      <HomeProblems {...homePage.problems} />
-      <HomeProducts {...homePage.products} />
-      <HomeCaseShowcase {...homePage.showcase} />
-      <Voices tone="paper" />
-      <HomeOfferings {...homePage.offerings} />
-      <FounderNote />
       <HomeAiSearch {...homePage.aiSearch} />
       <HomeAiPlaybook {...homePage.aiPlaybook} />
+      <HomeProblems {...homePage.problems} />
+      <HomeOfferings {...homePage.offerings} />
+      <HomeProducts {...homePage.products} />
+      <HomeCaseShowcase {...homePage.showcase} />
       <PlatformBand />
       <HomeIndustries {...homePage.industries} />
+      <Voices />
       <AssuranceBand {...homePage.assurance} />
       <HomeProcess {...homePage.process} />
       <Faq {...homePage.faq} />

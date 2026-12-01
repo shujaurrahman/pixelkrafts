@@ -14,10 +14,9 @@ type HomeHeroProps = (typeof homePage)["hero"];
 
 /**
  * The home hero, after Antino's: the promise over a dot field that ripples
- * under the pointer, two buttons and two other ways in, then a pale stage
- * with a turning globe of what we build.
+ * under the pointer, then a pale stage with a turning globe of what we build.
  */
-export function HomeHero({ eyebrow, heading, accent, lede, cta, secondaryCta, paths, orbit, orbitLabel, tags, words, link, sphereLabel }: HomeHeroProps) {
+export function HomeHero({ eyebrow, heading, accent, lede, cta, secondaryCta, orbit, orbitLabel, tags, words, link, sphereLabel }: HomeHeroProps) {
   const names = orbit.map((slug) => offeringBySlug(slug).name);
   return (
     <header className="relative isolate overflow-x-clip pt-10 pb-6 sm:pt-16 sm:pb-8">
@@ -36,14 +35,6 @@ export function HomeHero({ eyebrow, heading, accent, lede, cta, secondaryCta, pa
               {secondaryCta.label}
             </ButtonLink>
           </div>
-          {/* Other ways in, for agencies and businesses abroad. */}
-          <ul className="mt-4 flex flex-wrap justify-center gap-x-7 text-small">
-            {paths.map((path) => (
-              <li key={path.href}>
-                <TextLink href={path.href}>{path.label}</TextLink>
-              </li>
-            ))}
-          </ul>
         </div>
         {/* On phones the stage is a little shorter, so the figures below start sooner. */}
         <div className={cx(styles.stage, "mt-9 h-[17.5rem] sm:mt-16 sm:h-[clamp(21.25rem,40vw,35rem)]")}>

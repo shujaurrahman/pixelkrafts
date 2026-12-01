@@ -41,40 +41,31 @@ type ShowcaseCase = { slug: CaseSlug; phone?: Figure };
 // A practice we follow on every project, with the page that sets it out in full.
 type Assurance = { icon: IconName; title: string; body: string; link?: Cta };
 
-// The free AI check, offered in the hero and in the AI search band.
-const aiCheck = { label: "Free check: does ChatGPT recommend you?", href: "/services/ai-search-visibility" } as const satisfies Cta;
-
 export const homePage = {
   meta: {
-    title: "Sales, stock and invoices on WhatsApp and AI",
+    title: "AI agent and software development company",
     description:
-      "For traders, distributors and manufacturers in India: WhatsApp answers with your live stock and prices, quotes and GST invoices, and one screen for your team.",
+      "PixelKrafts builds AI agents, ready-made AI products, websites, apps and custom software, and gets businesses named in AI search (AEO and GEO).",
   },
-  // India first: the problem most of our buyers have. Agencies and businesses
-  // abroad get their own way in, under the buttons.
   hero: {
-    eyebrow: "For traders, distributors and manufacturers",
-    heading: "Your sales, stock and invoices,",
-    accent: "run on WhatsApp and AI.",
-    lede: "Orders come in on WhatsApp. The AI checks your stock, sends the quote and raises the GST invoice, right in the chat. Your team sees it all on one screen.",
+    eyebrow: "AI agents · products · websites · apps · AI search",
+    heading: "The AI-native software company,",
+    accent: "built to grow your business.",
+    lede: "We build AI helpers, websites, apps and business software that save you time and bring you customers. Tell us the problem in plain words. We build the fix.",
     cta: ctas.primary,
     secondaryCta: ctas.call,
-    paths: [
-      { label: "Agency? We build under your brand", href: "/white-label" },
-      aiCheck,
-    ] as const satisfies readonly Cta[],
     // What we make, floating around the sphere; each links to its page.
     orbit: [
-      "whatsapp-agent",
-      "business-os",
       "ai-agents",
+      "whatsapp-agent",
       "web-platforms",
       "mobile-apps",
+      "business-os",
       "ai-search-visibility",
     ] as const satisfies readonly OfferingSlug[],
     orbitLabel: "What we build",
     // Short names for the globe's labels, in the same order as the orbit.
-    tags: ["Chat OS", "Business OS", "AI agents", "Websites", "Mobile apps", "AI search"],
+    tags: ["AI agents", "Chat OS", "Websites", "Mobile apps", "Business OS", "AI search"],
     // Words the stage's plus marks reveal under the pointer: what we build, and for whom.
     words: [
       "AI agents",
@@ -129,20 +120,20 @@ export const homePage = {
   // Each problem as a small animated picture, its name, and the fix as a link to the offer.
   problems: {
     eyebrow: "Sound familiar?",
-    heading: "Orders on WhatsApp, stock in a register,",
-    accent: "invoices typed by hand.",
+    heading: "Six problems that steal",
+    accent: "time and customers.",
     lede: "Find yours. Each one has a fix we have already built.",
     fixLabel: "Fix",
     items: [
-      { scene: "night", title: "Orders on WhatsApp wait until morning", fix: "Chat OS answers in seconds, from your prices and stock", offering: "whatsapp-agent" },
-      { scene: "sheets", title: "Stock counts that never match", fix: "Business OS keeps one count for everyone", offering: "business-os" },
-      { scene: "copy", title: "Invoices typed by hand", fix: "Business OS makes the GST invoice from the order", offering: "business-os" },
-      { scene: "scatter", title: "Enquiries lost across calls and chats", fix: "Lead OS keeps every enquiry in one list", offering: "lead-desk" },
+      { scene: "night", title: "Night messages go unanswered", fix: "Chat OS replies in seconds", offering: "whatsapp-agent" },
+      { scene: "scatter", title: "Enquiries lost across channels", fix: "Lead OS keeps every enquiry in one list", offering: "lead-desk" },
+      { scene: "sheets", title: "Spreadsheets that never match", fix: "Business OS keeps one set of numbers", offering: "business-os" },
       { scene: "bounce", title: "Visitors leave without calling", fix: "A fast site that makes calling easy", offering: "web-platforms" },
-      { scene: "rivals", title: "ChatGPT names your competitors", fix: "We publish what AI looks for", offering: "ai-search-visibility" },
+      { scene: "rivals", title: "AI names your competitors", fix: "We publish what AI looks for", offering: "ai-search-visibility" },
+      { scene: "copy", title: "Copying data all day", fix: "An AI agent does the typing", offering: "ai-agents" },
     ] as const satisfies readonly { scene: ProblemScene; title: string; fix: string; offering: OfferingSlug }[],
   },
-  // Every service, then white-label work for agencies, numbered 01 to 07 after Antino's offerings.
+  // Every service, then white-label work, numbered 01 to 07 after Antino's offerings.
   // Names, icons and lines come from each service's own page.
   offerings: {
     eyebrow: "What we do",
@@ -159,38 +150,48 @@ export const homePage = {
       "custom-software",
     ] as const satisfies readonly ServiceSlug[],
     extra: {
-      name: "White-label for agencies",
+      name: "White-label & dedicated teams",
       icon: "handshake",
-      short: "Agency? We build sites, apps and AI under your brand and NDA: one project, overflow work, or as your own team.",
+      short: "We build under your brand and NDA: one project, overflow work, or as your own team.",
       href: "/white-label",
     } satisfies ExtraOffer,
   },
   products: {
     eyebrow: "Our products",
     heading: "Ready-made AI. Your part of the business.",
-    note: "Start with Chat OS and Business OS, or take them all. They work alone, and they work better together.",
+    note: "Take one or take them all. They work alone, and they work better together.",
     link: { label: "Compare all products", href: "/products" } satisfies Cta,
     // The home panel for each product, after Antino's: a name with a short
     // line under it, a sentence, and three points, each from the product page.
     items: [
       {
-        slug: "whatsapp-agent",
-        subtitle: "WhatsApp that does the paperwork",
-        body: "Dealers order on WhatsApp. Chat OS checks your stock, sends a quote at their rate, books the order and raises the GST invoice.",
+        slug: "ai-visibility",
+        subtitle: "See what AI tells your buyers",
+        body: "Asks ChatGPT, Claude, Gemini, Perplexity and other AI assistants the questions your buyers ask, and shows who they name and why. Our team does the fixes.",
         points: [
-          { title: "Live stock check", body: "Checks your real stock before it says yes." },
-          { title: "Quotes at their rate", body: "Each dealer gets a quote from their own price list, as a PDF in the chat." },
-          { title: "A person when needed", body: "Special rates, big orders and complaints go to your team with the full chat." },
+          { title: "Seven AI assistants", body: "ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews, Meta AI and DeepSeek." },
+          { title: "Share of answers", body: "How often you are named, next to your competitors." },
+          { title: "Fixes done for you", body: "Answer pages and listings, published after your OK, with a report every month." },
         ],
       },
       {
-        slug: "business-os",
-        subtitle: "Your whole business on one screen",
-        body: "Quotes, orders, stock, invoices and payments in one system. Nothing is typed twice.",
+        slug: "whatsapp-agent",
+        subtitle: "The front desk that never sleeps",
+        body: "Answers customers on WhatsApp in seconds, day and night, from your own price list and policies.",
         points: [
-          { title: "Quotes in minutes", body: "Pick products, add a discount, send a clean PDF quote." },
-          { title: "GST invoices", body: "Invoices with the right tax, made from the order, not retyped." },
-          { title: "One catalogue", body: "Every product, price and photo in one place for every team." },
+          { title: "Instant answers", body: "Replies in seconds to the questions customers ask most." },
+          { title: "A person when it matters", body: "Hard or large requests go to someone on your team, chat attached." },
+          { title: "Broadcast updates", body: "New products, offers and reminders sent to opted-in customers." },
+        ],
+      },
+      {
+        slug: "voice-agent",
+        subtitle: "The receptionist that picks up every call",
+        body: "Answers your phone day and night in the caller's language, books visits, and sends you a note of every call.",
+        points: [
+          { title: "Every call answered", body: "On the number your customers already call, even when you are busy." },
+          { title: "Books visits", body: "Finds a free slot in your diary and confirms it with the caller." },
+          { title: "A note of every call", body: "A short summary and the transcript arrive on your WhatsApp." },
         ],
       },
       {
@@ -204,23 +205,13 @@ export const homePage = {
         ],
       },
       {
-        slug: "ai-visibility",
-        subtitle: "See what AI tells your buyers",
-        body: "Asks ChatGPT, Claude, Gemini, Perplexity and other AI assistants the questions your buyers ask, and shows who they name and why. Our team does the fixes.",
+        slug: "business-os",
+        subtitle: "Your whole business on one screen",
+        body: "Quotes, orders, stock, invoices and payments in one system. Nothing is typed twice.",
         points: [
-          { title: "Seven AI assistants", body: "ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews, Meta AI and DeepSeek." },
-          { title: "Share of answers", body: "How often you are named, next to your competitors." },
-          { title: "Fixes done for you", body: "Answer pages and listings, published after your OK, with a report every month." },
-        ],
-      },
-      {
-        slug: "voice-agent",
-        subtitle: "The receptionist that picks up every call",
-        body: "Answers your phone day and night in the caller's language, books visits, and sends you a note of every call.",
-        points: [
-          { title: "Every call answered", body: "On the number your customers already call, even when you are busy." },
-          { title: "Books visits", body: "Finds a free slot in your diary and confirms it with the caller." },
-          { title: "A note of every call", body: "A short summary and the transcript arrive on your WhatsApp." },
+          { title: "Quotes in minutes", body: "Pick products, add a discount, send a clean PDF quote." },
+          { title: "GST invoices", body: "Invoices with the right tax, made from the order, not retyped." },
+          { title: "One catalogue", body: "Every product, price and photo in one place for every team." },
         ],
       },
       {
@@ -245,8 +236,8 @@ export const homePage = {
       },
     ] as const satisfies readonly { slug: ProductSlug; subtitle: string; body: string; points: readonly { title: string; body: string }[] }[],
   },
-  // For businesses abroad as much as in India, after Cintra's hero: one question goes out
-  // to the AI assistants, and the answers come back naming the shop or not.
+  // The first section after the figures, after Cintra's hero: one question goes out to the
+  // AI assistants, and the answers come back naming the shop or not.
   aiSearch: {
     eyebrow: "AI search visibility",
     eyebrowDetail: "AEO & GEO",
@@ -272,7 +263,7 @@ export const homePage = {
     meter: "Share of answers",
     caption: "Illustrative screen · made-up shop and sample data",
     note: "No one can promise a place in AI answers. We promise the work, and show you the results every month.",
-    cta: aiCheck,
+    cta: { label: "How AI search visibility works", href: "/services/ai-search-visibility" } satisfies Cta,
     secondary: { label: "See the AI visibility tracker", href: "/products/ai-visibility" } satisfies Cta,
   },
   // The AI search work as five stacked cards, after Cintra's "how it works".
@@ -330,8 +321,8 @@ export const homePage = {
           alt: "The materialmatters.in home page on a phone: “Build to Matter”, a product search and popular categories such as ergonomic chairs.",
         },
       },
-      { slug: "whatsapp-assistant" },
       { slug: "abhimgaao" },
+      { slug: "whatsapp-assistant" },
       {
         slug: "powertrack",
         phone: {
@@ -422,7 +413,7 @@ export const homePage = {
     items: [
       {
         q: "What does PixelKrafts do, in one line?",
-        a: "We run your sales, stock and invoices on WhatsApp and AI. We also build websites, apps and custom software.",
+        a: "We make software that helps businesses win more customers and spend less time on boring, repeated work.",
       },
       {
         q: "What is an AI agent?",
