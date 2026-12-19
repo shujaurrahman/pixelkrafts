@@ -1,9 +1,6 @@
-import { ctas, nextSteps } from "@/content/global";
-import { company, companyFacts, type Office } from "@/content/site";
-import type { Cta, Detail, Hero, Href, NextSteps, PageMeta, Section } from "@/content/types";
-
-// A sentence that ends in a link, as in "Prefer email? Write to <address>".
-export type LinkedLine = { text: string; label: string; href: Href; after?: string };
+import { ctas } from "@/content/global";
+import { company } from "@/content/site";
+import type { Cta, Hero, PageMeta } from "@/content/types";
 
 // Each field name doubles as its {placeholder} in the message templates. The
 // templates also use {companyOrName}: the company if given, otherwise the name.
@@ -87,21 +84,11 @@ type ContactPage = {
   meta: PageMeta;
   // No buttons in the hero: the form is the action.
   hero: Omit<Hero, "cta" | "secondaryCta"> & {
-    altContact: LinkedLine;
-    variants: {
-      "white-label": { param: string; eyebrow: string; heading: string; accent: string; lede: string };
-    };
+    variants: { "white-label": { param: string; heading: string; accent: string; lede: string } };
   };
   brief: Brief;
-  nextSteps: Omit<NextSteps, "cta" | "secondaryCta">;
-  offices: Section<Office>;
-  direct: {
-    heading: string;
-    items: readonly Detail[];
-    cta: Cta;
-    registration: string;
-    variants: { "white-label": { note: string } };
-  };
+  direct: { heading: string; cta: Cta; hours: string };
+  next: { heading: string; items: readonly { when: string; title: string }[] };
 };
 
 export const contactPage = {
@@ -113,24 +100,17 @@ export const contactPage = {
   hero: {
     breadcrumb: [
       { label: "Home", href: "/" },
-      { label: "Start a project", href: "/contact" },
+      { label: "Contact", href: "/contact" },
     ],
-    eyebrow: "Start a project",
-    heading: "Tell us what you need built.",
-    accent: "One of our leads replies within 1 business day.",
-    lede: "Answer four short questions. Your brief then opens in your own email or WhatsApp, ready to send.",
-    altContact: {
-      text: "Prefer email? Write to",
-      label: company.email.general,
-      href: `mailto:${company.email.general}`,
-    },
+    heading: "Tell us what you want to build.",
+    accent: "We reply within 1 business day.",
+    lede: "Four short questions. Your brief opens in your own email or WhatsApp, ready to send.",
     variants: {
       "white-label": {
         param: "type=white-label",
-        eyebrow: "White-label inquiry",
         heading: "Start a confidential conversation.",
         accent: "We can sign your NDA first.",
-        lede: "Describe the project. You do not need to name your client, and you can keep the details until the NDA is signed.",
+        lede: "Tell us about the project. You do not need to name your client yet.",
       },
     },
   },
@@ -159,7 +139,7 @@ export const contactPage = {
               "Mobile apps",
               "Custom software",
               "AI search visibility (AEO & GEO)",
-              "A ready-made product",
+              "A product for my business",
               "White-label engineering",
               "Not sure yet",
             ],
@@ -335,25 +315,17 @@ export const contactPage = {
       },
     },
   },
-  nextSteps: {
-    heading: nextSteps.heading,
-    items: nextSteps.items,
-  },
-  offices: { heading: "Visit us", lede: "Find us in New Delhi and Saint John.", items: company.offices },
   direct: {
-    heading: "Talk to us directly",
-    items: [
-      companyFacts.email,
-      companyFacts.whatsapp,
-      companyFacts.phone,
-      companyFacts.hours,
-    ],
+    heading: "Or reach us directly",
     cta: ctas.call,
-    registration: companyFacts.registration.value,
-    variants: {
-      "white-label": {
-        note: "Prefer to talk first? We can sign your NDA before the call.",
-      },
-    },
+    hours: company.hours,
+  },
+  next: {
+    heading: "What happens next",
+    items: [
+      { when: "Within 1 business day", title: "A person replies" },
+      { when: "Within 48 hours", title: "You get a fixed plan and price" },
+      { when: "In as little as 7 days", title: "A small build is live" },
+    ],
   },
 } as const satisfies ContactPage;

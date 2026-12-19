@@ -5,56 +5,22 @@ export const industriesHub = {
   meta: {
     title: "Industries we build for",
     description:
-      "Retail, real estate, manufacturing, exports, education and healthcare: the problems we hear most in each, what we would build first, and real work in that space.",
+      "Software and AI for retail, real estate, manufacturing, exports, education and healthcare: what we would build first in each, and the work behind it.",
   },
   hero: {
-    breadcrumb: [
-      { label: "Home", href: "/" },
-      { label: "Industries", href: "/industries" },
-    ],
-    eyebrow: "Industries",
-    eyebrowDetail: "By industry · by team",
-    heading: "Software for the way your industry works.",
-    accent: "See what we would build first.",
-    lede: "Pick your industry or your team. Each page shows the problems we hear most, what we would build first, a normal day with it running, and real work in that space.",
+    heading: "Software for the way",
+    accent: "your industry works.",
     cta: ctas.primary,
     secondaryCta: ctas.call,
   },
-  byIndustry: {
-    id: "by-industry",
-    eyebrow: "By industry",
-    heading: "Pick your industry",
-    lede: "Six industries we know well, each with its own page.",
-  },
-  byTeam: {
-    id: "by-team",
-    eyebrow: "By team",
-    heading: "Or start from your team",
-    lede: "The problem each team brings us most, and what we would build first.",
-  },
-} as const satisfies {
-  meta: PageMeta;
-  hero: Hero;
-  byIndustry: { id: string; eyebrow: string; heading: string; lede: string };
-  byTeam: { id: string; eyebrow: string; heading: string; lede: string };
-};
+  industries: "By industry",
+  teams: "By team",
+} as const satisfies { meta: PageMeta; hero: Hero; industries: string; teams: string };
 
-// Words shared by the hub and every industry page.
+// Words every industry page shares.
 export const industryLabels = {
-  hubCrumb: { label: "Industries", href: "/industries" },
-  eyebrow: "Industry",
-  explore: "Explore",
+  crumb: { label: "Industries", href: "/industries" },
   stockPhoto: "Stock photo",
-  first: "What we would build first",
-  problems: { eyebrow: "The problem", fix: "The fix" },
-  build: {
-    eyebrow: "What we would build first",
-    heading: "Start with one.",
-    accent: "Add the next when you are ready.",
-  },
-  day: { eyebrow: "A normal day", runsOn: "Runs on" },
-  proof: { eyebrow: "Proof", heading: "Work we have delivered in this space", link: { label: "See all work", href: "/work" } },
-  faq: "Questions people ask",
-  others: { eyebrow: "Other industries", heading: "See another industry", all: "All industries" },
-  team: { problem: "The problem", first: "What we would build first", offerings: "Products and services", cases: "Work" },
+  build: "What we would build first",
+  runsOn: "Runs on",
 } as const;

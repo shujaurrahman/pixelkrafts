@@ -6,7 +6,7 @@ import type { IconName } from "@/content/types";
 import { cx } from "@/lib/cx";
 import { appear, Pill, ScreenFrame, StepBar, Tick, useSteps } from "./kit";
 
-export const visibilitySteps = ["Ask every engine", "Share of answers", "Sources AI trusts", "Fixes to make"] as const;
+const visibilitySteps = ["Ask every engine", "Share of answers", "Sources AI trusts", "Fixes to make"] as const;
 
 // One made-up question for a made-up kitchen maker, and how each engine answered it.
 const answers: readonly { id: AiEngineId; place?: number }[] = [
@@ -65,7 +65,7 @@ export function VisibilityScreen({ className }: { className?: string }) {
   return (
     <ScreenFrame
       className={className}
-      title="AI visibility · sample business"
+      title="Visibility OS"
       description="A made-up kitchen maker in Pune tracks one buyer question across seven AI assistants. Three of the seven name the business. Brand A appears in 46 percent of answers and the business in 22 percent. The sources the answers cite most are a city directory, which lists the business, and a review site, a forum thread and a rival's buying guide, which do not. The fixes for the month are two published pages, one in review and one planned, each approved by the business first."
       bodyClassName="bg-paper"
     >

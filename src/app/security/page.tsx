@@ -10,7 +10,7 @@ export const metadata = pageMetadata({ title: doc.title, description: doc.descri
 export default function SecurityPage() {
   return (
     <main id="main">
-      <LegalPage doc={doc} after={<TrustStandards tone="tint" />} />
+      <LegalPage doc={doc} after={<TrustStandards />} />
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import type { Detail } from "@/content/types";
+import type { Cta, Detail, IconName } from "@/content/types";
 import { site } from "@/lib/site";
 
 // A Google Maps search for an address, opened in a new tab.
@@ -42,6 +42,7 @@ export const company = {
   url: site.url.origin,
   email: {
     general: "official@pixelkrafts.in",
+    founder: "shuja@pixelkrafts.in",
   },
   phone: {
     display: "+91 75799 66178",
@@ -80,9 +81,13 @@ export const company = {
 export const companyFacts = {
   name: { label: "Name", value: company.legalName },
   registration: { label: "Registration", value: `${company.msme.label}: ${company.msme.number}` },
-  office: { label: "Head office", value: company.offices[0].lines.join(", ") },
   hours: { label: "Hours", value: company.hours },
-  email: { label: "Email", value: company.email.general, href: `mailto:${company.email.general}` },
-  whatsapp: { label: "WhatsApp", value: company.phone.display, href: company.whatsapp },
-  phone: { label: "Phone", value: company.phone.display, href: `tel:${company.phone.tel}` },
 } as const satisfies Record<string, Detail>;
+
+// Every way to write or call, in the order the closing band, the footer and Contact list them.
+export const contactLinks = [
+  { icon: "mail", label: company.email.general, href: `mailto:${company.email.general}` },
+  { icon: "mail", label: company.email.founder, href: `mailto:${company.email.founder}` },
+  { icon: "call", label: company.phone.display, href: `tel:${company.phone.tel}` },
+  { icon: "whatsapp", label: "WhatsApp us", href: company.whatsapp },
+] as const satisfies readonly (Cta & { icon: IconName })[];

@@ -5,10 +5,10 @@ import { cx } from "@/lib/cx";
 import { appear, Pill, ScreenFrame, Tick, useSteps } from "./kit";
 
 const items = [
-  { name: "Atta, 5 kg", price: 265 },
-  { name: "Toor dal, 1 kg", price: 160 },
-  { name: "Milk, 1 litre", price: 66 },
-  { name: "Basmati rice, 1 kg", price: 140 },
+  { name: "Atta 5 kg", price: 265 },
+  { name: "Toor dal 1 kg", price: 160 },
+  { name: "Milk 1 litre", price: 66 },
+  { name: "Basmati 1 kg", price: 140 },
 ] as const;
 
 const inCart = 3;

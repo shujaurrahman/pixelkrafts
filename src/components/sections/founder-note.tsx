@@ -1,23 +1,20 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { cropClass, cropStyle } from "@/components/ui/photo-crop";
-import { Section, type Tone } from "@/components/ui/section";
+import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { founder, founderNote } from "@/content/team";
 import { cx } from "@/lib/cx";
-
-type FounderNoteProps = { tone?: Tone };
 
 /**
  * The founder's photo beside a short note in the founder's own words, signed
  * with the name, title and LinkedIn. On phones a small photo sits beside the
  * heading and the note runs full width under both, as a byline would.
  */
-export function FounderNote({ tone = "paper" }: FounderNoteProps) {
+export function FounderNote() {
   return (
-    <Section id="founder" tone={tone} aria-labelledby="founder-heading">
+    <Section id="founder" aria-labelledby="founder-heading">
       <Container>
         <Reveal className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div
@@ -36,12 +33,9 @@ export function FounderNote({ tone = "paper" }: FounderNoteProps) {
             </div>
           </div>
           <div className="min-w-0 max-sm:contents">
-            <div>
-              <Eyebrow className="mb-2 sm:mb-5">{founderNote.eyebrow}</Eyebrow>
-              <h2 id="founder-heading" className="text-display text-balance">
-                {founderNote.heading}
-              </h2>
-            </div>
+            <h2 id="founder-heading" className="text-display text-balance">
+              {founderNote.heading}
+            </h2>
             <div className="mt-6 space-y-4 max-sm:col-span-2 max-sm:mt-0 text-lede text-pretty text-copy">
               {founderNote.note.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>

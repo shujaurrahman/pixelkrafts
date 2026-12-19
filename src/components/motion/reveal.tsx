@@ -15,11 +15,11 @@ type RevealProps = {
    */
   stagger?: boolean | number;
   /**
-   * The element is a row that scrolls sideways below this breakpoint (see
-   * ui/snap-row.ts). While it does, it is a tab stop, so a keyboard can scroll
-   * cards that hold no link; on wider screens it is a plain grid and is skipped.
+   * The element is a row that scrolls sideways on phones (see ui/snap-row.ts).
+   * While it does, it is a tab stop, so a keyboard can scroll cards that hold
+   * no link; on wider screens it is a plain grid and is skipped.
    */
-  rail?: "sm" | "md";
+  rail?: boolean;
   className?: string;
   id?: string;
   role?: string;
@@ -28,8 +28,8 @@ type RevealProps = {
   children: ReactNode;
 };
 
-// The breakpoints a rail scrolls below: sm and md in globals.css.
-const railQueries = { sm: "(width < 37.5rem)", md: "(width < 47.5rem)" } as const;
+// A rail scrolls below the sm breakpoint in globals.css.
+const railQuery = "(width < 37.5rem)";
 
 // One observer for every Reveal on the page, rather than one each.
 const callbacks = new WeakMap<Element, () => void>();
@@ -63,7 +63,7 @@ function watch(element: Element, onShow: () => void) {
 export function Reveal({ as: Tag = "div", delay, stagger, rail, className, children, ...rest }: RevealProps) {
   const [shown, setShown] = useState(false);
   // "not all" never matches, so a Reveal that is no rail never becomes a tab stop.
-  const scrolls = useMediaQuery(rail ? railQueries[rail] : "not all");
+  const scrolls = useMediaQuery(rail ? railQuery : "not all");
 
   const observe = useCallback((element: HTMLElement | null) => {
     if (!element) return;

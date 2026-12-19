@@ -65,18 +65,14 @@ export function MobileNav() {
           <div className="mt-8">
             <p className="font-mono text-micro text-slate uppercase">{navigation.mobile.contact}</p>
             <ul className="mt-2 grid gap-1">
-              <li>
-                <SmartLink href={navigation.mobile.email.href} className="inline-flex min-h-11 items-center gap-2.5">
-                  <Icon name="mail" className="text-slate" />
-                  {navigation.mobile.email.label}
-                </SmartLink>
-              </li>
-              <li>
-                <SmartLink href={navigation.mobile.phone.href} className="inline-flex min-h-11 items-center gap-2.5">
-                  <Icon name="phone" className="text-slate" />
-                  {navigation.mobile.phone.label}
-                </SmartLink>
-              </li>
+              {navigation.mobile.links.map((link) => (
+                <li key={link.href}>
+                  <SmartLink href={link.href} className="inline-flex min-h-11 items-center gap-2.5">
+                    <Icon name={link.icon} className="text-slate" />
+                    {link.label}
+                  </SmartLink>
+                </li>
+              ))}
             </ul>
           </div>
         </nav>

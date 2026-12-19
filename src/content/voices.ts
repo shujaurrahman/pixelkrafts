@@ -14,10 +14,8 @@ export type Voice = {
 };
 
 export const voicesBand = {
-  eyebrow: "Client voices",
-  heading: "In our clients'",
-  accent: "own words.",
-  caseLabel: "Read the case",
+  heading: "What clients say",
+  caseLabel: "See the project",
 } as const;
 
 export const voices = [

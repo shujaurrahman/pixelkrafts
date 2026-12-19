@@ -9,7 +9,7 @@ import type { Href, IconName } from "@/content/types";
 import { cx } from "@/lib/cx";
 import styles from "./day-flow.module.css";
 
-export type FlowStep = {
+type FlowStep = {
   time: string;
   icon: IconName;
   title: string;

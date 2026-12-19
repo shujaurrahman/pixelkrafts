@@ -5,7 +5,7 @@ import type { IconName } from "@/content/types";
 import { cx } from "@/lib/cx";
 import { appear, Pill, ScreenFrame, StepBar, Tick, useSteps } from "./kit";
 
-export const consultingSteps = ["Your questions", "We review", "Options", "Your plan"] as const;
+const consultingSteps = ["Your questions", "We review", "Options", "Your plan"] as const;
 
 const questions: readonly { icon: IconName; text: string }[] = [
   { icon: "users", text: "Should we build our own CRM or buy one?" },
@@ -43,7 +43,7 @@ export function ConsultingScreen() {
 
   return (
     <ScreenFrame
-      title="Kestrel Freight · tech review"
+      title="Tech review"
       description="A made-up freight company brings three questions: build or buy a CRM, whether its app will hold up in a rush, and where AI would save time. We review its website, app, server and database and flag two problems. We compare three options and recommend connecting the tools it already has. The review ends in a written plan of what to do now, next and later."
       bodyClassName="bg-panel"
     >

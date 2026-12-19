@@ -4,10 +4,10 @@ import productsImage from "@/assets/nav/products.webp";
 import servicesImage from "@/assets/nav/services.webp";
 import solutionsImage from "@/assets/nav/solutions.webp";
 import workImage from "@/assets/nav/work.webp";
-import { company } from "@/content/site";
+import { company, contactLinks } from "@/content/site";
 import type { Cta, Href } from "@/content/types";
 
-export type NavItem = { label: string; href: Href; description?: string; badge?: string };
+type NavItem = { label: string; href: Href; description?: string; badge?: string };
 
 export type NavGroup = {
   heading: string;
@@ -21,7 +21,7 @@ export type NavGroup = {
 };
 
 /** The picture card on the left of a panel: what the menu is about, in one line. */
-export type NavFeature = {
+type NavFeature = {
   image: StaticImageData;
   alt: string;
   eyebrow: string;
@@ -69,8 +69,8 @@ const offerings = {
         },
         {
           label: "Does ChatGPT recommend you?",
-          // Typed routes do not cover an anchor on a dynamic page; the id is on the page's closing section.
-          href: "/services/ai-search-visibility#visibility-check" as Href,
+          // Typed routes do not cover an anchor on a dynamic page; the id is on the page's closing band.
+          href: "/services/ai-search-visibility#contact-band" as Href,
           description: "We ask AI tools what your buyers ask, and show who they name",
           badge: "Free",
         },
@@ -111,7 +111,7 @@ const products = {
   },
   groups: [
     {
-      heading: "Ready-made systems",
+      heading: "Systems we can build for you",
       rows: 4,
       items: [
         { label: "Visibility OS", href: "/products/ai-visibility", description: "AI visibility tracker for ChatGPT, Gemini, Claude and more", badge: "New" },
@@ -171,7 +171,7 @@ const work = {
     image: workImage,
     alt: "Line-drawn website, store and app frames laid out in perspective, with one lit in violet.",
     eyebrow: "Case studies",
-    title: "Real projects for real clients, each one written up.",
+    title: "Systems, stores, websites, apps and AI we have shipped.",
     href: "/work",
   },
   groups: [
@@ -189,12 +189,13 @@ const work = {
       all: { label: "View all work", href: "/work" },
     },
     {
-      heading: "By service",
+      heading: "By kind",
       items: [
-        { label: "AI agents", href: "/work?service=ai-agents", description: "WhatsApp, CRM and research agents" },
-        { label: "Websites & web apps", href: "/work?service=web-platforms", description: "Stores, brand sites and portals" },
-        { label: "Mobile apps", href: "/work?service=mobile-apps", description: "Android and iPhone apps" },
-        { label: "Custom software", href: "/work?service=custom-software", description: "ERPs, admin panels and CRMs" },
+        { label: "Business systems", href: "/work?kind=systems", description: "ERPs, CRMs and admin panels" },
+        { label: "Online stores", href: "/work?kind=stores", description: "Shops with payments and delivery" },
+        { label: "Websites", href: "/work?kind=websites", description: "Brand and company sites" },
+        { label: "Apps", href: "/work?kind=apps", description: "Android, iPhone and web apps" },
+        { label: "AI", href: "/work?kind=ai", description: "WhatsApp, CRM and research assistants" },
       ],
     },
   ],
@@ -214,7 +215,7 @@ const company_ = {
     {
       heading: "Company",
       items: [
-        { label: "About", href: "/about", description: "Who we are, our founder and the standards we build to" },
+        { label: "About", href: "/about", description: "Who we are and where we work" },
         { label: "How we work", href: "/process", description: "From first call to launch, step by step" },
         { label: "Offices", href: "/locations", description: "New Delhi and Saint John" },
       ],
@@ -244,7 +245,6 @@ export const navigation = {
     open: "Open menu",
     close: "Close menu",
     contact: "Talk to us",
-    email: { label: company.email.general, href: `mailto:${company.email.general}` },
-    phone: { label: company.phone.display, href: `tel:${company.phone.tel}` },
+    links: contactLinks,
   },
 } as const;

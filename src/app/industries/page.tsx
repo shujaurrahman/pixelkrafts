@@ -1,31 +1,29 @@
+import { IndustryTile } from "@/components/industry/industry-tile";
 import { Reveal } from "@/components/motion/reveal";
-import { IndustryCard } from "@/components/industry/industry-card";
-import { TeamCard } from "@/components/industry/team-card";
-import { NextSteps } from "@/components/sections/next-steps";
+import { ContactBand } from "@/components/sections/contact-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
+import { Icon } from "@/components/ui/icon";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { snapCardSm, snapRowSm } from "@/components/ui/snap-row";
-import { nextSteps } from "@/content/global";
+import { SmartLink } from "@/components/ui/smart-link";
 import { industries, industriesHub, industryHref, teams } from "@/content/industries";
-import { workPage } from "@/content/work";
-import { cx } from "@/lib/cx";
+import { offeringBySlug, offeringHref } from "@/content/offerings";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({ ...industriesHub.meta, path: "/industries" });
+const { meta, hero, industries: industriesHeading, teams: teamsHeading } = industriesHub;
 
-// Each card keeps the id its old Solutions anchor had, so /solutions#retail lands here on Retail.
+export const metadata = pageMetadata({ ...meta, path: "/industries" });
+
+// Tiles and teams keep the ids the old Solutions page had, so /solutions#retail still lands on Retail.
 const anchor = "scroll-mt-[calc(var(--header-h)+1.5rem)]";
 
 export default function IndustriesPage() {
-  const { hero, byIndustry, byTeam } = industriesHub;
   const list = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: industriesHub.meta.title,
+    name: meta.title,
     itemListElement: industries.map((industry, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -39,42 +37,48 @@ export default function IndustriesPage() {
       <JsonLd data={list} />
       <PageHero {...hero} />
 
-      <Section id={byIndustry.id} tone="tint" aria-labelledby={`${byIndustry.id}-heading`} className={anchor}>
+      <section aria-label={industriesHeading} className="pb-section">
         <Container>
-          <SectionHeader
-            id={`${byIndustry.id}-heading`}
-            eyebrow={byIndustry.eyebrow}
-            title={byIndustry.heading}
-            lede={byIndustry.lede}
-          />
-          {/* On phones the industries, and the teams below, each scroll sideways in one row of cards. */}
-          <Reveal as="ul" stagger={90} className={cx("grid gap-5 sm:grid-cols-2 lg:grid-cols-3", snapRowSm)}>
+          <Reveal as="ul" stagger={80} className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
             {industries.map((industry) => (
-              <li key={industry.slug} id={industry.slug} className={cx(anchor, snapCardSm)}>
-                <IndustryCard industry={industry} />
+              <li key={industry.slug} id={industry.slug} className={anchor}>
+                <IndustryTile industry={industry} as="h2" />
               </li>
             ))}
           </Reveal>
         </Container>
-      </Section>
+      </section>
 
-      <Section id={byTeam.id} aria-labelledby={`${byTeam.id}-heading`} className={anchor}>
+      <section id="teams" aria-labelledby="teams-heading" className="pb-section">
         <Container>
-          <SectionHeader id={`${byTeam.id}-heading`} eyebrow={byTeam.eyebrow} title={byTeam.heading} lede={byTeam.lede} />
-          <Reveal as="ul" stagger={90} className={cx("grid gap-5 lg:grid-cols-2", snapRowSm)}>
+          <SectionHeader id="teams-heading" title={teamsHeading} />
+          <ul className="border-b border-divider">
             {teams.map((team) => (
-              <li key={team.id} id={team.id} className={cx(anchor, snapCardSm)}>
-                <TeamCard
-                  team={team}
-                  cases={team.cases.flatMap((slug) => workPage.explorer.items.filter((card) => card.slug === slug))}
-                />
+              <li
+                key={team.id}
+                id={team.id}
+                className={`${anchor} grid gap-x-8 gap-y-2 border-t border-divider py-5 sm:py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-center`}
+              >
+                <h3 className="flex items-center gap-4 text-title sm:text-heading">
+                  <Icon name={team.icon} className="size-6 text-brand" />
+                  {team.label}
+                </h3>
+                <ul className="flex flex-wrap gap-x-8">
+                  {team.offerings.map(offeringBySlug).map((offering) => (
+                    <li key={offering.slug}>
+                      <SmartLink href={offeringHref(offering)} className="inline-flex min-h-hit items-center text-copy hover:text-brand">
+                        <span className="sweep">{offering.name}</span>
+                      </SmartLink>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
-          </Reveal>
+          </ul>
         </Container>
-      </Section>
+      </section>
 
-      <NextSteps {...nextSteps} />
+      <ContactBand />
     </main>
   );
 }

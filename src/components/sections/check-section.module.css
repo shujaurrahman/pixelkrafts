@@ -1,0 +1,18 @@
+/* Every line is ticked from the start, so the list reads without script or motion.
+   While its PlayGate runs, the ticks land one after another, once. */
+
+[data-play="running"] .tick,
+[data-play="paused"] .tick {
+  animation: tick 0.5s var(--ease-out) calc(0.25s + var(--i) * 0.22s) backwards;
+}
+
+@keyframes tick {
+  from {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+    scale: 0.8;
+  }
+  60% {
+    scale: 1.12;
+  }
+}

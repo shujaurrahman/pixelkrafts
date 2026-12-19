@@ -1,8 +1,6 @@
 import type { Route } from "next";
 import type { Block } from "@/content/blocks";
-import { ctas } from "@/content/global";
 import { company } from "@/content/site";
-import type { Band, Cta } from "@/content/types";
 
 type LegalDoc = {
   path: Route;
@@ -146,23 +144,11 @@ export const legal = {
   },
 } as const satisfies Record<string, LegalDoc>;
 
-export type LegalPage = {
-  home: Cta;
-  eyebrow: string;
-  // {date} takes each document's updatedLabel.
-  updatedTemplate: string;
-  questions: Band;
-};
-
+// The words every legal page shares. {date} takes each document's updatedLabel.
 export const legalPage = {
-  home: { label: "Home", href: "/" },
-  eyebrow: "Legal",
-  updatedTemplate: "Last updated {date}",
-  questions: {
-    tone: "quiet",
+  updated: "Last updated {date}",
+  contact: {
     heading: "Questions about our policies?",
-    lede: "Write to us and someone from our team will reply by email.",
-    cta: { label: `Email ${company.email.general}`, href: `mailto:${company.email.general}` },
-    secondaryLink: ctas.primary,
+    lede: `Write to ${company.email.general} and a person will reply.`,
   },
-} as const satisfies LegalPage;
+} as const;

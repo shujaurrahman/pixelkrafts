@@ -4,21 +4,13 @@ import { SmartLink } from "@/components/ui/smart-link";
 import { clientLogos } from "@/content/clients";
 import { cx } from "@/lib/cx";
 
-type ClientLogosProps = {
-  /** The line above the logos; defaults to the industries the logos cover. */
-  label?: string;
-  /** "dark" turns the black logos white, for ink bands. */
-  surface?: "light" | "dark";
-  className?: string;
-};
-
 /**
  * Client logos in one grey family, drifting past in a slow loop with faded
  * edges. Each logo in the first copy links to its case study. The second copy
  * only closes the loop, so it is hidden from screen readers. The loop pauses
  * on hover and focus, and with reduced motion the logos sit still in centred rows.
  */
-export function ClientLogos({ label = clientLogos.label, surface = "light", className }: ClientLogosProps) {
+export function ClientLogos({ className }: { className?: string }) {
   const row = (copy: boolean) => (
     <ul
       aria-hidden={copy || undefined}
@@ -39,7 +31,6 @@ export function ClientLogos({ label = clientLogos.label, surface = "light", clas
             className={cx(
               "h-[calc(var(--logo-h)*0.78)] w-auto max-w-none opacity-50 transition-opacity duration-(--duration-base) sm:h-(--logo-h)",
               "group-hover/logo:opacity-90 group-focus-within/logo:opacity-90",
-              surface === "dark" && "invert",
             )}
           />
         );
@@ -60,7 +51,7 @@ export function ClientLogos({ label = clientLogos.label, surface = "light", clas
 
   return (
     <div className={className}>
-      <p className="text-center font-mono text-eyebrow text-pretty text-muted uppercase">{label}</p>
+      <p className="text-center font-mono text-eyebrow text-pretty text-muted uppercase">{clientLogos.label}</p>
       <div className="mt-6 overflow-hidden py-1 mask-x-from-85% mask-x-to-100% motion-reduce:mask-none sm:mt-10">
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused] has-[:focus-visible]:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:justify-center [&>ul]:motion-reduce:flex-wrap [&>ul]:motion-reduce:justify-center [&>ul]:motion-reduce:gap-y-8 [&>ul]:motion-reduce:pe-0">
           {row(false)}

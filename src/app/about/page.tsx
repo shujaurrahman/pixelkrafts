@@ -1,67 +1,43 @@
-import { CompanyDetails } from "@/components/about/company-details";
-import { DisciplineList } from "@/components/about/discipline-list";
-import { FeatureList } from "@/components/about/feature-list";
-import { Locations } from "@/components/about/locations";
 import { ReachMap } from "@/components/about/reach-map";
+import { ContactBand } from "@/components/sections/contact-band";
 import { FounderNote } from "@/components/sections/founder-note";
-import { NextSteps } from "@/components/sections/next-steps";
 import { Offices } from "@/components/sections/offices";
 import { PageHero } from "@/components/sections/page-hero";
-import { StatBand } from "@/components/sections/stat-band";
-import { TrustStandards } from "@/components/sections/trust-standards";
+import { PictureTiles } from "@/components/sections/picture-tiles";
+import { ProofStrip } from "@/components/sections/proof-strip";
 import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { aboutPage } from "@/content/about";
 import { pageMetadata } from "@/lib/metadata";
 
-const { meta, hero, reach, numbers, principles, team, whereWeWork, offices, companyDetails, nextSteps } = aboutPage;
-
-export const metadata = pageMetadata({ title: meta.title, description: meta.description, path: "/about" });
+export const metadata = pageMetadata({ ...aboutPage.meta, path: "/about" });
 
 export default function AboutPage() {
+  const { hero, reach, principles, details } = aboutPage;
+
   return (
     <main id="main">
       <PageHero {...hero} media={<ReachMap {...reach} />} />
-
-      <StatBand items={numbers.items} heading={numbers.heading} />
-
-      <Section id="principles" tone="tint" aria-labelledby="principles-heading">
+      <ProofStrip />
+      <section id="principles" aria-labelledby="principles-heading" className="py-section">
         <Container>
-          <SectionHeader id="principles-heading" title={principles.heading} lede={principles.lede} />
-          <FeatureList items={principles.items} numbered />
+          <SectionHeader id="principles-heading" title={principles.heading} />
+          <PictureTiles items={principles.items} columns={4} />
         </Container>
-      </Section>
-
-      <TrustStandards />
-
-      <FounderNote tone="tint" />
-
-      <Section id="team" aria-labelledby="team-heading">
-        <Container>
-          <SectionHeader id="team-heading" title={team.heading} lede={team.lede} />
-          <DisciplineList items={team.items} />
-        </Container>
-      </Section>
-
-      {/* From 1080px the heading and the company card share the left column and the places sit beside them; stacked, the card comes last. */}
-      <Section id="where-we-work" tone="tint" aria-labelledby="where-we-work-heading">
-        <Container className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16">
-          <SectionHeader
-            id="where-we-work-heading"
-            title={whereWeWork.heading}
-            lede={whereWeWork.lede}
-            className="lg:col-start-1 lg:row-start-1"
-          />
-          <Locations items={whereWeWork.items} className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start" />
-          <div className="mt-8 sm:mt-12 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
-            <CompanyDetails heading={companyDetails.heading} items={companyDetails.items} />
-          </div>
-          <Offices {...offices} as="h3" className="mt-10 sm:mt-16 lg:col-span-2 lg:row-start-3" />
-        </Container>
-      </Section>
-
-      <NextSteps {...nextSteps} />
+      </section>
+      <FounderNote />
+      <Offices />
+      <Container className="pb-section">
+        <dl className="grid gap-x-8 gap-y-4 border-t border-divider pt-6 text-small md:grid-cols-3">
+          {details.map((item) => (
+            <div key={item.label}>
+              <dt className="text-muted">{item.label}</dt>
+              <dd className="mt-0.5">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+      <ContactBand />
     </main>
   );
 }

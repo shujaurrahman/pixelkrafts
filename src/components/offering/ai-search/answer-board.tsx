@@ -83,15 +83,14 @@ function Board({ demo, engines }: AnswerBoardProps) {
                     />
                   ) : null}
                 </span>
-                <span className="mt-3 block font-mono text-micro tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                <span className="mt-0.5 block text-caption font-medium sm:text-small">{title}</span>
+                <span className="mt-3 block text-caption font-medium sm:text-small">{title}</span>
               </button>
             </li>
           );
         })}
       </ol>
 
-      <AppWindow title={demo.title} caption={demo.caption}>
+      <AppWindow title={demo.title}>
         <p className="sr-only">{demo.description}</p>
         <div aria-hidden="true" className="p-4 sm:p-6">
           <div className="flex items-center gap-3 rounded-card border border-line bg-panel px-4 py-3">

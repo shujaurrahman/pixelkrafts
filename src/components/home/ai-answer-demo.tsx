@@ -8,12 +8,12 @@ import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 import styles from "./ai-search.module.css";
 
-type Step = { title: string; body: string };
-
 type AiAnswerDemoProps = {
-  steps: readonly Step[];
+  steps: readonly string[];
   meter: string;
   caption: string;
+  /** Beside the caption, on to the service itself. */
+  link: ReactNode;
 };
 
 // A made-up shop and made-up rivals; the stage is captioned as illustrative.
@@ -38,7 +38,7 @@ const share = Math.round((namedCount / answers.length) * 100);
 // How long each step holds before the next, in seconds.
 const holds = [3.4, 4.6, 4.6, 7] as const;
 
-// Where each wire meets its answer card, in the wires' 112 × 336 box: four cards
+// Where each wire meets its answer card, in the wires' 112 × 336 drawing: four cards
 // of 76.5 units with gaps of 10 between them.
 const wireEnds = [38.25, 124.75, 211.25, 297.75] as const;
 
@@ -59,7 +59,7 @@ export function AiAnswerDemo(props: AiAnswerDemoProps) {
   );
 }
 
-function Demo({ steps, meter, caption }: AiAnswerDemoProps) {
+function Demo({ steps, meter, caption, link }: AiAnswerDemoProps) {
   const play = usePlayState();
   const last = steps.length - 1;
   const [auto, setAuto] = useState(0);
@@ -71,10 +71,10 @@ function Demo({ steps, meter, caption }: AiAnswerDemoProps) {
   return (
     <>
       <ol className="grid grid-cols-4 gap-x-3 sm:gap-x-5 lg:gap-x-8">
-        {steps.map((item, index) => {
+        {steps.map((title, index) => {
           const on = index === step;
           return (
-            <li key={item.title} className="relative border-t border-divider">
+            <li key={title} className="relative border-t border-divider">
               <button
                 type="button"
                 aria-current={on ? "step" : undefined}
@@ -88,9 +88,8 @@ function Demo({ steps, meter, caption }: AiAnswerDemoProps) {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="font-display text-small leading-[1.25] font-medium sm:text-body lg:text-title">
-                  {item.title}
+                  {title}
                 </span>
-                <span className="text-small text-copy max-lg:sr-only">{item.body}</span>
               </button>
               {on && advancing ? (
                 <span
@@ -107,11 +106,8 @@ function Demo({ steps, meter, caption }: AiAnswerDemoProps) {
           );
         })}
       </ol>
-      <p aria-hidden="true" className="mt-4 min-h-[2.9em] text-small text-copy lg:hidden">
-        {steps[step]?.body}
-      </p>
 
-      <figure className="relative mt-6 lg:mt-12">
+      <figure className="relative mt-6 lg:mt-10">
         <div aria-hidden="true" className="brand-glow absolute inset-x-[12%] top-[18%] -bottom-[12%] -z-10" />
         <div
           data-step={step}
@@ -149,7 +145,10 @@ function Demo({ steps, meter, caption }: AiAnswerDemoProps) {
 
           <Meter step={step} label={meter} />
         </div>
-        <figcaption className="mt-4 font-mono text-micro text-muted">{caption}</figcaption>
+        <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-8">
+          <span className="font-mono text-micro text-muted">{caption}</span>
+          {link}
+        </figcaption>
       </figure>
     </>
   );
@@ -158,7 +157,7 @@ function Demo({ steps, meter, caption }: AiAnswerDemoProps) {
 /** The buyer's question, and what we found and did about it. */
 function Ask({ step }: { step: number }) {
   return (
-    <div className="flex lg:h-[21rem] lg:items-center">
+    <div className="flex lg:h-[23rem] lg:items-center">
       <div className="w-full rounded-card border border-divider bg-white/[0.04]">
         <div className="flex flex-col gap-3 p-4 sm:p-5">
           <p className="font-mono text-micro tracking-[0.08em] text-muted uppercase">A buyer asks</p>
@@ -253,7 +252,7 @@ function Layer({ on, label, children }: { on: boolean; label: string; children: 
 function Wires({ step }: { step: number }) {
   const travelling = step === 0 || step === 2;
   return (
-    <svg viewBox="0 0 112 336" preserveAspectRatio="none" className="hidden h-[21rem] w-full overflow-visible lg:block">
+    <svg viewBox="0 0 112 336" preserveAspectRatio="none" className="hidden h-[23rem] w-full overflow-visible lg:block">
       {answers.map((answer, index) => {
         const y = wireEnds[index];
         const d = `M4 168 C 64 168, 48 ${y}, 112 ${y}`;
@@ -273,7 +272,7 @@ function Wires({ step }: { step: number }) {
 /** Each assistant's answer: thinking, then the names it gives. */
 function Answers({ step }: { step: number }) {
   return (
-    <ul className="grid gap-2.5 sm:grid-cols-2 lg:flex lg:h-[21rem] lg:flex-col">
+    <ul className="grid gap-2.5 sm:grid-cols-2 lg:flex lg:h-[23rem] lg:flex-col">
       {answers.map((answer) => {
         const named = step === 3 && answer.after !== null;
         const state = step === 0 || step === 2 ? "thinking" : named ? "named" : "missing";

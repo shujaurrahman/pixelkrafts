@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 import { appear, Pill, ScreenFrame, Tick, useSteps } from "./kit";
 
-const stages = ["Quote", "Order", "GST invoice", "Paid"] as const;
+const stages = ["Quote", "Order", "Invoice", "Paid"] as const;
 const titles = ["Quote Q-1042", "Order SO-1042", "Invoice INV-1042", "Invoice INV-1042"] as const;
 
 const lines = [

@@ -1,34 +1,44 @@
 # PixelKrafts
 
-> PixelKrafts (PixelKrafts Software Solutions) is an AI-native software company in India, serving businesses in India, the UAE, Canada and the US. We build AI agents, ready-made AI products, websites, mobile apps and custom software, and we help businesses get named in AI answers (AEO and GEO). Small projects are handed over in as little as 7 days; larger systems ship in weekly releases.
+> PixelKrafts (PixelKrafts Software Solutions) is an AI-native software company in India, serving businesses in India, the UAE, Canada and the US. We design, build and run business systems, online stores, websites, mobile apps and AI agents, and we help businesses get named in AI answers (AEO and GEO). Small builds take about a week; bigger systems go live in parts, with a new release every week.
 
 PixelKrafts builds software and works on AI search visibility. We do not run advertising, social media or branding campaigns.
 
-## Products
+## Work
 
-Ready-made systems, set up with a new client's data, brand and rules. Most were first built for a real client; Voice OS and Visibility OS are new in 2026.
+Delivered projects, each with its own page: what the client needed, what we made and what changed.
 
-- [Visibility OS, AI visibility tracker](https://www.pixelkrafts.in/products/ai-visibility): shows how often ChatGPT, Gemini, Claude and other AI assistants name a business, and what to fix. Pairs with the AI search visibility service.
-- [Chat OS, WhatsApp orders and invoices](https://www.pixelkrafts.in/products/whatsapp-agent): WhatsApp connected to stock, price lists and billing. A dealer asks in the chat; it checks stock, sends a quote at their rate, books the order and raises the GST invoice. Unusual chats go to a person.
-- [Voice OS, AI phone receptionist](https://www.pixelkrafts.in/products/voice-agent): answers calls day and night in Hindi, English and other chosen languages, books visits, passes hard calls to a person and sends a note of every call.
-- [Lead OS, AI lead inbox](https://www.pixelkrafts.in/products/lead-desk): every enquiry from email, chat and calls in one list, typed in by AI.
-- [Business OS, quotes-to-invoices system](https://www.pixelkrafts.in/products/business-os): quotes, orders, stock, invoices and payments in one system the whole team uses.
-- [Commerce OS, online store platform](https://www.pixelkrafts.in/products/store-engine): an online store with payments, shipping, reminders and an admin the client runs.
-- [Team Brain, AI assistant for company records](https://www.pixelkrafts.in/products/team-assistant): ask a company's records a question in plain words and get an answer with its source.
-- [All products](https://www.pixelkrafts.in/products): compare them side by side.
+- [Material Matters](https://www.pixelkrafts.in/work/material-matters): one system for a furniture distributor's quotes, GST invoices, purchasing and online store.
+- [PowerTrack](https://www.pixelkrafts.in/work/powertrack): SAGA's own store for India, where shoppers build a pack and pay online.
+- [The Box Co](https://www.pixelkrafts.in/work/the-box-co): a Mumbai packaging factory's catalogue, open for orders online.
+- [abhiMgaao](https://www.pixelkrafts.in/work/abhimgaao): a grocery app for a neighbourhood store in Moradabad.
+- [WhatsApp assistant](https://www.pixelkrafts.in/work/whatsapp-assistant): sends product updates and answers customers in the same chat.
+- [Edificio Construction](https://www.pixelkrafts.in/work/edificio-construction): a design-build firm's finished work, one page per job.
+- [All work](https://www.pixelkrafts.in/work): business systems, online stores, websites, apps and AI.
 
-## Offerings
+## Services
 
-Built from scratch around how a client works.
-
-- [AI search visibility](https://www.pixelkrafts.in/services/ai-search-visibility): getting a business named when people ask ChatGPT, Gemini, Claude, Perplexity or Google AI. AEO (answer engine optimisation) and GEO (generative engine optimisation). We check which AI answers name the business, publish clear answers and facts AI tools can trust, and report every month. It starts with a free check of which AI tools name the business. No one can guarantee a place in AI answers, and we do not claim to.
+- [AI search visibility](https://www.pixelkrafts.in/services/ai-search-visibility): getting a business named when people ask ChatGPT, Gemini, Claude, Perplexity or Google AI. AEO (answer engine optimisation) and GEO (generative engine optimisation). It starts with a free check of which AI tools name the business. No one can guarantee a place in AI answers, and we do not claim to.
 - [AI agents & automation](https://www.pixelkrafts.in/services/ai-agents): AI helpers that do repeat work inside a company's tools, and ask a person before anything risky.
-- [Tech consulting](https://www.pixelkrafts.in/services/tech-consulting): clear advice before a business spends: architecture, AI, build or buy, cloud costs and security basics.
 - [Websites & web apps](https://www.pixelkrafts.in/services/web-platforms): fast websites, stores and portals that bring in customers and that the team can update.
-- [Mobile apps](https://www.pixelkrafts.in/services/mobile-apps): iPhone and Android apps from one codebase, tested on the client's own phone first.
-- [Custom software](https://www.pixelkrafts.in/services/custom-software): ERP, CRM, dashboards and integrations built around how the team already works.
+- [Mobile apps](https://www.pixelkrafts.in/services/mobile-apps): iPhone and Android apps, built once and tested on the client's own phone first.
+- [Custom software](https://www.pixelkrafts.in/services/custom-software): ERPs, CRMs, dashboards and integrations built around how the team already works.
+- [Tech consulting](https://www.pixelkrafts.in/services/tech-consulting): clear advice before a business spends.
 - [White-label development](https://www.pixelkrafts.in/white-label): for marketing and design agencies without developers. Any of the above, built under a partner's brand and NDA. We never contact the partner's client unless asked.
 - [Referrals for CAs and Tally partners](https://www.pixelkrafts.in/partners): Chartered Accountants, Tally partners and accountants introduce clients who still run sales on WhatsApp and paper. We build the software; the books stay in Tally and the accounting work stays with the partner. Referral terms are agreed in writing before the first introduction.
+
+## Products
+
+AI systems we can build for a business. Each one is a starting point, not an off-the-shelf package: we build it around the client's data, brand and rules.
+
+- [Chat OS, WhatsApp orders and invoices](https://www.pixelkrafts.in/products/whatsapp-agent): checks stock, sends quotes, books orders and raises GST invoices in the chat. Unusual chats go to a person.
+- [Business OS, quotes-to-invoices system](https://www.pixelkrafts.in/products/business-os): quotes, orders, stock, invoices and payments in one system the whole team uses.
+- [Commerce OS, online store platform](https://www.pixelkrafts.in/products/store-engine): an online store with payments, shipping and reminders, and an admin the client runs.
+- [Lead OS, AI lead inbox](https://www.pixelkrafts.in/products/lead-desk): every enquiry from email, chat and calls in one list, typed in by AI.
+- [Voice OS, AI phone receptionist](https://www.pixelkrafts.in/products/voice-agent): picks up every call day and night, books visits and sends a note of each one.
+- [Team Brain, AI assistant for company records](https://www.pixelkrafts.in/products/team-assistant): ask a company's records a question in plain words and get the answer with its source.
+- [Visibility OS, AI visibility tracker](https://www.pixelkrafts.in/products/ai-visibility): shows how often ChatGPT, Gemini and other AI tools name a business, and who they name instead.
+- [All products](https://www.pixelkrafts.in/products)
 
 ## Industries
 
@@ -38,33 +48,31 @@ Built from scratch around how a client works.
 - [Exports and trade](https://www.pixelkrafts.in/industries/exports)
 - [Education](https://www.pixelkrafts.in/industries/education)
 - [Healthcare and insurance](https://www.pixelkrafts.in/industries/healthcare)
-- [All industries and teams](https://www.pixelkrafts.in/industries): sales, customer support, operations and marketing teams too. Each shows the problem we hear most and what we would build first.
-
-## Standards
-
-Delivery is aligned with ISO/IEC 27001, SOC 2, ISO 9001 and ISO/IEC 42001 controls. These are not certifications held. See [Security](https://www.pixelkrafts.in/security#standards).
-
-## Offices
-
-- [New Delhi, India (head office)](https://www.pixelkrafts.in/locations/new-delhi): custom software, ERPs and AI agents for Delhi NCR and the rest of India. WeWork, 3rd Floor, Worldmark 6A, Aerocity, New Delhi 110037.
-- [Saint John, New Brunswick, Canada](https://www.pixelkrafts.in/locations/saint-john): websites, AI agents and custom software for Canadian businesses. 120 University Avenue, Saint John, NB E2K 1Z3.
-- [All offices](https://www.pixelkrafts.in/locations)
+- [All industries](https://www.pixelkrafts.in/industries)
 
 ## How a 7-day build runs
 
-- Day 0: brief, questions and a fixed quote within 48 hours.
-- Day 1: scope locked and kickoff; code and hosting set up in the client's accounts.
-- Days 2–5: build, with a preview link every evening.
-- Day 6: tests, AI checks on the client's own examples, security checks, then launch.
-- Day 7: handover of the code repository, the live app, docs, tests, credentials and a runbook, with a walkthrough call, a changelog and test results. Rights transfer to the client on full payment.
+- Day 0: the plan and a fixed price, in writing, within 48 hours.
+- Days 1–5: the build, with a link to try every evening.
+- Day 6: tested on real phones, then live.
+- Day 7: handover of the code, the live app, every login and the guides, with a call to walk the client's team through it. The rights are the client's on full payment.
 
-Larger systems ship in weekly releases. Each week runs the same cycle (plan, build, check, release, report) with the same named lead.
+Bigger systems go live in parts, with a new release every week.
 
-- [How we work](https://www.pixelkrafts.in/process): the week day by day, what the client provides, and the quality checks.
+- [How we work](https://www.pixelkrafts.in/process): the week day by day, the checks before launch and the handover.
 
 ## How AI is used
 
-Agents draft code, tests and docs, and run the checks. Engineers review every change, a lead engineer approves each release, and AI features are tested on the client's own examples. A person signs off anything that spends money, sends messages or cannot be undone.
+AI helps us write and test. A named person reads every change and signs off each check before launch, and AI features are tested on the client's own examples.
+
+## Standards
+
+We work along the lines of ISO/IEC 27001, SOC 2, ISO 9001 and ISO/IEC 42001. We do not hold certificates for them. See [Security](https://www.pixelkrafts.in/security).
+
+## Offices
+
+- [New Delhi, India (head office)](https://www.pixelkrafts.in/locations/new-delhi): WeWork, 3rd Floor, Worldmark 6A, Aerocity, New Delhi 110037.
+- [Saint John, New Brunswick, Canada](https://www.pixelkrafts.in/locations/saint-john): 120 University Avenue, Saint John, NB E2K 1Z3.
 
 ## Company facts
 
@@ -74,21 +82,19 @@ Agents draft code, tests and docs, and run the checks. Engineers review every ch
 - 30+ clients, including companies in India, the UAE, Canada and the US
 - Founder: Shuja Ur Rahman (Founder & CEO)
 - Registered MSME (Udyam): UDYAM-UP-60-0038284
-- Head office: WeWork, 3rd Floor, Worldmark 6A, Aerocity, New Delhi 110037, India
-- Office: 120 University Avenue, Saint John, NB E2K 1Z3, Canada
 
 ## Contact
 
 - [Start a project](https://www.pixelkrafts.in/contact)
 - [Book a call](https://cal.com/shujaurrahman)
 - Email: official@pixelkrafts.in
+- Email the founder: shuja@pixelkrafts.in
 - Phone and WhatsApp: +91 75799 66178
 - Hours: Monday to Saturday, 10:00–18:00 India time (UTC+5:30)
 
 ## Optional
 
-- [Full reference](https://www.pixelkrafts.in/llms-full.txt): every product, service, office FAQ, case study and article in one text file
-- [Work](https://www.pixelkrafts.in/work): delivered projects, each with a fact you can check
-- [About](https://www.pixelkrafts.in/about): the founder and how we work
+- [Full reference](https://www.pixelkrafts.in/llms-full.txt): every product, service, office FAQ, project and article in one text file
+- [About](https://www.pixelkrafts.in/about): who we are and the founder
 - [Insights](https://www.pixelkrafts.in/insights): articles from our team
 - [Terms](https://www.pixelkrafts.in/terms), [NDA policy](https://www.pixelkrafts.in/nda), [Security](https://www.pixelkrafts.in/security), [Privacy](https://www.pixelkrafts.in/privacy), [Refunds](https://www.pixelkrafts.in/refund)

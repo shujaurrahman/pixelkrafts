@@ -1,85 +1,57 @@
 import { Reveal } from "@/components/motion/reveal";
+import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
+import { SectionHeader } from "@/components/ui/section-header";
 import { SmartLink } from "@/components/ui/smart-link";
 import { labels } from "@/content/global";
-import type { Office } from "@/content/site";
+import { locationHref, locations, officesHeading } from "@/content/locations";
 import { cx } from "@/lib/cx";
 
-type OfficesProps = {
-  heading: string;
-  lede?: string;
-  items: readonly Office[];
-  /** The heading's level, so it fits the page's outline. */
-  as?: "h2" | "h3";
-  className?: string;
-};
-
 /**
- * Our offices as address cards, head office first: the city large, the street
- * address under it, and a link that opens the address in Google Maps.
+ * Both offices as large cards, the head office first and dark. The city opens its
+ * page; the line at the foot opens the address in Google Maps.
  */
-export function Offices({ heading, lede, items, as: Heading = "h2", className }: OfficesProps) {
+export function Offices() {
   return (
-    <div className={className}>
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-        <Heading className="text-title">{heading}</Heading>
-        {lede ? <p className="text-small text-pretty text-slate">{lede}</p> : null}
-      </div>
-      <Reveal as="ul" stagger={100} className="mt-6 grid gap-4 md:grid-cols-3">
-        {items.map((office, index) => {
-          const head = index === 0;
-          return (
+    <section id="offices" aria-labelledby="offices-heading" className="py-section">
+      <Container>
+        <SectionHeader id="offices-heading" title={officesHeading} />
+        <Reveal as="ul" stagger={100} className="grid gap-4 md:grid-cols-2 lg:gap-6">
+          {locations.map(({ slug, office }, index) => (
             <li
-              key={office.city}
+              key={slug}
               className={cx(
-                "lift relative flex flex-col overflow-hidden rounded-panel border p-5 sm:p-6",
-                head ? "border-ink bg-ink text-paper" : "border-line bg-paper",
+                "sweep-host relative isolate flex min-h-[20rem] flex-col overflow-hidden rounded-[12px] p-6 sm:min-h-[24rem] sm:p-10",
+                index === 0 ? "tone-ink" : "tone-tint",
               )}
             >
-              {head ? (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-brand-vivid/35 blur-3xl"
-                />
-              ) : null}
-              <p
-                className={cx(
-                  "relative flex items-center justify-between gap-3 font-mono text-micro uppercase",
-                  head ? "text-brand-bright" : "text-slate",
-                )}
-              >
-                <span className="flex items-center gap-2">
-                  <span aria-hidden="true" className="signal-dot" />
-                  {office.kind}
-                </span>
-                <span className={head ? "text-on-ink-muted" : undefined}>{office.country}</span>
+              <span aria-hidden="true" className="dot-grid absolute inset-0 -z-10 mask-[linear-gradient(200deg,#000,transparent_60%)]" />
+              <p className="text-small text-copy">
+                {office.kind}, {office.country}
               </p>
-              <p className="relative mt-5 font-display text-[1.75rem] sm:mt-8 leading-none tracking-tight">{office.city}</p>
-              <address className={cx("relative mt-3 flex-1 text-small not-italic sm:mt-4", head ? "text-on-ink-muted" : "text-copy")}>
-                {office.lines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </address>
-              <SmartLink
-                href={office.map}
-                className={cx(
-                  "group/map relative mt-3 inline-flex sm:mt-6 min-h-hit items-center gap-2 self-start text-small font-medium",
-                  head ? "text-paper hover:text-brand-bright" : "text-brand hover:underline",
-                )}
-              >
-                <Icon name="pin" className={head ? "text-brand-bright" : undefined} />
-                {labels.openInMaps}
-                <span className="sr-only">: {office.city}</span>
-                <span aria-hidden="true" className="transition-transform group-hover/map:translate-x-0.5 group-hover/map:-translate-y-0.5">
-                  ↗
-                </span>
-              </SmartLink>
+              <h3 className="mt-auto text-page">
+                <SmartLink href={locationHref(slug)} className="after:absolute after:inset-0 after:rounded-[12px]">
+                  <span className="sweep">{office.city}</span>
+                </SmartLink>
+              </h3>
+              <div className="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-1">
+                <address className="text-copy not-italic">
+                  {office.lines.slice(0, -1).map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+                <SmartLink href={office.map} className="relative inline-flex min-h-hit items-center gap-2 font-medium text-accent">
+                  <Icon name="pin" className="size-4" />
+                  {labels.openInMaps}
+                  <span className="sr-only">: {office.city}</span>
+                </SmartLink>
+              </div>
             </li>
-          );
-        })}
-      </Reveal>
-    </div>
+          ))}
+        </Reveal>
+      </Container>
+    </section>
   );
 }

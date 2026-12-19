@@ -1,49 +1,33 @@
-import type { WorkCase } from "../case-page";
+import type { WorkCase } from "../types";
 
-// A private admin panel with no public address: the page is text only.
 export const butterswipe = {
   slug: "butterswipe",
-  featured: false,
-  meta: {
-    title: "Butterswipe: admin panel for an SEO SaaS",
-    description:
-      "The admin panel of Butterswipe, an SEO-audit SaaS: orders, finance, analytics and users, built by a four-developer Next.js team through pull requests.",
-  },
-  title: "Butterswipe: one admin panel for an SEO-audit SaaS's orders, finance and users",
-  client: "Butterswipe",
-  clientNote: "SEO-audit software as a service",
-  industry: "Software as a service",
-  location: "Not disclosed",
-  services: ["Custom software"],
-  platform: "Admin panel for a web app",
-  stack: ["Next.js"],
+  name: "Butterswipe",
+  type: "Admin system",
+  line: "One admin panel for orders, money and users.",
+  client: "Butterswipe, SEO software",
   year: "2025",
-  status: "in-production",
-  statusNote: "Private admin panel, with no public link.",
-  summary:
-    "Butterswipe is an SEO-audit SaaS. Our founder built its admin panel, for orders, finance, analytics and users, as one of four developers on a Next.js team, shipping every change through pull requests.",
-  problem: "How does the team behind an SEO-audit SaaS see its orders, money, usage and users in one place?",
-  approach: [
-    {
-      label: "Build",
-      title: "Four areas, one panel",
-      body: "Orders, finance, analytics and users, each an area of the admin panel, in Next.js.",
-      signOff: "Each change goes through a pull request",
-    },
-    {
-      label: "Team",
-      title: "One of four developers",
-      body: "Built inside a four-developer Next.js team, working through pull requests.",
-      signOff: "The team merges each pull request",
-    },
-  ],
-  whatWeBuilt: [
-    { icon: "chart", title: "Admin panel", body: "Admin panel for orders, finance, analytics and users" },
-    { icon: "users", title: "Team build", body: "Built in Next.js, as one of a four-developer team" },
-    { icon: "code", title: "Reviewed changes", body: "Every change shipped through a pull request" },
-  ],
-  outcomes: [],
-  card: { fact: "Orders, finance, analytics and users in one admin panel", image: null },
-  media: { cover: null, gallery: [] },
-  attribution: "Admin panel built by our founder Shuja Ur Rahman, one of four developers on the Next.js team.",
+  kinds: ["systems"],
+  services: ["custom-software"],
+  industries: [],
+  status: "A private system.",
+  tint: "#f2e8c4",
+  look: {
+    frame: "drawn",
+    address: "Butterswipe admin",
+    alt: "An example admin panel: orders, finance, analytics and users on one screen.",
+    screen: "admin",
+  },
+  need: "A software company was running orders, money and users from separate places.",
+  made: "One admin panel that holds all of it, built with their own developers.",
+  result: "The team opens one screen to run the day.",
+  figures: [],
+  inside: ["Orders", "Finance", "Analytics", "Users"],
+  shots: [],
+  stack: ["Next.js"],
+  credit: "Admin panel built by our founder Shuja Ur Rahman, one of four developers on the Next.js team.",
+  meta: {
+    title: "Butterswipe: one admin panel",
+    description: "An admin panel for an SEO software company: orders, finance, analytics and users on one screen.",
+  },
 } as const satisfies WorkCase;

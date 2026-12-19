@@ -33,7 +33,7 @@ export function WhatsappScreen() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-small font-medium">Brightline Lighting</p>
-          <p className="text-micro text-slate">AI agent · replies in seconds</p>
+          <p className="text-micro text-slate">Replies in seconds</p>
         </div>
         <Pill tone="ok">Online</Pill>
       </div>

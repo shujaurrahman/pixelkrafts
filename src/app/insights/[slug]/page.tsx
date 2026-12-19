@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArticleFacts } from "@/components/insights/article-facts";
-import { MoreInsights } from "@/components/insights/more-insights";
+import { InsightList } from "@/components/insights/insight-list";
+import { PublishedDate } from "@/components/insights/published-date";
 import { readingTime } from "@/components/insights/reading-time";
 import { LegalProse } from "@/components/legal/legal-prose";
-import { NextSteps } from "@/components/sections/next-steps";
+import { ContactBand } from "@/components/sections/contact-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Section } from "@/components/ui/section";
+import { SectionHeader } from "@/components/ui/section-header";
+import { TextLink } from "@/components/ui/text-link";
 import { organizationRef, siteMeta } from "@/content/global";
 import { insights, insightsPage } from "@/content/insights";
 import { company } from "@/content/site";
@@ -41,26 +45,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function InsightPage({ params }: Props) {
   const post = await findInsight(params);
-  const { hero, posts, article, nextSteps } = insightsPage;
+  const { hero, more } = insightsPage;
   const path = `/insights/${post.slug}` as const;
-  // A cover the copy deck rates weak stays off the article; the title leads instead.
-  const cover = post.typographicCover ? null : post.cover;
+  const { cover } = post;
 
   return (
     <main id="main">
-      <PageHero
-        breadcrumb={[...hero.breadcrumb, { label: post.title, href: path }]}
-        eyebrow={article.eyebrow}
-        heading={post.title}
-        eyebrowDetail={post.categories[0]}
-        lede={post.excerpt}
-      >
-        <ArticleFacts
-          labels={article.facts}
-          author={post.author}
-          published={post.published}
-          readingTime={readingTime(posts.readingTimeTemplate, post.readMinutes)}
-        />
+      <PageHero breadcrumb={[{ label: hero.heading, href: "/insights" }, { label: post.title, href: path }]} heading={post.title} lede={post.excerpt}>
+        <p className="text-small text-muted tabular-nums">
+          {post.author}
+          <span aria-hidden="true"> · </span>
+          <PublishedDate published={post.published} />
+          <span aria-hidden="true"> · </span>
+          {readingTime(insightsPage.readingTime, post.readMinutes)}
+        </p>
       </PageHero>
       <LegalProse
         blocks={post.blocks}
@@ -79,13 +77,13 @@ export default async function InsightPage({ params }: Props) {
           ) : null
         }
       />
-      <MoreInsights
-        heading={article.more.heading}
-        link={article.more.link}
-        posts={insights.filter((other) => other.slug !== post.slug)}
-        readingTimeTemplate={posts.readingTimeTemplate}
-      />
-      <NextSteps {...nextSteps} />
+      <Section id="more" divider aria-labelledby="more-heading">
+        <Container>
+          <SectionHeader id="more-heading" title={more.heading} action={<TextLink href={more.link.href}>{more.link.label}</TextLink>} />
+          <InsightList posts={insights.filter((other) => other.slug !== post.slug).slice(0, 3)} as="h3" />
+        </Container>
+      </Section>
+      <ContactBand />
       <JsonLd
         data={{
           "@context": "https://schema.org",

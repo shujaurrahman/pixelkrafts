@@ -1,0 +1,226 @@
+/*
+ * The stage a project stands on: the client's own colour, with the real site in a
+ * browser window running off the foot and the same site on a phone over its corner.
+ * Sizes are shares of the stage, so one set of rules fits a small tile and a full-width
+ * band. Tall captures travel up as the page scrolls, the phone a little faster, as if
+ * someone were scrolling the site itself.
+ */
+.stage {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: var(--stage-tint);
+  container-type: inline-size;
+  view-timeline-name: --stage;
+}
+
+.browser {
+  position: absolute;
+  inset: 11% auto -1px 7%;
+  display: flex;
+  flex-direction: column;
+  width: 74%;
+  overflow: clip;
+  border-radius: clamp(5px, 1.3cqw, 12px) clamp(5px, 1.3cqw, 12px) 0 0;
+  background: var(--color-paper);
+  box-shadow:
+    0 0 0 1px rgb(31 32 34 / 0.07),
+    0 40px 70px -36px rgb(20 18 30 / 0.5);
+  transition: translate var(--duration-slow) var(--ease-out);
+}
+
+/* A browser with no phone beside it takes the middle. */
+.browser:only-child {
+  left: 9%;
+  width: 82%;
+}
+
+/* A short capture keeps its own shape instead of running off the foot. */
+.whole {
+  inset-block: 50% auto;
+  border-radius: clamp(5px, 1.3cqw, 12px);
+  translate: 0 -54%;
+}
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  height: 2.5em;
+  padding-inline: 1em;
+  border-bottom: 1px solid var(--color-line-soft);
+  color: var(--color-slate);
+  font-size: clamp(7.5px, 1.5cqw, 12.5px);
+}
+
+.bar i {
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 9999px;
+  background: var(--color-line-strong);
+}
+
+.bar span {
+  overflow: hidden;
+  margin-inline: auto;
+  padding-right: 2.7em;
+  font-family: var(--font-sans);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The screen is a size container, so a capture can stop travelling at its own end. */
+.screen {
+  position: relative;
+  flex: 1;
+  overflow: clip;
+  container-type: size;
+  background: var(--color-panel);
+}
+
+.whole .screen {
+  flex: none;
+  aspect-ratio: 16 / 10;
+}
+
+.phone {
+  position: absolute;
+  right: 5.5%;
+  bottom: -3%;
+  width: 21%;
+  aspect-ratio: 9 / 19;
+  padding: 0.75cqw;
+  border-radius: 3cqw;
+  background: #17161a;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 34px 50px -24px rgb(20 18 30 / 0.65);
+  transition: translate var(--duration-slow) var(--ease-out);
+}
+
+.phone .screen {
+  height: 100%;
+  border-radius: 2.35cqw;
+}
+
+/* Two phones, one a step higher, both running off the foot. */
+.pair .phone {
+  right: auto;
+  bottom: auto;
+  top: 10%;
+  left: 19%;
+  width: 29%;
+  padding: 1cqw;
+  border-radius: 4.4cqw;
+}
+
+.pair .phone + .phone {
+  top: 20%;
+  left: 52%;
+}
+
+.pair .phone .screen {
+  border-radius: 3.5cqw;
+}
+
+.capture {
+  width: 100%;
+  height: auto;
+}
+
+/* One picture: shown whole on a tile, and filling the wide stage. */
+.picture {
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* The wide stage, for the project that leads a row of its own. */
+@media (width >= 47.5rem) {
+  .wide {
+    aspect-ratio: 21 / 10;
+  }
+
+  .wide .picture {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .wide .browser {
+    inset: 10% auto -1px 6%;
+    width: 68%;
+  }
+
+  .wide .browser:only-child {
+    left: 14%;
+    width: 72%;
+  }
+
+  .wide .bar {
+    font-size: clamp(9px, 1.05cqw, 13px);
+  }
+
+  .wide .whole {
+    inset-block: 50% auto;
+    width: 62%;
+    translate: 0 -50%;
+  }
+
+  .wide .phone {
+    right: 7%;
+    bottom: -9%;
+    width: 17%;
+    padding: 0.6cqw;
+    border-radius: 2.4cqw;
+  }
+
+  .wide .phone .screen {
+    border-radius: 1.9cqw;
+  }
+
+  .wide.pair .phone {
+    top: 9%;
+    bottom: auto;
+    left: 29%;
+    width: 19%;
+  }
+
+  .wide.pair .phone + .phone {
+    top: 19%;
+    left: 52%;
+  }
+}
+
+/* Under the pointer the screens rise a little towards it. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(.group):hover .browser:not(.whole) {
+    translate: 0 -1.2%;
+  }
+
+  :global(.group):hover .phone {
+    translate: 0 -3%;
+  }
+}
+
+/* A capture travels up by less than half its height, and never past its last line. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .capture {
+      animation: travel linear both;
+      animation-timeline: --stage;
+      animation-range: cover 22% cover 92%;
+      --travel: -42%;
+    }
+
+    .phone .capture {
+      --travel: -55%;
+    }
+  }
+}
+
+@keyframes travel {
+  to {
+    transform: translateY(min(0px, max(var(--travel), 100cqh - 100%)));
+  }
+}

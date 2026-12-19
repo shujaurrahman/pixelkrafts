@@ -1,46 +1,49 @@
 import { ButtonLink } from "@/components/ui/button-link";
-import { InlineLink } from "@/components/ui/inline-link";
+import { Icon } from "@/components/ui/icon";
+import { SmartLink } from "@/components/ui/smart-link";
 import { contactPage } from "@/content/contact";
-import { cx } from "@/lib/cx";
-import { VariantSlot } from "./variant-slot";
+import { contactLinks } from "@/content/site";
 
-const { direct, hero } = contactPage;
+const { direct, next } = contactPage;
 
-type ContactDirectProps = { className?: string };
-
-/** Every other way to reach the team, with the MSME registration underneath. */
-export function ContactDirect({ className }: ContactDirectProps) {
+/** Beside the form: every address and number, a call to book, and what happens once the brief is sent. */
+export function ContactDirect() {
   return (
-    <section id="direct" aria-labelledby="direct-title" className={className}>
-      <h2 id="direct-title" className="text-title">
-        {direct.heading}
-      </h2>
-      <VariantSlot
-        param={hero.variants["white-label"].param}
-        base={null}
-        variant={<p className="mt-3 text-small text-pretty text-slate">{direct.variants["white-label"].note}</p>}
-      />
-      <dl className="mt-5 border-b border-line">
-        {direct.items.map((item) => (
-          <div key={item.label} className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-4 border-t border-line">
-            <dt className="font-mono text-micro text-slate uppercase">{item.label}</dt>
-            <dd className={cx("text-small", !("href" in item) && "py-3")}>
-              {"href" in item ? (
-                <InlineLink href={item.href} className="tabular-nums">
-                  <span className="sr-only">{item.label} </span>
-                  {item.value}
-                </InlineLink>
-              ) : (
-                item.value
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <ButtonLink href={direct.cta.href} variant="secondary" className="mt-6 w-full sm:w-auto">
-        {direct.cta.label}
-      </ButtonLink>
-      <p className="mt-5 text-caption text-slate">{direct.registration}</p>
-    </section>
+    <aside className="grid content-start gap-10 lg:gap-14">
+      <section aria-labelledby="direct-title" className="tone-ink rounded-[12px] p-6 sm:p-8">
+        <h2 id="direct-title" className="text-title">
+          {direct.heading}
+        </h2>
+        <ul className="mt-4 sm:mt-6">
+          {contactLinks.map((link) => (
+            <li key={link.href} className="border-b border-divider">
+              <SmartLink href={link.href} className="flex min-h-14 items-center gap-3.5 text-paper">
+                <Icon name={link.icon} className="size-5 text-brand-bright" />
+                <span className="sweep tabular-nums">{link.label}</span>
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
+        <ButtonLink href={direct.cta.href} className="mt-6 w-full">
+          {direct.cta.label}
+        </ButtonLink>
+        <p className="mt-4 text-small text-copy">{direct.hours}</p>
+      </section>
+
+      <section aria-labelledby="next-title">
+        <h2 id="next-title" className="text-title">
+          {next.heading}
+        </h2>
+        <ol className="mt-5 border-s border-line-strong">
+          {next.items.map((item) => (
+            <li key={item.title} className="relative ps-6 pb-6 last:pb-0">
+              <span aria-hidden="true" className="absolute top-1.5 -left-[5px] size-[9px] rounded-full bg-brand" />
+              <p className="text-small text-muted">{item.when}</p>
+              <p className="font-medium text-ink">{item.title}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </aside>
   );
 }

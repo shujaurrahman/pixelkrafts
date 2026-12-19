@@ -1,10 +1,7 @@
 import type { StaticImageData } from "next/image";
-import aiJobsCover from "@/assets/insights/is-ai-replacing-it-jobs-in-india-the-truth-behind-2026-layoffs.webp";
 import marketResearchCover from "@/assets/insights/market-research-for-ecommerce-business-turn-data-into-revenue.webp";
-import websitesCover from "@/assets/insights/why-most-business-websites-fail-in-india-and-how-to-fix-it-in-2026.webp";
 import type { Block } from "@/content/blocks";
-import { nextSteps } from "@/content/global";
-import type { Cta, Hero, NextSteps, PageMeta } from "@/content/types";
+import type { Cta, Hero, PageMeta } from "@/content/types";
 
 type Insight = {
   slug: string;
@@ -18,14 +15,8 @@ type Insight = {
   published: string;
   // The body's word count at 200 words a minute, rounded up.
   readMinutes: number;
-  // The legacy artwork, shown only at the top of the article, or null for a
-  // post written without any. Cards draw a brand cover from the topic and
-  // coverTone instead.
+  // Artwork at the top of the article, where there is any.
   cover: { image: StaticImageData; alt: string } | null;
-  coverTone: "ink" | "tint";
-  // True when the copy deck rates the artwork weak: the article shows none,
-  // and the file stays for a swap.
-  typographicCover: boolean;
   blocks: readonly Block[];
 };
 
@@ -47,8 +38,6 @@ export const insights = [
     published: "2026-11-30T04:30:00.000Z",
     readMinutes: 5,
     cover: null,
-    coverTone: "ink",
-    typographicCover: false,
     blocks: [
       { type: "heading", level: 2, text: "The problem: orders get lost in chats" },
       { type: "paragraph", spans: ["If you run a distribution business, most of your orders probably arrive on WhatsApp. A shop owner sends a photo of a handwritten list. A salesman forwards an order from the market. A regular buyer types “same as last week, plus 10 cartons”."] },
@@ -147,8 +136,6 @@ export const insights = [
     published: "2026-11-29T04:30:00.000Z",
     readMinutes: 4,
     cover: null,
-    coverTone: "tint",
-    typographicCover: false,
     blocks: [
       { type: "heading", level: 2, text: "Why this matters" },
       { type: "paragraph", spans: ["More people now ask an AI tool what to buy and who to hire. They type a question into ChatGPT, Gemini or Perplexity and read one answer. That answer often names a few businesses. If yours is not one of them, the buyer may never reach your website."] },
@@ -227,7 +214,7 @@ export const insights = [
     slug: "white-label-development-for-small-agencies-how-it-works",
     title: "White-label development for small agencies: how it works",
     meta: {
-      title: "White-label development for agencies",
+      title: "How white-label development works",
       description:
         "How white-label development works for small marketing and design agencies: the scope, the NDA, your branding, the handover and setting your own margin.",
     },
@@ -238,8 +225,6 @@ export const insights = [
     published: "2026-11-28T04:30:00.000Z",
     readMinutes: 4,
     cover: null,
-    coverTone: "ink",
-    typographicCover: false,
     blocks: [
       { type: "heading", level: 2, text: "The problem: clients ask for things you cannot build" },
       { type: "paragraph", spans: ["Small marketing and design agencies hear the same requests again and again. A client loves the brand work and asks for a website with online booking. Another wants a mobile app, or an AI assistant on WhatsApp."] },
@@ -329,12 +314,7 @@ export const insights = [
     categories: ["Web Development"],
     published: "2026-04-18T08:09:00.000Z",
     readMinutes: 4,
-    cover: {
-      image: websitesCover,
-      alt: "Illustration of a man in a neon-lit office comparing two monitors: a cluttered red and green website on one and a clean, minimal website on the other.",
-    },
-    coverTone: "ink",
-    typographicCover: true,
+    cover: null,
     blocks: [
       { type: "heading", level: 2, text: "Introduction: The Website Illusion" },
       { type: "paragraph", spans: ["Most business owners believe that once their website is live, customers will automatically start coming in."] },
@@ -437,12 +417,7 @@ export const insights = [
     categories: ["AI & Automation"],
     published: "2026-04-17T18:51:00.000Z",
     readMinutes: 3,
-    cover: {
-      image: aiJobsCover,
-      alt: 'Illustration titled "AI vs IT Jobs: What\'s Changing in 2026?" showing a man in a suit and a humanoid robot facing each other across laptops, with a PixelKrafts wordmark in the corner.',
-    },
-    coverTone: "tint",
-    typographicCover: true,
+    cover: null,
     blocks: [
       { type: "heading", level: 2, text: "Introduction: The Ghost in the Machine" },
       { type: "paragraph", spans: ["For decades, the Indian IT sector worked on a predictable model—write code, log hours, and bill clients."] },
@@ -677,8 +652,6 @@ export const insights = [
       image: marketResearchCover,
       alt: 'Lavender graphic titled "Market Research for eCommerce Business: Turn Data into Revenue" with a laptop dashboard, bar charts and a donut chart.',
     },
-    coverTone: "ink",
-    typographicCover: false,
     blocks: [
       { type: "paragraph", spans: ["Not every eCommerce business succeeds. The biggest reason? A lack of proper market research."] },
       { type: "paragraph", spans: ["Many entrepreneurs focus heavily on website design, product sourcing, and advertising without truly understanding their target audience, customer behavior, or market trends."] },
@@ -711,13 +684,8 @@ type InsightsPage = {
   meta: PageMeta;
   hero: Hero;
   // {minutes} takes each post's readMinutes.
-  posts: { heading: string; readingTimeTemplate: string };
-  article: {
-    eyebrow: string;
-    facts: { author: string; published: string; readingTime: string };
-    more: { heading: string; link: Cta };
-  };
-  nextSteps: NextSteps;
+  readingTime: string;
+  more: { heading: string; link: Cta };
 };
 
 export const insightsPage = {
@@ -727,20 +695,9 @@ export const insightsPage = {
       "Short articles from the PixelKrafts team on AI, business websites and the software behind them, written for companies in India and abroad.",
   },
   hero: {
-    breadcrumb: [
-      { label: "Home", href: "/" },
-      { label: "Insights", href: "/insights" },
-    ],
-    eyebrow: "Insights",
-    heading: "Articles from our team,",
-    accent: "on AI, websites and software.",
-    lede: "Short, plain reads from the PixelKrafts team for businesses in India and abroad.",
+    heading: "Insights",
+    lede: "Short, plain reads on AI, websites and software.",
   },
-  posts: { heading: "All articles", readingTimeTemplate: "{minutes} min read" },
-  article: {
-    eyebrow: "Article",
-    facts: { author: "Written by", published: "Published", readingTime: "Reading time" },
-    more: { heading: "More articles", link: { label: "All articles", href: "/insights" } },
-  },
-  nextSteps,
+  readingTime: "{minutes} min read",
+  more: { heading: "More articles", link: { label: "All articles", href: "/insights" } },
 } as const satisfies InsightsPage;

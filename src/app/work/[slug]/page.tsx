@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseStudyView } from "@/components/work/case-study-view";
+import { CaseView } from "@/components/work/case-view";
 import { cases } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CasePage({ params }: Props) {
-  const study = await findCase(params);
+  const item = await findCase(params);
   return (
     <main id="main">
-      <CaseStudyView study={study} />
+      <CaseView item={item} />
     </main>
   );
 }

@@ -639,12 +639,6 @@
   }
 }
 
-/* Pages that end on their own call to action (home, the next-steps band, the
-   AI search check, a product's closing) don't repeat it in the footer. */
-body:has(#home-cta, #next-steps, #visibility-check, #start-heading) [data-footer-cta] {
-  display: none;
-}
-
 /* The logo's small moment: hover or focus its link and the spark turns a
    quarter while the underscore blinks like a prompt waiting for input. */
 .logo-spark {

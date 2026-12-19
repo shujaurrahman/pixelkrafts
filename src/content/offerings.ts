@@ -14,18 +14,8 @@ export function offeringHref(offering: Pick<Offering, "kind" | "slug">): Href {
   return (offering.kind === "product" ? `/products/${offering.slug}` : `/services/${offering.slug}`) as Href;
 }
 
-// Shared labels on every product and service page.
+// Words every product and service page shares.
 export const offeringLabels = {
-  product: "Product",
-  service: "Service",
-  learnMore: "Learn more",
-  numbers: { eyebrow: "In real projects", selfReported: "Self-reported" },
-  problem: "The problem",
-  plain: "The solution",
-  ships: "What is inside",
-  steps: "How it works",
-  worksWith: "Works with",
-  proof: { eyebrow: "Proof", heading: "Built and running for real clients", link: { label: "See all work", href: "/work" } },
-  faq: "Questions people ask",
-  related: { eyebrow: "Keep exploring", heading: "Goes well with" },
+  more: "See how",
+  inside: { product: "What it can do", service: "What you get" },
 } as const;

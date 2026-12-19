@@ -1,24 +1,23 @@
-import { EngagementModels } from "@/components/sections/engagement-models";
-import { NextSteps } from "@/components/sections/next-steps";
+import { CheckSection } from "@/components/sections/check-section";
+import { ContactBand } from "@/components/sections/contact-band";
 import { PageHero } from "@/components/sections/page-hero";
-import { StatBand } from "@/components/sections/stat-band";
+import { PictureTiles } from "@/components/sections/picture-tiles";
+import { Stats } from "@/components/sections/stats";
+import { WorkBand } from "@/components/sections/work-band";
+import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
-import { CaseShape } from "@/components/white-label/case-shape";
-import { IndustryList } from "@/components/white-label/industry-list";
-import { PhaseList } from "@/components/white-label/phase-list";
-import { RuleGrid } from "@/components/white-label/rule-grid";
-import { ScenarioCards } from "@/components/white-label/scenario-cards";
-import { WhoDoesWhat } from "@/components/white-label/who-does-what";
-import { organizationRef } from "@/content/global";
+import { SectionHeader } from "@/components/ui/section-header";
+import { PartnerChain } from "@/components/white-label/partner-chain";
+import { ctas, organizationRef } from "@/content/global";
 import { company } from "@/content/site";
 import { whiteLabelPage } from "@/content/white-label";
+import { casesBySlug } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
 
 const path = "/white-label";
 
 export const metadata = pageMetadata({ ...whiteLabelPage.meta, path });
 
-// Built from the page's own copy and the company facts; nothing else.
 const service = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -29,21 +28,24 @@ const service = {
 };
 
 export default function WhiteLabelPage() {
-  const { hero, split, terms, scenarios, industries, rules, phases, pattern, options, nextSteps } =
-    whiteLabelPage;
+  const { hero, chain, terms, steps, rules, work, contact } = whiteLabelPage;
 
   return (
     <main id="main">
       <JsonLd data={service} />
-      <PageHero {...hero} media={<WhoDoesWhat {...split} />} />
-      <StatBand id="terms" heading={terms.heading} items={terms.items} />
-      <ScenarioCards {...scenarios} />
-      <IndustryList {...industries} />
-      <RuleGrid {...rules} />
-      <PhaseList {...phases} />
-      <CaseShape {...pattern} />
-      <EngagementModels id="options" {...options} />
-      <NextSteps {...nextSteps} />
+      <PageHero {...hero} media={<PartnerChain {...chain} />} />
+      <Container className="pt-section-tight">
+        <Stats items={terms} />
+      </Container>
+      <section id="how" aria-labelledby="how-heading" className="py-section">
+        <Container>
+          <SectionHeader id="how-heading" title={steps.heading} />
+          <PictureTiles items={steps.items} columns={4} ordered />
+        </Container>
+      </section>
+      <CheckSection id="rules" tone="ink" {...rules} />
+      <WorkBand heading={work.heading} items={casesBySlug(work.slugs)} />
+      <ContactBand {...contact} cta={ctas.whiteLabel} />
     </main>
   );
 }

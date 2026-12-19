@@ -23,21 +23,6 @@ export const wordmark = {
   square: { x: 571.9, y: 0.0, size: 141.7 },
 } as const;
 
-const markColours = {
-  // A black symbol with a white glyph.
-  light: "text-black stroke-paper",
-  // The reverse, for ink surfaces.
-  dark: "text-paper stroke-ink",
-};
-
-type Surface = keyof typeof markColours;
-
-type LogoMarkProps = {
-  className?: string;
-  title?: string;
-  surface?: Surface;
-};
-
 // The block, the spark and the prompt glyph. The spark turns and the
 // underscore blinks like a cursor while the logo's link is hovered or
 // focused; see .logo-spark in globals.css.
@@ -53,28 +38,6 @@ function MarkShapes() {
     </>
   );
 }
-
-/** The symbol on its own: a block, a spark and a prompt glyph (a chevron and an underscore). */
-export function LogoMark({ className = "", title, surface = "light" }: LogoMarkProps) {
-  return (
-    <svg
-      viewBox="0 0 113 113"
-      width="1em"
-      height="1em"
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
-      className={`min-h-6 min-w-6 ${markColours[surface]} ${className}`}
-    >
-      {title && <title>{title}</title>}
-      <MarkShapes />
-    </svg>
-  );
-}
-
-type LogoProps = {
-  className?: string;
-  surface?: Surface;
-};
 
 /**
  * The lockup in symbol units. The capitals are 50 units tall, centred on the
@@ -101,13 +64,13 @@ const lockupWidth = Math.ceil(lockup.nameLeft + wordmark.width * nameScale);
  * apart. The font size sets the symbol's height (113 units = 1em); the name
  * sits centred on the block beside it.
  */
-export function Logo({ className = "", surface = "light" }: LogoProps) {
+export function Logo({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox={`0 0 ${lockupWidth} 113`}
       role="img"
       aria-label={company.name}
-      className={`block h-[1em] w-auto shrink-0 overflow-visible ${markColours[surface]} ${className}`}
+      className={`block h-[1em] w-auto shrink-0 overflow-visible text-black stroke-paper ${className}`}
     >
       <MarkShapes />
       <g transform={`translate(${lockup.nameLeft} ${lockup.nameTop}) scale(${nameScale.toFixed(5)})`}>

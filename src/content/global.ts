@@ -1,5 +1,5 @@
 import { company } from "@/content/site";
-import type { Cta, NextSteps, PageMeta } from "@/content/types";
+import type { Cta, PageMeta } from "@/content/types";
 
 type SiteMeta = PageMeta & {
   titleTemplate: string;
@@ -17,7 +17,7 @@ const ogImageLine = ["The AI-native software company,", "built to grow your busi
 export const siteMeta = {
   title: "AI-native software company",
   description:
-    "AI agents, ready-made AI products, websites, mobile apps, custom software and AI search visibility (AEO and GEO) for growing businesses in India, the UAE, Canada and the US.",
+    "AI agents, websites, online stores, mobile apps, business systems and AI search visibility (AEO and GEO) for companies in India, the UAE, Canada and the US.",
   titleTemplate: `%s · ${company.name}`,
   defaultTitle: `${company.name} · AI-native software company`,
   ogImageLine,
@@ -110,71 +110,33 @@ export const website = {
 export const ctas = {
   primary: { label: "Start a project", href: "/contact" },
   call: { label: "Book a call", href: company.bookingUrl },
-  process: { label: "See how a week works", href: "/process" },
   whiteLabel: { label: "Start a confidential conversation", href: "/contact?type=white-label" },
 } as const satisfies Record<string, Cta>;
 
 export const labels = {
   illustrative: "Illustrative",
-  illustrativeNote: "Screens marked Illustrative are examples, not client data.",
-  illustrativeScreen: "Illustrative screen · sample data",
-  examplePattern: "Example pattern",
   opensInNewTab: "(opens in a new tab)",
   openInMaps: "Open in Google Maps",
-  // The title of the key-facts panel in a page hero and on a case study.
-  keyFacts: "At a glance",
+  faq: "Good to know",
 } as const;
 
-// The closing band on every page, word for word. White-label pages swap the
-// primary for ctas.whiteLabel; the contact page shows the steps without buttons.
-export const nextSteps = {
-  eyebrow: "Start here",
-  heading: "Three simple steps to get started",
-  lede: "Tell us your problem in your own words. You do not need to know anything technical. If we are not the right fit, we say so in our first reply.",
-  items: [
-    {
-      when: "Today",
-      title: "Tell us the problem",
-      body: "Fill in a short form or message us on WhatsApp. Plain words are fine.",
-    },
-    {
-      when: "Within 1 business day",
-      title: "A named lead replies",
-      body: "With questions, or a time to talk it through on a call.",
-    },
-    {
-      when: "Within 48 hours",
-      title: "A fixed plan and price",
-      body: "What we will build, by when, and what it costs. Then you decide.",
-    },
-  ],
+// The band that closes every page. A page may pass its own heading, line or button.
+export const contactBand = {
+  heading: "Tell us what you want to build.",
+  lede: "You get a reply within one business day, and a fixed plan and price within 48 hours.",
   cta: ctas.primary,
-  secondaryCta: ctas.call,
-} as const satisfies NextSteps;
+  call: ctas.call,
+} as const;
 
-type NotFoundPage = {
-  meta: PageMeta;
-  eyebrow: string;
-  heading: string;
-  lede: string;
-  links: readonly Cta[];
-  cta: Cta;
-};
+type NotFoundPage = { meta: PageMeta; heading: string; lede: string; cta: Cta; secondaryCta: Cta };
 
 export const notFoundPage = {
   meta: {
     title: "Page not found",
-    description:
-      "This page does not exist. Go to the home page, our products, our services or our work, or start a project.",
+    description: "This page does not exist. Go to the home page or see our work.",
   },
-  eyebrow: "Page not found",
   heading: "This page does not exist.",
-  lede: "The link may be old, or the page moved in our redesign.",
-  links: [
-    { label: "Home", href: "/" },
-    { label: "Products", href: "/products" },
-    { label: "Services", href: "/services" },
-    { label: "Work", href: "/work" },
-  ],
-  cta: ctas.primary,
+  lede: "The link may be old, or the page has moved.",
+  cta: { label: "Go to the home page", href: "/" },
+  secondaryCta: { label: "See our work", href: "/work" },
 } as const satisfies NotFoundPage;

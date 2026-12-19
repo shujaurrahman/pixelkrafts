@@ -11,7 +11,7 @@ import logoSanatanGifts from "@/assets/clients/sanatan-gifts.png";
 import logoZivaana from "@/assets/clients/zivaana.png";
 import type { CaseSlug, Href } from "@/content/types";
 
-export type ClientLogo = {
+type ClientLogo = {
   slug: CaseSlug;
   name: string;
   /** The client's own logo, flattened to one colour (black on transparent) so the row reads as one family. */
@@ -64,7 +64,7 @@ export const clientLogos = {
       caseHref: "/work/sanatan-gifts",
       height: 54,
     },
-    { slug: "abhimgaao", name: "AbhiMgaao", logo: logoAbhimgaao, caseHref: "/work/abhimgaao", height: 60 },
+    { slug: "abhimgaao", name: "abhiMgaao", logo: logoAbhimgaao, caseHref: "/work/abhimgaao", height: 60 },
     { slug: "zivaana", name: "Zivaana Fashion", logo: logoZivaana, caseHref: "/work/zivaana", height: 31 },
   ] as const satisfies readonly ClientLogo[],
 };

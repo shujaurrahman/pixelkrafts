@@ -20,7 +20,7 @@ function build() {
   const lines: string[] = [
     "# PixelKrafts: full reference",
     "",
-    `> ${company.legalName} is an AI-native software company in India with offices in New Delhi (head office) and Saint John, Canada. We build AI agents, ready-made AI products, websites, mobile apps and custom software, and help businesses get named in AI answers (AEO and GEO).`,
+    `> ${company.legalName} is an AI-native software company in India with offices in New Delhi (head office) and Saint John, Canada. We build AI agents, AI products made for one business, websites, online stores, mobile apps and custom software, and help businesses get named in AI answers (AEO and GEO).`,
     "",
     `Short version: ${url("/llms.txt")}`,
     "",
@@ -28,7 +28,7 @@ function build() {
     "",
     ...company.stats.map((stat) => `- ${stat.value} ${stat.label}. ${stat.meaning}`),
     `- ${company.msme.label}: ${company.msme.number}`,
-    `- Email: ${company.email.general}`,
+    `- Email: ${company.email.general} or ${company.email.founder}`,
     `- Phone and WhatsApp: ${company.phone.display}`,
     `- Hours: ${company.hours}`,
     "- Prices: a fixed price in writing after a short call. We do not publish price lists.",
@@ -46,11 +46,9 @@ function build() {
       `Address: ${office.lines.join(", ")}`,
       `Map: ${office.map}`,
       "",
-      location.summary,
+      location.meta.description,
       "",
-      ...location.build.items.map((item) => `- ${item.title}: ${item.body}`),
-      "",
-      ...faqLines(location.faq.items),
+      ...faqLines(location.faq),
     );
   }
 
@@ -64,9 +62,7 @@ function build() {
         "",
         offering.meta.description,
         "",
-        `In plain words: ${offering.plain.body}`,
-        "",
-        ...offering.plain.points.map((point) => `- ${point}`),
+        ...offering.inside.map((part) => `- ${part.title}: ${part.body}`),
         "",
         ...faqLines(offering.faq),
       );
@@ -82,12 +78,12 @@ function build() {
     "",
     ...partnersPage.steps.items.map((step) => `- ${step.title}: ${step.body}`),
     "",
-    ...faqLines(partnersPage.faq.items),
+    ...faqLines(partnersPage.faq),
   );
 
-  lines.push("## Case studies", "", "Real client projects. Each page has a fact you can check.", "");
+  lines.push("## Work", "", "Client projects we have delivered.", "");
   for (const study of cases) {
-    lines.push(`- [${study.title}](${url(`/work/${study.slug}`)}): ${study.client}, ${study.location}. ${study.summary}`);
+    lines.push(`- [${study.name}](${url(`/work/${study.slug}`)}): ${study.type} for ${study.client}, ${study.place}. ${study.line}`);
   }
 
   lines.push("", "## Articles", "");
@@ -101,7 +97,7 @@ function build() {
     "",
     `- Start a project: ${url("/contact")}`,
     `- Book a call: ${company.bookingUrl}`,
-    `- Email: ${company.email.general}`,
+    `- Email: ${company.email.general} or ${company.email.founder}`,
     "",
   );
 

@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 import { appear, Pill, ScreenFrame, StepBar, Tick, Typing, useSteps } from "./kit";
 
-export const aiSearchSteps = ["A buyer asks AI", "You are missing", "We publish", "AI names you"] as const;
+const aiSearchSteps = ["A buyer asks AI", "You are missing", "We publish", "AI names you"] as const;
 
 const before = ["Brand A", "Brand B", "Brand C"] as const;
 

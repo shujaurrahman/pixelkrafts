@@ -1,5 +1,4 @@
 import photo from "@/assets/industries/retail.webp";
-import { commonFaq } from "@/content/products/shared";
 import { offeringLink } from "./shared";
 import type { Industry } from "./types";
 
@@ -20,37 +19,7 @@ export const retail: Industry = {
   },
   hero: {
     heading: "Software for retail and e-commerce.",
-    accent: "Sell online, answer on WhatsApp, get named by AI.",
-    lede: "An online store with payments and shipping built in, a WhatsApp agent that answers shoppers from your own price list, and pages AI assistants can read and recommend.",
-  },
-  problems: {
-    heading: "Where shops lose sales",
-    items: [
-      {
-        icon: "cart",
-        title: "Carts left behind",
-        body: "Shoppers add items, then leave without paying.",
-        fix: "Reminder emails bring them back to pay.",
-      },
-      {
-        icon: "chat",
-        title: "The same questions all day",
-        body: "Size, delivery and returns, asked again and again.",
-        fix: "A WhatsApp agent answers from your own policies.",
-      },
-      {
-        icon: "ai-search",
-        title: "Competitors named first",
-        body: "Shoppers ask AI where to buy, and other shops come up.",
-        fix: "Pages AI can read, checked every month.",
-      },
-      {
-        icon: "truck",
-        title: "Shipping done by hand",
-        body: "Labels, couriers and tracking juggled across apps.",
-        fix: "Labels and tracking from one admin.",
-      },
-    ],
+    lede: "Sell online, answer on WhatsApp, and get named by AI.",
   },
   build: [
     { slug: "store-engine", why: "Your own store with UPI and card payments, shipping labels and cart reminders." },
@@ -62,7 +31,6 @@ export const retail: Industry = {
   ],
   day: {
     heading: "One order, from question to doorstep.",
-    lede: "A normal day once it all works together. Names, times and orders are made up.",
     steps: [
       {
         time: "08:40",
@@ -90,28 +58,20 @@ export const retail: Industry = {
       },
     ],
   },
-  cases: ["powertrack", "material-matters-estore", "zivaana"],
-  sectors: ["Fashion & jewellery", "Gifts & handicrafts", "Food & grocery"],
-  faq: {
-    heading: "Questions shop owners ask",
-    items: [
-      {
-        q: "Do I have to leave Shopify or the marketplaces?",
-        a: "No. You can keep selling on marketplaces and add your own store beside them. If Shopify alone fits your shop better, we tell you so.",
-      },
-      {
-        q: "Can the WhatsApp agent work without a new website?",
-        a: "Yes. It runs on your own WhatsApp Business number and answers from the price list and policies you give it.",
-        link: offeringLink("whatsapp-agent"),
-      },
-      {
-        q: "Does the store make GST invoices?",
-        a: "Not on its own. GST invoices come from our quote-to-cash system, which can run beside the store, as it does for Material Matters.",
-        link: offeringLink("business-os"),
-      },
-      commonFaq.cost,
-    ],
-  },
-  problem: "Shoppers leave carts behind, ask the same questions on WhatsApp, and find your competitors first.",
-  first: "A fast online store with cart reminders, a WhatsApp helper for common questions, and pages that AI search can recommend.",
+  faq: [
+    {
+      q: "Do I have to leave Shopify or the marketplaces?",
+      a: "No. You can keep selling on marketplaces and add your own store beside them. If Shopify alone fits your shop better, we tell you so.",
+    },
+    {
+      q: "Can the WhatsApp agent work without a new website?",
+      a: "Yes. It runs on your own WhatsApp Business number and answers from the price list and policies you give it.",
+      link: offeringLink("whatsapp-agent"),
+    },
+    {
+      q: "Does the store make GST invoices?",
+      a: "Not on its own. GST invoices come from our quote-to-cash system, which can run beside the store, as it does for Material Matters.",
+      link: offeringLink("business-os"),
+    },
+  ],
 };

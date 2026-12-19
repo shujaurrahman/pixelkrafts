@@ -1,7 +1,6 @@
 import { DotField } from "@/components/motion/dot-field";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { TextLink } from "@/components/ui/text-link";
 import type { homePage } from "@/content/home";
 import { offeringBySlug } from "@/content/offerings";
@@ -16,19 +15,17 @@ type HomeHeroProps = (typeof homePage)["hero"];
  * The home hero, after Antino's: the promise over a dot field that ripples
  * under the pointer, then a pale stage with a turning globe of what we build.
  */
-export function HomeHero({ eyebrow, heading, accent, lede, cta, secondaryCta, orbit, orbitLabel, tags, words, link, sphereLabel }: HomeHeroProps) {
+export function HomeHero({ heading, accent, lede, cta, secondaryCta, orbit, orbitLabel, tags, words, link, sphereLabel }: HomeHeroProps) {
   const names = orbit.map((slug) => offeringBySlug(slug).name);
   return (
     <header className="relative isolate overflow-x-clip pt-10 pb-6 sm:pt-16 sm:pb-8">
       <DotField mask="hero" />
       <Container>
         <div className="mx-auto max-w-[80rem] text-center">
-          {/* On phones the list wraps to two balanced lines, so the dot steps aside. */}
-          <Eyebrow className="mb-5 flex-nowrap! justify-center text-center *:text-balance max-sm:[&>.signal-dot]:hidden sm:mb-7">{eyebrow}</Eyebrow>
           <h1 className="text-hero leading-[0.98] text-balance">
             {heading} <span className="block text-brand-vivid">{accent}</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[38em] text-lede text-pretty text-copy sm:mt-7">{lede}</p>
+          <p className="mx-auto mt-5 max-w-[38em] text-lede text-balance text-copy sm:mt-7">{lede}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-9">
             <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
             <ButtonLink href={secondaryCta.href} variant="dark">
