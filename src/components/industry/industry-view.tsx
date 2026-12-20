@@ -18,7 +18,7 @@ import { DayFlow } from "./day-flow";
 export function IndustryView({ industry }: { industry: Industry }) {
   const { slug, label, meta, hero, photo, day, faq } = industry;
   const href = industryHref(slug);
-  const build = industry.build.map(({ slug: offeringSlug, why }) => ({ offering: offeringBySlug(offeringSlug), line: why }));
+  const build = industry.build.map(({ slug: offeringSlug, why, screen }) => ({ offering: offeringBySlug(offeringSlug), line: why, screen }));
 
   const schema = {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@ export function IndustryView({ industry }: { industry: Industry }) {
               src={photo.image}
               alt={photo.alt}
               placeholder="blur"
-              priority
+              preload
               sizes="(min-width: 1320px) 1320px, 100vw"
               className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]"
               style={{ objectPosition: photo.focus }}

@@ -71,7 +71,34 @@ function Note({ children, className }: { children: ReactNode; className?: string
   return <div className={cx("rounded-card px-3 py-2.5 text-caption", className)}>{children}</div>;
 }
 
-export function VoiceScreen() {
+// The same call for two kinds of business, in Hindi with its English meaning.
+const calls = {
+  clinic: {
+    description:
+      "A caller rings a dental clinic after closing time and asks in Hindi for a Friday evening appointment. The AI voice agent checks the diary, books 6 p.m., and sends the clinic a short note of the call on WhatsApp.",
+    business: "Sunrise Dental",
+    line: "front desk line",
+    time: "9:40 p.m., after closing",
+    ask: ["Namaste. Kya Friday shaam ko appointment mil sakta hai?", "Hello. Can I get an appointment on Friday evening?"],
+    offer: ["Ji haan, Friday shaam 6 baje ka slot khaali hai. Book kar doon?", "Yes, Friday at 6 p.m. is free. Shall I book it?"],
+    slot: "Cleaning, Friday 6 p.m.",
+    note: "Neha Sharma booked a cleaning for Friday, 6 p.m. She spoke Hindi. No call back needed.",
+  },
+  restaurant: {
+    description:
+      "A guest rings a restaurant in the evening rush and asks in Hindi for a table for four. The AI voice agent checks the tables, books 8:30 p.m., and sends the restaurant a short note of the call on WhatsApp.",
+    business: "Copper Bowl Kitchen",
+    line: "table bookings",
+    time: "6:40 p.m., evening rush",
+    ask: ["Namaste. Aaj raat chaar logon ke liye table milegi?", "Hello. Can I get a table for four tonight?"],
+    offer: ["Ji haan, 8:30 baje ek table khaali hai. Book kar doon?", "Yes, a table is free at 8:30. Shall I book it?"],
+    slot: "Table for 4, tonight 8:30",
+    note: "Neha Sharma booked a table for 4, tonight at 8:30. She spoke Hindi. No call back needed.",
+  },
+} as const;
+
+export function VoiceScreen({ call = "clinic" }: { call?: keyof typeof calls }) {
+  const { description, business, line, time, ask, offer, slot, note } = calls[call];
   const step = useSteps(speakers.length, { interval: 1700 });
   const speaker = speakers[step] ?? "ended";
   const booked = step >= 3;
@@ -80,7 +107,7 @@ export function VoiceScreen() {
   return (
     <ScreenFrame
       title="Voice OS"
-      description="A caller rings a dental clinic after closing time and asks in Hindi for a Friday evening appointment. The AI voice agent checks the diary, books 6 p.m., and sends the clinic a short note of the call on WhatsApp."
+      description={description}
       bodyClassName="flex flex-col bg-panel-2"
     >
       <div className="border-b border-line bg-paper px-4 pt-3 pb-3.5">
@@ -90,8 +117,8 @@ export function VoiceScreen() {
             <Icon name="call" className="size-[1.125rem]" />
           </span>
           <div className="w-0 min-w-0 flex-1">
-            <p className="truncate text-small font-medium">Sunrise Dental<span className="hidden sm:inline"> · front desk line</span></p>
-            <p className="truncate text-micro text-slate"><span className="hidden sm:inline">Caller +91 98··· ··210 · </span>9:40 p.m., after closing</p>
+            <p className="truncate text-small font-medium">{business}<span className="hidden sm:inline"> · {line}</span></p>
+            <p className="truncate text-micro text-slate"><span className="hidden sm:inline">Caller +91 98··· ··210 · </span>{time}</p>
           </div>
           <Pill tone="brand">
             <Icon name="globe" className="size-3" /> Hindi
@@ -114,16 +141,8 @@ export function VoiceScreen() {
       </div>
 
       <div className="flex flex-1 flex-col gap-2.5 p-4">
-        <Line
-          from="caller"
-          said="Namaste. Kya Friday shaam ko appointment mil sakta hai?"
-          meaning="Hello. Can I get an appointment on Friday evening?"
-        />
-        <Line
-          from="agent"
-          said="Ji haan, Friday shaam 6 baje ka slot khaali hai. Book kar doon?"
-          meaning="Yes, Friday at 6 p.m. is free. Shall I book it?"
-        />
+        <Line from="caller" said={ask[0]} meaning={ask[1]} />
+        <Line from="agent" said={offer[0]} meaning={offer[1]} />
         {/* On a phone the screen is narrower, so the short reply is left out to fit. */}
         <Line
           from="caller"
@@ -137,7 +156,7 @@ export function VoiceScreen() {
           <Note className="flex items-center gap-2 border border-line bg-paper">
             <Tick done={booked} />
             <span className="w-0 min-w-0 flex-1 truncate">
-              <span className="font-medium">{booked ? "Booked" : "Open slot"}</span> · Cleaning, Friday 6 p.m.<span className="hidden sm:inline"> · Neha Sharma</span>
+              <span className="font-medium">{booked ? "Booked" : "Open slot"}</span> · {slot}<span className="hidden sm:inline"> · Neha Sharma</span>
             </span>
             <span className={cx("hidden sm:block", appear(booked))}>
               <Pill>
@@ -149,7 +168,7 @@ export function VoiceScreen() {
             <p className="flex items-center gap-1.5 text-micro text-on-ink-muted">
               <Icon name="whatsapp" className="size-3.5 text-brand-bright" /> Call note sent to your WhatsApp
             </p>
-            <p className="mt-1 leading-snug">Neha Sharma booked a cleaning for Friday, 6 p.m. She spoke Hindi. No call back needed.</p>
+            <p className="mt-1 leading-snug">{note}</p>
           </Note>
         </div>
       </div>

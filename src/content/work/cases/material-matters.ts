@@ -1,5 +1,7 @@
-import desktop from "@/assets/work/material-matters/page.webp";
-import phone from "@/assets/work/material-matters/page-phone.webp";
+import back from "@/assets/work/material-matters/card-back.webp";
+import front from "@/assets/work/material-matters/card-front.webp";
+import shot1 from "@/assets/work/material-matters/store-1.webp";
+import shot2 from "@/assets/work/material-matters/store-2.webp";
 import type { WorkCase } from "../types";
 
 export const materialMatters = {
@@ -15,13 +17,13 @@ export const materialMatters = {
   industries: ["manufacturing", "retail"],
   status: "In daily use. The store is public, the system is private.",
   live: { label: "Visit the store", href: "https://www.materialmatters.in/" },
-  tint: "#e8e2d8",
   look: {
-    frame: "site",
-    address: "materialmatters.in",
-    alt: "The Material Matters store: workplace furniture by category, in a browser and on a phone.",
-    desktop,
-    phone,
+    frame: "scene",
+    background:
+      "radial-gradient(60% 45% at 76% 40%, rgb(255 253 249 / 0.85), transparent), linear-gradient(#efebe4, #e9e3d9 55%, #d9d0c2)",
+    alt: "The Material Matters site on a laptop and a phone: a furnished office, and rooms by type.",
+    back,
+    front,
   },
   need: "A furniture distributor wanted one product list behind every quote, invoice, purchase order and the website.",
   made: "A system for sales, purchasing, accounts and HR, a new online store on the same list, and an assistant that answers staff questions.",
@@ -32,7 +34,10 @@ export const materialMatters = {
     { value: "4", label: "teams on one system" },
   ],
   inside: ["Quotes", "GST invoices", "Purchase orders", "Accounts", "HR", "Online store", "Razorpay payments", "Staff assistant"],
-  shots: [],
+  shots: [
+    { image: shot1, alt: "The store's photo wall of finished offices, under the line Every space, every surface." },
+    { image: shot2, alt: "Five office chairs side by side in the store, with a button to shop chairs online." },
+  ],
   stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Clerk", "Razorpay", "Gemini", "GPT", "DeepSeek"],
   credit: "Built for Material Matters through The Sixty One (61 FZCO). Engineering by Shuja Ur Rahman, Founder & CEO.",
   meta: {

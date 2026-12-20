@@ -25,7 +25,7 @@ export function WorkBand({ heading = workBand.heading, items }: WorkBandProps) {
           action={<TextLink href={workBand.link.href}>{workBand.link.label}</TextLink>}
         />
         {shown.length ? (
-          <div className={shown.length === 1 ? undefined : "grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:gap-x-8"}>
+          <div className={shown.length === 1 ? undefined : "grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6"}>
             {shown.map((item) => (
               <WorkTile key={item.slug} item={item} shape={shown.length === 1 ? "wide" : "half"} />
             ))}

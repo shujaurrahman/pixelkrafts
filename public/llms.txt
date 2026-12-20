@@ -6,12 +6,16 @@ PixelKrafts builds software and works on AI search visibility. We do not run adv
 
 ## Work
 
-Delivered projects, each with its own page: what the client needed, what we made and what changed.
+Projects we have built, each with its own page: what the client needed, what we made and what changed.
 
+- [Office Clinicals](https://www.pixelkrafts.in/work/office-clinicals): a 3D website for an office interiors firm in New Delhi. An office gets built as you scroll, and 13 projects open as 3D rooms.
 - [Material Matters](https://www.pixelkrafts.in/work/material-matters): one system for a furniture distributor's quotes, GST invoices, purchasing and online store.
+- [Eubiq](https://www.pixelkrafts.in/work/eubiq): a product website for hospital bed-head panels, shown in every finish.
+- [SAGA](https://www.pixelkrafts.in/work/saga): a film-led brand website that hands buyers to the store.
+- [Malila & Co.](https://www.pixelkrafts.in/work/malila): a food and fitness app for Indian meals. It is a working prototype, before launch.
+- [abhiMgaao](https://www.pixelkrafts.in/work/abhimgaao): a grocery app for a neighbourhood store in Moradabad, live on Google Play.
 - [PowerTrack](https://www.pixelkrafts.in/work/powertrack): SAGA's own store for India, where shoppers build a pack and pay online.
 - [The Box Co](https://www.pixelkrafts.in/work/the-box-co): a Mumbai packaging factory's catalogue, open for orders online.
-- [abhiMgaao](https://www.pixelkrafts.in/work/abhimgaao): a grocery app for a neighbourhood store in Moradabad.
 - [WhatsApp assistant](https://www.pixelkrafts.in/work/whatsapp-assistant): sends product updates and answers customers in the same chat.
 - [Edificio Construction](https://www.pixelkrafts.in/work/edificio-construction): a design-build firm's finished work, one page per job.
 - [All work](https://www.pixelkrafts.in/work): business systems, online stores, websites, apps and AI.
@@ -42,6 +46,9 @@ AI systems we can build for a business. Each one is a starting point, not an off
 
 ## Industries
 
+What we build first for each kind of business, with a sample day of AI automation on every page.
+
+- [Restaurants and cafes](https://www.pixelkrafts.in/industries/restaurants): calls answered and tables booked, WhatsApp orders, an ordering page with UPI, and getting named when people ask AI where to eat.
 - [Retail and e-commerce](https://www.pixelkrafts.in/industries/retail)
 - [Real estate and construction](https://www.pixelkrafts.in/industries/real-estate)
 - [Manufacturing and distribution](https://www.pixelkrafts.in/industries/manufacturing)

@@ -1,4 +1,5 @@
-import cover from "@/assets/work/arzi/cover.webp";
+import narrow from "@/assets/work/arzi/card-narrow.webp";
+import wide from "@/assets/work/arzi/card-wide.webp";
 import type { WorkCase } from "../types";
 
 export const arzi = {
@@ -14,12 +15,12 @@ export const arzi = {
   industries: ["education"],
   status: "A private beta.",
   live: { label: "Read about Arzi", href: "https://shujaurrahman.com/arzi" },
-  tint: "#e4e0fb",
   look: {
-    frame: "picture",
+    frame: "full",
+    background: "#fdfcff",
     alt: "Arzi concept art: a large phone photo fitted to a form's photo rule, with each check passed.",
-    picture: cover,
-    edge: "#fdfcff",
+    wide,
+    narrow,
   },
   need: "Exam and job forms reject photos that are a few KB too big, and people lose the day to it.",
   made: "Pick the form, add the photo, and it comes out the right size. The photo never leaves the phone.",

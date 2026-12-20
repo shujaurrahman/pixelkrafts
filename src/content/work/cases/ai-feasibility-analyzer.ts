@@ -13,7 +13,6 @@ export const aiFeasibilityAnalyzer = {
   industries: [],
   status: "A prototype, trained on made-up data.",
   live: { label: "See the code on GitHub", href: "https://github.com/shujaurrahman/ai-integration-feasibility" },
-  tint: "#ece7f8",
   need: "Businesses ask if AI is worth it yet, and get opinions instead of reasons.",
   made: "A short form. A model weighs 11 facts about the business and shows what pushed the answer each way.",
   result: "A yes or no that comes with its reasons.",

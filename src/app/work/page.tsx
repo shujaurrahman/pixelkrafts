@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({ ...workPage.meta, path: "/work" });
 
-/** The work page: every project on its stage, filtered by what was built, then the older work as a list. */
+/** The work page: every project as a card, filtered by what was built, then the older work as a list. */
 export default function WorkPage() {
   const schema = {
     "@context": "https://schema.org",

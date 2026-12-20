@@ -11,9 +11,9 @@ export const butterswipe = {
   services: ["custom-software"],
   industries: [],
   status: "A private system.",
-  tint: "#f2e8c4",
   look: {
     frame: "drawn",
+    background: "linear-gradient(#fff3c6, #f4d05a)",
     address: "Butterswipe admin",
     alt: "An example admin panel: orders, finance, analytics and users on one screen.",
     screen: "admin",

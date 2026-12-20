@@ -11,9 +11,9 @@ export const whatsappAssistant = {
   services: ["ai-agents"],
   industries: ["retail", "manufacturing"],
   status: "In daily use. A private system.",
-  tint: "#12352a",
   look: {
     frame: "drawn-phones",
+    background: "linear-gradient(#e2f6de, #b4e2af)",
     alt: "Example WhatsApp chats: a product update sent to a customer, and a product question answered.",
     screens: ["whatsapp-update", "whatsapp-faq"],
   },

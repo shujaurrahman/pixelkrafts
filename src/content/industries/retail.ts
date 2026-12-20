@@ -5,8 +5,6 @@ import type { Industry } from "./types";
 export const retail: Industry = {
   slug: "retail",
   label: "Retail & e-commerce",
-  icon: "bag",
-  short: "Stores, cart reminders and WhatsApp help",
   meta: {
     title: "Software for retail and e-commerce",
     description:
@@ -15,7 +13,7 @@ export const retail: Industry = {
   photo: {
     image: photo,
     alt: "Two shopkeepers in a fabric shop, shelves stacked with colourful folded saris, one holding up a pink sari.",
-    focus: "50% 40%",
+    focus: "100% 40%",
   },
   hero: {
     heading: "Software for retail and e-commerce.",

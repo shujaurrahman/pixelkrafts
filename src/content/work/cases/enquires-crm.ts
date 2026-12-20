@@ -12,9 +12,9 @@ export const enquiresCrm = {
   services: ["ai-agents", "custom-software"],
   industries: ["manufacturing", "retail"],
   status: "In daily use. A private system.",
-  tint: "#e3dffa",
   look: {
     frame: "drawn",
+    background: "linear-gradient(#e4eef8, #b3cdea)",
     address: "Enquiries CRM",
     alt: "An example lead inbox: enquiries from email, chat and voice, each turned into a lead.",
     screen: "leads",

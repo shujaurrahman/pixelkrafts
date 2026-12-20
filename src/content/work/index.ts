@@ -16,6 +16,7 @@ import { labTracker } from "./cases/lab-tracker";
 import { malila } from "./cases/malila";
 import { materialMatters } from "./cases/material-matters";
 import { materialMattersEstore } from "./cases/material-matters-estore";
+import { officeClinicals } from "./cases/office-clinicals";
 import { orosilver } from "./cases/orosilver";
 import { powertrack } from "./cases/powertrack";
 import { saga } from "./cases/saga";
@@ -25,32 +26,33 @@ import { whatsappAssistant } from "./cases/whatsapp-assistant";
 import { zivaana } from "./cases/zivaana";
 import type { CaseLook, WorkCase, WorkKind } from "./types";
 
-export type { CaseFigure, CaseLook, DrawnScreen, WorkCase, WorkKind } from "./types";
+export type { CaseFigure, CaseLook, CaseShot, DrawnScreen, WorkCase, WorkKind } from "./types";
 
 /** A case with something to show, so it can stand on a stage. */
 export type ShownCase = WorkCase & { look: CaseLook };
 
-// Strongest work first. The work page, the sitemap and "Next project" all follow this order.
+// Strongest work first. The work page, the sitemap and "Next projects" all follow this order.
 export const cases: readonly WorkCase[] = [
+  officeClinicals,
   materialMatters,
+  eubiq,
+  saga,
+  malila,
+  abhimgaao,
+  edificioConstruction,
   powertrack,
   theBoxCo,
-  abhimgaao,
   whatsappAssistant,
-  zivaana,
-  saga,
-  edificioConstruction,
-  eubiq,
-  gler,
-  materialMattersEstore,
   enquiresCrm,
+  gler,
   sixtyOneDxb,
-  malila,
+  zivaana,
+  materialMattersEstore,
   jkGlobalTrade,
   orosilver,
   sanatanGifts,
-  butterswipe,
   arzi,
+  butterswipe,
   iitrBuiltEnvironmentLab,
   amuPapers,
   labTracker,
@@ -75,10 +77,10 @@ export const casesForIndustry = (slug: IndustrySlug) =>
 export const casesBySlug = (slugs: readonly CaseSlug[]) =>
   slugs.flatMap((slug) => cases.filter((item) => item.slug === slug));
 
-/** The project after this one, which closes each case page. */
-export function nextCase(current: WorkCase): ShownCase {
+/** The two projects after this one, which close each case page. */
+export function nextCases(current: WorkCase): readonly ShownCase[] {
   const at = shownCases.findIndex((item) => item.slug === current.slug);
-  return shownCases[(at + 1) % shownCases.length];
+  return [1, 2].map((step) => shownCases[(at + step) % shownCases.length]);
 }
 
 export const workPage = {
@@ -92,7 +94,7 @@ export const workPage = {
     lede: "Systems, stores, websites, apps and AI, built for companies in India, the UAE, Canada and the US.",
   } satisfies Hero,
   // The projects that take a full row, spaced so the rows between them fill in pairs.
-  wide: ["material-matters", "edificio-construction", "enquires-crm", "iitr-built-environment-lab"] as readonly CaseSlug[],
+  wide: ["office-clinicals", "saga", "edificio-construction"] as readonly CaseSlug[],
   filter: "Filter the work",
   all: "Everything",
   kinds: [
@@ -119,8 +121,10 @@ export const casePage = {
   inside: "What's inside",
   stack: "Built with",
   shots: "A closer look",
+  screens: "Real screens from the app, with sample data.",
   system: "Inside the system",
-  next: "Next project",
+  photos: "Food photos, cropped and resized:",
+  next: "Next projects",
   ours: "our count",
   film: { play: "Play the film", pause: "Pause the film" },
 };

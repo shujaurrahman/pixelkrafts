@@ -29,7 +29,7 @@ export function Film({
         {film.label}
       </p>
       <FilmPlayer src={film.loopSrc} label={film.label} playLabel={playLabel} pauseLabel={pauseLabel}>
-        <Image src={film.poster.image} alt={film.poster.alt} fill sizes={sizes} preload={preload} className="object-cover" />
+        <Image src={film.poster.image} alt={film.poster.alt} sizes={sizes} preload={preload} className="h-auto w-full" />
       </FilmPlayer>
       <figcaption className="border-t border-on-ink-line px-4 py-3 text-[13.5px] leading-[1.45] text-on-ink-muted">
         {film.caption}

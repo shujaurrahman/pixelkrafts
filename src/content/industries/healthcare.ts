@@ -5,8 +5,6 @@ import type { Industry } from "./types";
 export const healthcare: Industry = {
   slug: "healthcare",
   label: "Healthcare & insurance",
-  icon: "heart",
-  short: "Clear answers and lighter paperwork",
   meta: {
     title: "Software for healthcare and insurance",
     description:
@@ -15,7 +13,7 @@ export const healthcare: Industry = {
   photo: {
     image: photo,
     alt: "A doctor checking a patient's blood pressure with a stethoscope in a small clinic.",
-    focus: "50% 40%",
+    focus: "75% 40%",
   },
   hero: {
     heading: "Software for healthcare and insurance.",

@@ -5,6 +5,7 @@ import logoEdificio from "@/assets/clients/edificio-construction.png";
 import logoEubiq from "@/assets/clients/eubiq.png";
 import logoJkGlobalTrade from "@/assets/clients/jk-global-trade.png";
 import logoMaterialMatters from "@/assets/clients/material-matters.png";
+import logoOfficeClinicals from "@/assets/clients/office-clinicals.png";
 import logoOrosilver from "@/assets/clients/orosilver.png";
 import logoSaga from "@/assets/clients/saga.png";
 import logoSanatanGifts from "@/assets/clients/sanatan-gifts.png";
@@ -30,7 +31,7 @@ type ClientLogo = {
 // Wide and stacked logos alternate so the moving row keeps an even rhythm.
 export const clientLogos = {
   // Every industry named here belongs to a logo in the row.
-  label: "Trusted across retail · healthcare · construction · electrical · furniture · fashion · exports",
+  label: "Trusted across retail · interiors · healthcare · construction · electrical · furniture · fashion · exports",
   items: [
     {
       slug: "material-matters",
@@ -47,6 +48,13 @@ export const clientLogos = {
       logo: logoJkGlobalTrade,
       caseHref: "/work/jk-global-trade",
       height: 52,
+    },
+    {
+      slug: "office-clinicals",
+      name: "Office Clinicals",
+      logo: logoOfficeClinicals,
+      caseHref: "/work/office-clinicals",
+      height: 30,
     },
     { slug: "eubiq", name: "Eubiq India", logo: logoEubiq, caseHref: "/work/eubiq", height: 42 },
     { slug: "orosilver", name: "OroSilver", logo: logoOrosilver, caseHref: "/work/orosilver", height: 62 },

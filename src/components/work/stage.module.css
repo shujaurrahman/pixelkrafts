@@ -1,45 +1,95 @@
 /*
- * The stage a project stands on: the client's own colour, with the real site in a
- * browser window running off the foot and the same site on a phone over its corner.
- * Sizes are shares of the stage, so one set of rules fits a small tile and a full-width
- * band. Tall captures travel up as the page scrolls, the phone a little faster, as if
- * someone were scrolling the site itself.
+ * A project's card: the client's own colours, the words at the top and the work rising
+ * from the foot. Sizes are shares of the card (cqw), so one set of rules fits a small
+ * card and a full-width one. Pictures rise a little as the card scrolls in, and tall
+ * captures travel up inside their screens, as if someone were scrolling the site itself.
  */
 .stage {
+  /* A button on the card takes the words' colour, never our violet. */
+  --tone-fill: var(--color-ink);
+  --tone-on-fill: var(--color-paper);
+  --tone-hover: var(--color-black);
+
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   overflow: clip;
-  aspect-ratio: 4 / 3;
-  border-radius: 12px;
-  background: var(--stage-tint);
+  border-radius: 1rem;
+  background: var(--stage-fill);
+  /* A hair of an edge, so a pale card still stands apart from the white page. */
+  outline: 1px solid rgb(31 32 34 / 0.06);
+  outline-offset: -1px;
   container-type: inline-size;
   view-timeline-name: --stage;
 }
 
+.stage[data-dark] {
+  --tone-fill: var(--color-paper);
+  --tone-on-fill: var(--color-ink);
+  --tone-hover: var(--color-ink);
+}
+
+/* The words take any spare height, so the work always stands on the foot. They sit over
+   the work without being positioned, so the link inside them can cover the whole card. */
+.words {
+  flex: 1 0 auto;
+  z-index: 1;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.art {
+  position: relative;
+  flex: none;
+}
+
+/* Devices cut out of their background, in two layers. The top of the picture is empty,
+   so it slides up under the words. A picture wider than the box runs past its sides. */
+.scene {
+  aspect-ratio: 1280 / 1380;
+  margin-top: -19cqw;
+}
+
+.scene img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  translate: -50%;
+}
+
+/* A real site in a browser, running off the foot, with the same site on a phone. */
+.site {
+  aspect-ratio: 1280 / 960;
+  margin-top: 1.5rem;
+}
+
 .browser {
   position: absolute;
-  inset: 11% auto -1px 7%;
+  inset: 0 auto -1px 6.5%;
   display: flex;
   flex-direction: column;
-  width: 74%;
+  width: 79%;
   overflow: clip;
-  border-radius: clamp(5px, 1.3cqw, 12px) clamp(5px, 1.3cqw, 12px) 0 0;
+  border-radius: clamp(6px, 1.5cqw, 12px) clamp(6px, 1.5cqw, 12px) 0 0;
   background: var(--color-paper);
   box-shadow:
     0 0 0 1px rgb(31 32 34 / 0.07),
     0 40px 70px -36px rgb(20 18 30 / 0.5);
-  transition: translate var(--duration-slow) var(--ease-out);
 }
 
 /* A browser with no phone beside it takes the middle. */
-.browser:only-child {
-  left: 9%;
-  width: 82%;
+.browser:only-of-type {
+  left: 8%;
+  width: 84%;
 }
 
 /* A short capture keeps its own shape instead of running off the foot. */
 .whole {
   inset-block: 50% auto;
-  border-radius: clamp(5px, 1.3cqw, 12px);
+  border-radius: clamp(6px, 1.5cqw, 12px);
   translate: 0 -54%;
 }
 
@@ -71,6 +121,22 @@
   white-space: nowrap;
 }
 
+.stage[data-dark] .browser {
+  background: #17181b;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 40px 70px -30px rgb(0 0 0 / 0.7);
+}
+
+.stage[data-dark] .bar {
+  border-color: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.62);
+}
+
+.stage[data-dark] .bar i {
+  background: rgb(255 255 255 / 0.24);
+}
+
 /* The screen is a size container, so a capture can stop travelling at its own end. */
 .screen {
   position: relative;
@@ -88,41 +154,59 @@
 .phone {
   position: absolute;
   right: 5.5%;
-  bottom: -3%;
-  width: 21%;
+  bottom: -5%;
+  width: 25%;
   aspect-ratio: 9 / 19;
-  padding: 0.75cqw;
-  border-radius: 3cqw;
+  padding: 0.85cqw;
+  border-radius: 3.6cqw;
   background: #17161a;
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 0 0 1px rgb(255 255 255 / 0.14),
     0 34px 50px -24px rgb(20 18 30 / 0.65);
-  transition: translate var(--duration-slow) var(--ease-out);
 }
 
 .phone .screen {
   height: 100%;
-  border-radius: 2.35cqw;
+  border-radius: 2.85cqw;
 }
 
 /* Two phones, one a step higher, both running off the foot. */
+.pair {
+  aspect-ratio: 1280 / 960;
+  margin-top: 1.5rem;
+}
+
 .pair .phone {
-  right: auto;
-  bottom: auto;
-  top: 10%;
-  left: 19%;
-  width: 29%;
-  padding: 1cqw;
-  border-radius: 4.4cqw;
+  inset: 0 auto auto 13%;
+  width: 35%;
+  padding: 1.1cqw;
+  border-radius: 5cqw;
 }
 
 .pair .phone + .phone {
-  top: 20%;
+  top: 11%;
   left: 52%;
 }
 
 .pair .phone .screen {
-  border-radius: 3.5cqw;
+  border-radius: 3.95cqw;
+}
+
+/* One phone, for a small card. */
+.single {
+  aspect-ratio: 1 / 1.16;
+  margin-top: 1.5rem;
+}
+
+.single .phone {
+  inset: 0 auto auto 17%;
+  width: 66%;
+  padding: 2cqw;
+  border-radius: 9.5cqw;
+}
+
+.single .phone .screen {
+  border-radius: 7.6cqw;
 }
 
 .capture {
@@ -130,92 +214,222 @@
   height: auto;
 }
 
-/* One picture: shown whole on a tile, and filling the wide stage. */
-.picture {
-  object-fit: contain;
-  object-position: bottom;
+/* A picture or a film that runs edge to edge. Its top melts into the card under the words. */
+.full {
+  aspect-ratio: 760 / 634;
+  margin-top: -8cqw;
 }
 
-/* The wide stage, for the project that leads a row of its own. */
+.full::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--stage-fill) 9%, transparent 28%);
+  pointer-events: none;
+}
+
+.full img,
+.reel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The film's button: on the right, clear of the phone in the picture. */
+.reel [data-slot="toggle"] {
+  right: 1rem;
+  bottom: 1rem;
+}
+
+.tag {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.25rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--color-slate);
+}
+
+/* Beside two phones the tag goes above the lower one, where nothing is drawn. */
+.pair .tag {
+  inset: 0 13% auto auto;
+}
+
 @media (width >= 47.5rem) {
-  .wide {
-    aspect-ratio: 21 / 10;
+  .stage {
+    border-radius: 1.25rem;
   }
 
-  .wide .picture {
-    object-fit: cover;
-    object-position: center;
+  .words {
+    padding: 2rem 2rem 0;
+  }
+
+  .scene {
+    margin-top: -21.5cqw;
+  }
+
+  .site,
+  .pair {
+    margin-top: 2rem;
+  }
+
+  .site .tag {
+    bottom: 1.5rem;
+    left: 2rem;
+  }
+
+  /* The full-width card: the words on the left, the work on the right. */
+  .wide {
+    aspect-ratio: 2 / 1;
+  }
+
+  .wide .words {
+    width: 41%;
+    padding: 3cqw 0 3cqw 3cqw;
+  }
+
+  .wide .art {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+
+  .wide .scene {
+    inset: auto 0 0 auto;
+    width: 60%;
+    aspect-ratio: 1280 / 1380;
+  }
+
+  .wide .clearLeft img:first-child {
+    mask-image: linear-gradient(90deg, transparent 44%, #000 52%);
+  }
+
+  .wide .full::after {
+    /* Near solid behind the words, whatever the film is showing, then gone by the middle. */
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--stage-fill) 96%, transparent) 30%,
+      color-mix(in srgb, var(--stage-fill) 72%, transparent) 41%,
+      transparent 60%
+    );
   }
 
   .wide .browser {
-    inset: 10% auto -1px 6%;
-    width: 68%;
+    inset: 12% auto -1px 41%;
+    width: 52%;
   }
 
-  .wide .browser:only-child {
-    left: 14%;
-    width: 72%;
+  .wide .browser:only-of-type {
+    left: 43%;
+    width: 52%;
   }
 
   .wide .bar {
-    font-size: clamp(9px, 1.05cqw, 13px);
+    font-size: clamp(8px, 0.95cqw, 12.5px);
   }
 
   .wide .whole {
     inset-block: 50% auto;
-    width: 62%;
-    translate: 0 -50%;
+    translate: 0 -46%;
   }
 
   .wide .phone {
-    right: 7%;
-    bottom: -9%;
-    width: 17%;
-    padding: 0.6cqw;
-    border-radius: 2.4cqw;
+    right: 3.5%;
+    bottom: -8%;
+    width: 15%;
+    padding: 0.5cqw;
+    border-radius: 2.1cqw;
   }
 
   .wide .phone .screen {
-    border-radius: 1.9cqw;
+    border-radius: 1.65cqw;
   }
 
-  .wide.pair .phone {
-    top: 9%;
-    bottom: auto;
-    left: 29%;
-    width: 19%;
+  .wide .pair .phone {
+    inset: 12% auto auto 49%;
+    width: 18%;
+    padding: 0.6cqw;
+    border-radius: 2.6cqw;
   }
 
-  .wide.pair .phone + .phone {
-    top: 19%;
-    left: 52%;
+  .wide .pair .phone + .phone {
+    top: 22%;
+    left: 71%;
+  }
+
+  .wide .pair .phone .screen {
+    border-radius: 2.05cqw;
+  }
+
+  .wide .site .tag {
+    right: 2rem;
+    left: auto;
+  }
+
+  .wide .pair .tag {
+    inset: 14% 11% auto auto;
+  }
+
+  /* On a full-width card the button goes under the words. */
+  .wide .reel [data-slot="toggle"] {
+    right: auto;
+    bottom: 1.5rem;
+    left: 1.5rem;
   }
 }
 
-/* Under the pointer the screens rise a little towards it. */
+/* Under the pointer the work comes a little closer. */
+.scene,
+.site,
+.pair,
+.single {
+  transform-origin: 50% 100%;
+  transition: scale var(--duration-slow) var(--ease-out);
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :global(.group):hover .browser:not(.whole) {
-    translate: 0 -1.2%;
-  }
-
-  :global(.group):hover .phone {
-    translate: 0 -3%;
+  :global(.group):hover :is(.scene, .site, .pair, .single) {
+    scale: 1.015;
   }
 }
 
-/* A capture travels up by less than half its height, and never past its last line. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /* The two layers rise to their place, the nearer one from further down. */
+    .scene img {
+      --rise: 3%;
+
+      animation: rise linear both;
+      animation-timeline: --stage;
+      animation-range: entry 0% cover 48%;
+    }
+
+    .scene img + img {
+      --rise: 9%;
+    }
+
+    /* A capture travels up by less than half its height, and never past its last line. */
     .capture {
+      --travel: -42%;
+
       animation: travel linear both;
       animation-timeline: --stage;
       animation-range: cover 22% cover 92%;
-      --travel: -42%;
     }
 
     .phone .capture {
       --travel: -55%;
     }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(var(--rise));
   }
 }
 

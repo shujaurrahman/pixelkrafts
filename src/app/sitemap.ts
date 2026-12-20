@@ -36,7 +36,7 @@ const paths = [
 // Articles carry the day each was published. Every other page was rebuilt and
 // relaunched on the same day, so it carries that date. Change relaunchedOn when
 // the pages change in bulk; give a page its own date when only it changes.
-const relaunchedOn = "2026-12-19";
+const relaunchedOn = "2026-12-20";
 const publishedOn = new Map(insights.map(({ slug, published }) => [`/insights/${slug}`, published]));
 
 export default function sitemap(): MetadataRoute.Sitemap {

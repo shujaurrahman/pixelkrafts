@@ -1,7 +1,7 @@
-import desktop from "@/assets/work/eubiq/card.webp";
+import back from "@/assets/work/eubiq/card-back.webp";
+import front from "@/assets/work/eubiq/card-front.webp";
 import shot1 from "@/assets/work/eubiq/gallery-1.webp";
 import shot2 from "@/assets/work/eubiq/gallery-2.webp";
-import phone from "@/assets/work/eubiq/phone.webp";
 import type { WorkCase } from "../types";
 
 export const eubiq = {
@@ -16,13 +16,14 @@ export const eubiq = {
   services: ["web-platforms"],
   industries: ["healthcare", "manufacturing"],
   live: { label: "Visit the site", href: "https://www.eubiq.in/" },
-  tint: "#dbe3f3",
   look: {
-    frame: "site",
-    address: "eubiq.in",
-    alt: "Eubiq India's website: a hospital bed-head panel, in a browser and on a phone.",
-    desktop,
-    phone,
+    frame: "scene",
+    background:
+      "radial-gradient(60% 45% at 80% 30%, rgb(92 104 196 / 0.42), transparent), linear-gradient(#15183a, #1d2350 50%, #2a3270)",
+    dark: true,
+    alt: "Eubiq India's website on a laptop and a phone: a socket glowing blue, and a hospital room with a bed-head panel.",
+    back,
+    front,
   },
   need: "Hospital buyers could not compare panels and finishes before they spoke to sales.",
   made: "A product website with a page per panel family, technical views and a picker that changes the finish live.",

@@ -43,7 +43,7 @@ function choose(kind: WorkKind | undefined) {
   notify();
 }
 
-/** Every project on its stage, two to a row, with a filter by what was built. */
+/** Every project as a card, two to a row, with a filter by what was built. */
 export function WorkGrid({ label, all, kinds, items }: WorkGridProps) {
   const requested = useSyncExternalStore(
     subscribe,
@@ -75,7 +75,7 @@ export function WorkGrid({ label, all, kinds, items }: WorkGridProps) {
           </button>
         ))}
       </div>
-      <ul className="grid grid-flow-row-dense grid-cols-1 gap-x-6 gap-y-10 sm:gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
+      <ul className="grid grid-flow-row-dense grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
         {items.map((item) => (
           <li key={item.slug} hidden={active && !item.kinds.includes(active)} className={cx(item.wide && "md:col-span-2")}>
             {item.tile}

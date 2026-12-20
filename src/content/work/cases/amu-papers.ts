@@ -12,7 +12,6 @@ export const amuPapers = {
   services: ["ai-agents", "web-platforms"],
   industries: ["education"],
   status: "No longer online.",
-  tint: "#e9e6f2",
   need: "Past papers were scattered, and none came with answers.",
   made: "Students upload a paper. The site reads the questions and an AI drafts the answers.",
   result: "Over a thousand students used it.",

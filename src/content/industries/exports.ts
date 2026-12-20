@@ -5,8 +5,6 @@ import type { Industry } from "./types";
 export const exportsTrade: Industry = {
   slug: "exports",
   label: "Exports & trade",
-  icon: "globe",
-  short: "A site buyers trust, and replies while you sleep",
   meta: {
     title: "Software for exporters and traders",
     description:
@@ -15,7 +13,7 @@ export const exportsTrade: Industry = {
   photo: {
     image: photo,
     alt: "Cargo cranes over stacked shipping containers at a port, seen across blue water.",
-    focus: "50% 55%",
+    focus: "38% 55%",
   },
   hero: {
     heading: "Software for exporters and traders.",

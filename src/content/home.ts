@@ -3,8 +3,8 @@ import { ctas } from "@/content/global";
 import { company } from "@/content/site";
 import type { CaseSlug, Cta, OfferingSlug, PageMeta, ServiceSlug } from "@/content/types";
 
-// In the order the page tells it: who we are, the figures, the work, what we do,
-// AI search, what we could build next, who for, and what clients say.
+// In the order the page tells it: who we are, the figures, the work, getting named by
+// AI, AI automation by kind of business, what we do, and what clients say.
 export const homePage = {
   meta: {
     title: "AI agent and software development company",
@@ -51,6 +51,7 @@ export const homePage = {
       "Integrations",
       "CRM",
       "Payments",
+      "Restaurants",
       "Retail",
       "Real estate",
       "Manufacturing",
@@ -78,19 +79,27 @@ export const homePage = {
   },
   work: {
     heading: "Selected work",
-    // Five clients, one of each kind: a business system, a store, an app, an AI
-    // assistant and a website. A wide project takes the full row; the others sit in pairs.
-    items: [
-      { slug: "material-matters", wide: true },
-      { slug: "the-box-co" },
-      { slug: "abhimgaao" },
-      { slug: "whatsapp-assistant" },
-      { slug: "edificio-construction" },
-    ] as readonly { slug: CaseSlug; wide?: boolean }[],
+    // The six strongest to look at. One on its own takes the full row with its film; two share it.
+    rows: [["office-clinicals"], ["material-matters", "eubiq"], ["saga"], ["malila", "abhimgaao"]] as readonly (readonly CaseSlug[])[],
+    // A row of small cards under them, each with its site on a phone.
+    more: {
+      heading: "And more, all live",
+      slugs: [
+        "gler",
+        "material-matters-estore",
+        "61dxb",
+        "the-box-co",
+        "zivaana",
+        "sanatan-gifts",
+        "orosilver",
+        "edificio-construction",
+      ] as readonly CaseSlug[],
+      rail: { previous: "Previous", next: "Next" },
+    },
   },
   services: {
     heading: "What we do",
-    // AI search visibility has the section after this one to itself.
+    // AI search visibility has a section of its own further up.
     order: ["ai-agents", "web-platforms", "mobile-apps", "custom-software", "tech-consulting"] as const satisfies readonly ServiceSlug[],
   },
   aiSearch: {
@@ -99,6 +108,8 @@ export const homePage = {
     heading: "When customers ask",
     spoken: "AI",
     accent: "will it name you?",
+    lede: "AI visibility (AEO and GEO) helps your business get named in the answer.",
+    cta: { label: "Get the free AI check", href: "/contact" } satisfies Cta,
     engines: ["chatgpt", "gemini", "claude", "perplexity", "google-ai"] as const satisfies readonly AiEngineId[],
     // Four steps, played out for a made-up shop asked about in four assistants.
     demo: ["A buyer asks", "You are missing", "We publish", "AI names you"],
@@ -106,12 +117,12 @@ export const homePage = {
     caption: "Illustrative · made-up shop and sample data",
     link: { label: "AI search visibility", href: "/services/ai-search-visibility" } satisfies Cta,
   },
-  ideas: {
-    heading: "What we can build for you",
-    lede: "Seven systems we would shape around how your business already works.",
-    rail: { previous: "Previous", next: "Next" },
-  },
-  industries: {
-    heading: "Who we build for",
+  automation: {
+    heading: "AI automation for your kind of business",
+    lede: "Pick yours and watch a normal day get handled.",
+    link: { label: "See every industry", href: "/industries" } satisfies Cta,
+    tabs: "Kinds of business",
+    runsOn: "Runs on",
+    more: "See how",
   },
 } as const;

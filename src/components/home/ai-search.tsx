@@ -1,5 +1,6 @@
 import { AiEngineMark, aiEngines, type AiEngineId } from "@/components/brand/ai-engines";
 import { PlayGate } from "@/components/motion/play-gate";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
@@ -16,7 +17,7 @@ const engineName = (id: AiEngineId) => tickerNames[id] ?? aiEngines.find((engine
  * assistants' names, then one demo that sends a buyer's question to four of them and
  * counts how many answers name the shop.
  */
-export function HomeAiSearch({ heading, spoken, accent, engines, demo, meter, caption, link }: (typeof homePage)["aiSearch"]) {
+export function HomeAiSearch({ heading, spoken, accent, lede, cta, engines, demo, meter, caption, link }: (typeof homePage)["aiSearch"]) {
   // The first name again at the end, so the loop closes.
   const turning = [...engines, engines[0]];
 
@@ -43,6 +44,10 @@ export function HomeAiSearch({ heading, spoken, accent, engines, demo, meter, ca
             </span>
             <span className="block text-brand-bright">{accent}</span>
           </h2>
+          <p className="mx-auto mt-5 max-w-[30em] text-lede text-balance text-copy">{lede}</p>
+          <ButtonLink href={cta.href} className="mt-7">
+            {cta.label}
+          </ButtonLink>
         </PlayGate>
 
         <div className="mt-10 sm:mt-16">

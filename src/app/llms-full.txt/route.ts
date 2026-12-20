@@ -81,9 +81,9 @@ function build() {
     ...faqLines(partnersPage.faq),
   );
 
-  lines.push("## Work", "", "Client projects we have delivered.", "");
+  lines.push("## Work", "", "Projects we have built.", "");
   for (const study of cases) {
-    lines.push(`- [${study.name}](${url(`/work/${study.slug}`)}): ${study.type} for ${study.client}, ${study.place}. ${study.line}`);
+    lines.push(`- [${study.name}](${url(`/work/${study.slug}`)}): ${study.type} for ${[study.client, study.place].filter(Boolean).join(", ")}. ${study.line}`);
   }
 
   lines.push("", "## Articles", "");

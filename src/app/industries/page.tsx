@@ -9,6 +9,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { SmartLink } from "@/components/ui/smart-link";
 import { industries, industriesHub, industryHref, teams } from "@/content/industries";
 import { offeringBySlug, offeringHref } from "@/content/offerings";
+import { cx } from "@/lib/cx";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -39,10 +40,11 @@ export default function IndustriesPage() {
 
       <section aria-label={industriesHeading} className="pb-section">
         <Container>
-          <Reveal as="ul" stagger={80} className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
-            {industries.map((industry) => (
-              <li key={industry.slug} id={industry.slug} className={anchor}>
-                <IndustryTile industry={industry} as="h2" />
+          {/* The first takes two columns, so seven fill the grid with no gap. */}
+          <Reveal as="ul" stagger={80} className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {industries.map((industry, index) => (
+              <li key={industry.slug} id={industry.slug} className={cx(anchor, index === 0 && "col-span-2")}>
+                <IndustryTile industry={industry} wide={index === 0} />
               </li>
             ))}
           </Reveal>

@@ -140,8 +140,9 @@ const industries = {
   groups: [
     {
       heading: "By industry",
-      rows: 3,
+      rows: 4,
       items: [
+        { label: "Restaurants & cafes", href: "/industries/restaurants", description: "Orders, table bookings and reviews, handled" },
         { label: "Retail & e-commerce", href: "/industries/retail", description: "Stores, cart reminders and WhatsApp help" },
         { label: "Real estate & construction", href: "/industries/real-estate", description: "Project-led sites and one list of enquiries" },
         { label: "Manufacturing & distribution", href: "/industries/manufacturing", description: "Quote to cash in one system, with GST" },
@@ -179,12 +180,12 @@ const work = {
       heading: "Featured work",
       rows: 3,
       items: [
-        { label: "Material Matters", href: "/work/material-matters", description: "One ERP for quotes, invoices, buying and the store" },
-        { label: "Material Matters eStore", href: "/work/material-matters-estore", description: "Office chairs online, with GST prices" },
-        { label: "SAGA PowerTrack", href: "/work/powertrack", description: "A store for India, with checkout tested first" },
-        { label: "The Sixty One", href: "/work/whatsapp-assistant", description: "Product news and answers in one WhatsApp chat" },
-        { label: "Enquires CRM", href: "/work/enquires-crm", description: "AI turns emails, chats and voice notes into leads" },
-        { label: "The Box Co", href: "/work/the-box-co", description: "A packaging factory's rates on every product" },
+        { label: "Office Clinicals", href: "/work/office-clinicals", description: "Scroll, and an office gets built in 3D" },
+        { label: "Material Matters", href: "/work/material-matters", description: "One system for quotes, invoices and the store" },
+        { label: "Eubiq", href: "/work/eubiq", description: "Hospital panels, shown in every finish" },
+        { label: "SAGA", href: "/work/saga", description: "A film-led site that hands buyers to the store" },
+        { label: "Malila & Co.", href: "/work/malila", description: "A food and fitness app, as a working prototype" },
+        { label: "abhiMgaao", href: "/work/abhimgaao", description: "A grocery app, rated 4.8 on Google Play" },
       ],
       all: { label: "View all work", href: "/work" },
     },

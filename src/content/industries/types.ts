@@ -1,4 +1,4 @@
-import type { FaqItem, Figure, IconName, IndustrySlug, OfferingSlug, PageMeta } from "@/content/types";
+import type { FaqItem, Figure, IconName, IndustrySlug, OfferingSlug, PageMeta, ScreenKey } from "@/content/types";
 
 /**
  * One moment in a normal working day and the product or service behind it.
@@ -17,15 +17,12 @@ export type Industry = {
   slug: IndustrySlug;
   /** As in the menu: "Retail & e-commerce". */
   label: string;
-  icon: IconName;
-  /** One line for menus. */
-  short: string;
   meta: PageMeta;
   /** A stock photo that sets the scene, never a client. Focus is the CSS object-position of a wide crop. */
   photo: Figure & { focus?: string };
   hero: { heading: string; lede: string };
-  /** What we would build first, in order, and why it comes first here. */
-  build: readonly { slug: OfferingSlug; why: string }[];
+  /** What we would build first, in order, and why it comes first here. A screen replaces the offering's usual one. */
+  build: readonly { slug: OfferingSlug; why: string; screen?: ScreenKey }[];
   day: { heading: string; steps: readonly DayStep[] };
   faq: readonly FaqItem[];
 };

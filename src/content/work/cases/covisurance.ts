@@ -12,7 +12,6 @@ export const covisurance = {
   services: ["custom-software", "web-platforms"],
   industries: ["healthcare"],
   status: "No longer online.",
-  tint: "#dfeaf0",
   need: "Health cover meant forms, visits and waiting for an answer.",
   made: "A web app to apply, pay the premium and file a claim, with an admin who approves each step.",
   result: "The whole journey, from form to claim, in one place.",

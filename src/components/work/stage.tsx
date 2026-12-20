@@ -1,75 +1,137 @@
-import Image, { type StaticImageData } from "next/image";
+import Image, { getImageProps, type StaticImageData } from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { LoopVideo } from "@/components/media/loop-video";
 import { Illustrative } from "@/components/ui/illustrative";
-import type { ShownCase } from "@/content/work";
+import { casePage, type CaseLook, type ShownCase } from "@/content/work";
 import { cx } from "@/lib/cx";
 import { DrawnScreenArt } from "./drawn-screens";
 import styles from "./stage.module.css";
 
+/** Wide has the full row to itself. Mini shows the phone alone, for a row that scrolls sideways. */
+export type StageShape = "half" | "wide" | "mini";
+
 type WorkStageProps = {
-  item: Pick<ShownCase, "look" | "tint">;
-  /** Wide is for a project with the full row to itself. */
-  shape?: "half" | "wide";
+  item: Pick<ShownCase, "look" | "phone">;
+  shape?: StageShape;
   /** For the stage that is likely the largest paint on the page. */
   preload?: boolean;
-  className?: string;
+  /** The words on the card. */
+  children: ReactNode;
 };
 
-/** A project on its stage. The whole stage is one picture, named once by its alt text. */
-export function WorkStage({ item: { look, tint }, shape = "half", preload = false, className }: WorkStageProps) {
-  const wide = shape === "wide";
-  const pair = look.frame === "phones" || look.frame === "drawn-phones";
-  const sizes = wide ? "(width < 760px) 70vw, 900px" : "(width < 760px) 70vw, 500px";
+type ArtProps<Look = CaseLook> = { look: Look; phone?: StaticImageData; wide: boolean; preload: boolean };
+
+const HALF_SIZES = "(width < 760px) 94vw, 650px";
+
+/** A project's card in the client's own colours: the words first, then the work rising from the foot. */
+export function WorkStage({ item: { look, phone }, shape = "half", preload = false, children }: WorkStageProps) {
+  const art = { look, phone, wide: shape === "wide", preload };
 
   return (
     <div
-      role="img"
-      aria-label={look.alt}
-      className={cx(styles.stage, wide && styles.wide, pair && styles.pair, className)}
-      style={{ "--stage-tint": look.frame === "picture" ? look.edge : tint } as CSSProperties}
+      data-dark={look.dark}
+      className={cx(styles.stage, styles[shape], look.dark ? "tone-ink" : "tone-page")}
+      style={{ "--stage-fill": look.background } as CSSProperties}
     >
-      {look.frame === "site" ? (
-        <>
+      <div className={styles.words}>{children}</div>
+      {shape === "mini" && phone ? (
+        <div role="img" aria-label={look.alt} className={cx(styles.art, styles.single)}>
+          <Phone>
+            <Capture image={phone} sizes="240px" preload={preload} />
+          </Phone>
+        </div>
+      ) : (
+        <StageArt {...art} />
+      )}
+    </div>
+  );
+}
+
+/** The picture itself. Each one is named once, by its alt text. */
+function StageArt({ look, phone, wide, preload }: ArtProps) {
+  switch (look.frame) {
+    case "scene":
+      return (
+        <div role="img" aria-label={look.alt} className={cx(styles.art, styles.scene, look.clearLeft && styles.clearLeft)}>
+          {[look.back, look.front].map((layer) => (
+            <Image key={layer.src} src={layer} alt="" sizes={sceneSizes(layer, wide)} preload={preload} />
+          ))}
+        </div>
+      );
+    case "full":
+      return <FullArt look={look} wide={wide} preload={preload} />;
+    case "site":
+      return (
+        <div role="img" aria-label={look.alt} className={cx(styles.art, styles.site)}>
           <Browser address={look.address} whole={look.desktop.height < look.desktop.width}>
-            <Capture image={look.desktop} sizes={sizes} preload={preload} />
+            <Capture image={look.desktop} sizes={wide ? "(width < 760px) 75vw, 760px" : "(width < 760px) 75vw, 520px"} preload={preload} />
           </Browser>
-          {look.phone ? (
+          {phone ? (
             <Phone>
-              <Capture image={look.phone} sizes="240px" preload={preload} />
+              <Capture image={phone} sizes="200px" preload={preload} />
             </Phone>
           ) : null}
-        </>
-      ) : null}
-      {look.frame === "phones"
-        ? look.screens.map((image) => (
-            <Phone key={image.src}>
-              <Capture image={image} sizes="300px" preload={preload} />
-            </Phone>
-          ))
-        : null}
-      {look.frame === "drawn-phones"
-        ? look.screens.map((name) => (
+        </div>
+      );
+    case "drawn":
+      return (
+        <div role="img" aria-label={look.alt} className={cx(styles.art, styles.site)}>
+          <Browser address={look.address} whole>
+            <DrawnScreenArt name={look.screen} />
+          </Browser>
+          <Illustrative className={styles.tag} />
+        </div>
+      );
+    case "drawn-phones":
+      return (
+        <div role="img" aria-label={look.alt} className={cx(styles.art, styles.pair)}>
+          {look.screens.map((name) => (
             <Phone key={name}>
               <DrawnScreenArt name={name} />
             </Phone>
-          ))
-        : null}
-      {look.frame === "drawn" ? (
-        <Browser address={look.address} whole>
-          <DrawnScreenArt name={look.screen} />
-        </Browser>
-      ) : null}
-      {look.frame === "picture" ? (
-        <Image src={look.picture} alt="" fill sizes={wide ? "100vw" : "(width < 760px) 92vw, 640px"} preload={preload} className={styles.picture} />
-      ) : null}
-      {look.frame.startsWith("drawn") ? (
-        <Illustrative className="absolute top-3 right-3 rounded-pill bg-paper/90 px-2.5 py-1" />
+          ))}
+          <Illustrative className={styles.tag} />
+        </div>
+      );
+  }
+}
+
+/** Most scenes are 1280px wide, the same shape as their box. A wider one shows that much larger. */
+function sceneSizes({ width }: StaticImageData, wide: boolean) {
+  const scale = width / 1280;
+  return `(width < 760px) ${Math.round(94 * scale)}vw, ${Math.round((wide ? 800 : 650) * scale)}px`;
+}
+
+/** A picture edge to edge. Its film plays over it, so the picture stands alone until the film has a frame to show. */
+function FullArt({ look, wide, preload }: ArtProps<Extract<CaseLook, { frame: "full" }>>) {
+  const { film } = look;
+  const common = { alt: look.alt, loading: preload ? "eager" : "lazy", fetchPriority: preload ? "high" : "auto" } as const;
+  const { alt, ...narrow } = getImageProps({ ...common, src: look.narrow, sizes: HALF_SIZES }).props;
+  const row = getImageProps({ ...common, src: look.wide, sizes: "(width < 1440px) 94vw, 1320px" }).props;
+
+  return (
+    <div className={cx(styles.art, styles.full)}>
+      <picture>
+        {wide ? (
+          <source media="(width >= 47.5rem)" srcSet={row.srcSet} sizes={row.sizes} width={row.width} height={row.height} />
+        ) : null}
+        <img {...narrow} alt={alt} />
+      </picture>
+      {film ? (
+        <LoopVideo
+          src={wide ? film.wide : film.narrow}
+          phoneSrc={wide ? film.narrow : undefined}
+          playLabel={casePage.film.play}
+          pauseLabel={casePage.film.pause}
+          button="round"
+          className={styles.reel}
+        />
       ) : null}
     </div>
   );
 }
 
-/** A browser window. whole shows all of a 16:10 screen instead of running off the stage. */
+/** A browser window. whole shows all of a 16:10 screen instead of running off the card. */
 function Browser({ address, whole, children }: { address: string; whole?: boolean; children: ReactNode }) {
   return (
     <div className={cx(styles.browser, whole && styles.whole)}>

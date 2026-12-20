@@ -18,6 +18,8 @@ import { WhatsappScreen } from "./whatsapp-screen";
 const screens: Record<ScreenKey, ComponentType> = {
   whatsapp: WhatsappScreen,
   voice: VoiceScreen,
+  "whatsapp-restaurant": () => <WhatsappScreen chat="restaurant" />,
+  "voice-restaurant": () => <VoiceScreen call="restaurant" />,
   leads: LeadsScreen,
   erp: ErpScreen,
   store: StoreScreen,

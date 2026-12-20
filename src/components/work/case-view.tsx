@@ -4,18 +4,19 @@ import { Reveal } from "@/components/motion/reveal";
 import { OfferingScreen } from "@/components/offering/screens";
 import { Breadcrumb } from "@/components/sections/breadcrumb";
 import { ContactBand } from "@/components/sections/contact-band";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Illustrative } from "@/components/ui/illustrative";
 import { JsonLd } from "@/components/ui/json-ld";
-import { TextLink } from "@/components/ui/text-link";
+import { SmartLink } from "@/components/ui/smart-link";
 import { organizationRef } from "@/content/global";
-import { casePage, nextCase, type WorkCase } from "@/content/work";
+import { casePage, isShown, nextCases, type WorkCase } from "@/content/work";
 import { cx } from "@/lib/cx";
 import { site } from "@/lib/site";
 import { WorkStage } from "./stage";
 import { WorkTile } from "./tile";
 
-/** One project: its name and its stage, the story in three short blocks, the figures, a closer look, and the next one. */
+/** One project: its card opened up, the story in three short blocks, a closer look, and the next two. */
 export function CaseView({ item }: { item: WorkCase }) {
   const path = `/work/${item.slug}` as const;
   const facts = (["client", "place", "year", "status"] as const).filter((key) => item[key]);
@@ -28,9 +29,21 @@ export function CaseView({ item }: { item: WorkCase }) {
     creator: organizationRef,
   };
 
+  const title = (
+    <>
+      <h1 className="text-page text-balance">{item.name}</h1>
+      <p className="mt-3 max-w-[28em] text-lede text-pretty text-current/80 sm:mt-4">{item.line}</p>
+      {item.live ? (
+        <ButtonLink href={item.live.href} className="mt-5 sm:mt-7">
+          {item.live.label}
+        </ButtonLink>
+      ) : null}
+    </>
+  );
+
   return (
     <>
-      <header className="pt-8 sm:pt-16">
+      <header className="pt-6 sm:pt-10">
         <Container>
           <Breadcrumb
             items={[
@@ -38,26 +51,23 @@ export function CaseView({ item }: { item: WorkCase }) {
               { label: item.name, href: path },
             ]}
           />
-          <div className="mt-3 grid gap-x-16 gap-y-8 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
-            <div>
-              <h1 className="text-hero text-balance">{item.name}</h1>
-              <p className="mt-4 max-w-[28em] text-lede text-pretty text-copy sm:mt-6">{item.line}</p>
-              {item.live ? (
-                <TextLink href={item.live.href} className="mt-3">
-                  {item.live.label}
-                </TextLink>
-              ) : null}
-            </div>
-            <dl className="grid gap-3 text-small max-lg:sm:grid-cols-2">
-              {facts.map((key) => (
-                <div key={key} className="grid grid-cols-[4.5rem_1fr] gap-3">
-                  <dt className="text-muted">{casePage.facts[key]}</dt>
-                  <dd>{item[key]}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="mt-3 sm:mt-5">
+            {isShown(item) ? (
+              <WorkStage item={item} shape="wide" preload>
+                {title}
+              </WorkStage>
+            ) : (
+              title
+            )}
           </div>
-          {item.look ? <WorkStage item={{ look: item.look, tint: item.tint }} shape="wide" preload className="mt-10 sm:mt-14" /> : null}
+          <dl className="mt-6 grid grid-cols-1 gap-x-10 gap-y-3 text-small sm:mt-8 sm:flex sm:flex-wrap sm:gap-x-16">
+            {facts.map((key) => (
+              <div key={key} className="max-sm:grid max-sm:grid-cols-[4.5rem_1fr] max-sm:gap-3">
+                <dt className="text-muted">{casePage.facts[key]}</dt>
+                <dd>{item[key]}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </header>
 
@@ -113,6 +123,20 @@ export function CaseView({ item }: { item: WorkCase }) {
               <h2 className="text-heading">{casePage.stack}</h2>
               <p className="mt-5 text-lede text-pretty text-copy sm:mt-6">{item.stack.join(", ")}.</p>
               <p className="mt-5 max-w-[36em] text-small text-muted">{item.credit}</p>
+              {item.photos ? (
+                <p className="mt-3 max-w-[44em] text-caption text-muted">
+                  {casePage.photos}{" "}
+                  {item.photos.map((photo, index) => (
+                    <span key={photo.href}>
+                      {index ? "; " : null}
+                      <SmartLink href={photo.href} className="underline decoration-current/40 underline-offset-2 hover:text-ink">
+                        {photo.label}
+                      </SmartLink>
+                    </span>
+                  ))}
+                  .
+                </p>
+              ) : null}
             </div>
           </div>
         </Container>
@@ -123,7 +147,13 @@ export function CaseView({ item }: { item: WorkCase }) {
           <h2 id="next-heading" className="mb-6 text-heading sm:mb-8">
             {casePage.next}
           </h2>
-          <WorkTile item={nextCase(item)} shape="wide" />
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
+            {nextCases(item).map((next) => (
+              <li key={next.slug}>
+                <WorkTile item={next} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -133,11 +163,14 @@ export function CaseView({ item }: { item: WorkCase }) {
   );
 }
 
-/** More of the project: its film, its screens on the client's colour, and a drawn view of a private system. */
+/** More of the project: an app's own screens, its film, a drawn view of a private system, and close-ups. */
 function CaseLooks({ item }: { item: WorkCase }) {
-  const { film, shots } = item;
+  const { film, look, screens, shots } = item;
   const system = item.slug === "material-matters";
-  if (!film && !shots.length && !system) return null;
+  if (!film && !screens && !shots.length && !system) return null;
+
+  const tone = look?.dark ? "tone-ink" : "tone-page";
+  const fill = { background: look?.background };
 
   return (
     <section aria-labelledby="shots-heading" className="pb-section">
@@ -145,16 +178,20 @@ function CaseLooks({ item }: { item: WorkCase }) {
         <h2 id="shots-heading" className="sr-only">
           {casePage.shots}
         </h2>
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:gap-8">
-          {system ? (
-            <figure className="rounded-[12px] p-4 sm:p-10 md:col-span-2 lg:px-24 lg:py-16" style={{ background: item.tint }}>
-              <div aria-hidden="true">
-                <OfferingScreen screen="erp" />
-              </div>
-              <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-small">
-                {casePage.system}
-                <Illustrative />
-              </figcaption>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
+          {screens ? (
+            <figure className={cx("rounded-[1.25rem] py-8 sm:py-12 md:col-span-2 lg:py-16", tone)} style={fill}>
+              <ul
+                tabIndex={0}
+                className="flex snap-x gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:gap-6 sm:px-10 lg:justify-center lg:px-14 [&::-webkit-scrollbar]:hidden"
+              >
+                {screens.map((screen) => (
+                  <li key={screen.alt} className="w-[11.5rem] flex-none snap-center sm:w-[13.5rem] lg:w-auto lg:max-w-[15.5rem] lg:flex-1 lg:even:mt-10">
+                    <Image src={screen.image} alt={screen.alt} sizes="250px" className="h-auto w-full" />
+                  </li>
+                ))}
+              </ul>
+              <figcaption className="mt-6 px-6 text-center text-small text-current/80 sm:mt-8">{casePage.screens}</figcaption>
             </figure>
           ) : null}
           {film ? (
@@ -166,12 +203,24 @@ function CaseLooks({ item }: { item: WorkCase }) {
               className="md:col-span-2"
             />
           ) : null}
+          {system ? (
+            <figure className={cx("rounded-[1.25rem] p-4 sm:p-10 md:col-span-2 lg:px-24 lg:py-16", tone)} style={fill}>
+              <div aria-hidden="true">
+                <OfferingScreen screen="erp" />
+              </div>
+              <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-small">
+                {casePage.system}
+                <Illustrative />
+              </figcaption>
+            </figure>
+          ) : null}
           {shots.map((shot, index) => (
             <figure
               key={shot.alt}
-              style={{ background: item.tint }}
+              style={shot.bleed ? undefined : fill}
               className={cx(
-                "grid place-items-center rounded-[12px] p-5 sm:p-10",
+                "relative grid place-items-center overflow-hidden rounded-[1.25rem]",
+                !shot.bleed && "p-5 sm:p-10",
                 // An odd one out takes the full row.
                 shots.length % 2 === 1 && index === 0 && "md:col-span-2 lg:px-24",
               )}
@@ -179,9 +228,14 @@ function CaseLooks({ item }: { item: WorkCase }) {
               <Image
                 src={shot.image}
                 alt={shot.alt}
-                sizes="(width < 760px) 92vw, 640px"
-                className="rounded-[8px] shadow-float"
+                sizes="(width < 760px) 94vw, 650px"
+                className={shot.bleed ? "size-full object-cover" : "rounded-[8px] shadow-float"}
               />
+              {shot.caption ? (
+                <figcaption className="absolute bottom-4 left-4 rounded-pill bg-paper/90 px-3.5 py-1.5 text-small font-medium text-ink md:bottom-6 md:left-6">
+                  {shot.caption}
+                </figcaption>
+              ) : null}
             </figure>
           ))}
         </div>

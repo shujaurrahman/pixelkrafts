@@ -12,7 +12,7 @@ type FilmPlayerProps = {
   label: string;
   playLabel: string;
   pauseLabel: string;
-  /** The poster, shown until the film has a frame to show. */
+  /** The poster, shown until the film has a frame to show. It sets the size of the frame. */
   children: ReactNode;
 };
 
@@ -36,7 +36,7 @@ export function FilmPlayer({ src, label, playLabel, pauseLabel, children }: Film
   }, []);
 
   return (
-    <div className="relative aspect-video overflow-hidden bg-ink">
+    <div className="relative overflow-hidden bg-ink">
       {children}
       {loop ? (
         <div className="absolute inset-0">

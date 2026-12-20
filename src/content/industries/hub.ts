@@ -5,7 +5,7 @@ export const industriesHub = {
   meta: {
     title: "Industries we build for",
     description:
-      "Software and AI for retail, real estate, manufacturing, exports, education and healthcare: what we would build first in each, and the work behind it.",
+      "Software and AI for restaurants, retail, real estate, manufacturing, exports, education and healthcare: what we would build first, and the work behind it.",
   },
   hero: {
     heading: "Software for the way",

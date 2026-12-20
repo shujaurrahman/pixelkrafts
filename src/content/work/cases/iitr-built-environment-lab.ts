@@ -14,9 +14,9 @@ export const iitrBuiltEnvironmentLab = {
   services: ["web-platforms"],
   industries: ["education"],
   live: { label: "Visit the lab's site", href: "https://builtandenvironmentlab.vercel.app/" },
-  tint: "#dce5dd",
   look: {
     frame: "site",
+    background: "linear-gradient(#e8f0e8, #b9cebc)",
     address: "builtandenvironmentlab.vercel.app",
     alt: "The Built Environment Laboratory's website, with a photo of the lab.",
     desktop: cover,

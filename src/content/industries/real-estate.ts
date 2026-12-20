@@ -5,8 +5,6 @@ import type { Industry } from "./types";
 export const realEstate: Industry = {
   slug: "real-estate",
   label: "Real estate & construction",
-  icon: "building",
-  short: "Project-led sites and one list of enquiries",
   meta: {
     title: "Software for real estate and construction",
     description:
@@ -15,7 +13,7 @@ export const realEstate: Industry = {
   photo: {
     image: photo,
     alt: "Three men at a building site reading a floor plan spread on a car bonnet, with a half-built brick house behind them.",
-    focus: "50% 45%",
+    focus: "8% 45%",
   },
   hero: {
     heading: "Software for real estate and construction.",

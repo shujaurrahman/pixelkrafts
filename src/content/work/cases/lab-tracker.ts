@@ -13,7 +13,6 @@ export const labTracker = {
   industries: ["education"],
   status: "Archived.",
   live: { label: "See the code on GitHub", href: "https://github.com/azmisaud/LabTracker" },
-  tint: "#e1e8ee",
   need: "Teachers were checking each student's weekly lab work by hand.",
   made: "A system that reads the work from each student's GitHub and writes the report.",
   result: "Teachers spend far less time on reports.",

@@ -4,6 +4,7 @@ Stock photos from Pexels, used under the Pexels License (free for commercial use
 
 | File | Photo | Photographer | Notes |
 | --- | --- | --- | --- |
+| `restaurants.webp` | [Delicious Variety of Indian Cuisine on Table](https://www.pexels.com/photo/delicious-variety-of-indian-cuisine-on-table-32083370/) | [Valeria Boltneva](https://www.pexels.com/@valeriya/) | |
 | `retail.webp` | [Colorful Textile Shop with Happy Merchants](https://www.pexels.com/photo/colorful-textile-shop-with-happy-merchants-40841172/) | [Mahmudul Hasan](https://www.pexels.com/@mhshorol/) | Right edge cropped to remove a shop's payment QR code, card-network stickers and phone number. |
 | `real-estate.webp` | [Men Standing and Looking at Paper on Car](https://www.pexels.com/photo/men-standing-and-looking-at-paper-on-car-24525165/) | [Nishant Aneja](https://www.pexels.com/@nishantaneja/) | Sahibzada Ajit Singh Nagar, Punjab. Cropped to 3:2, lightly softened to reduce phone noise. |
 | `manufacturing.webp` | [Women working at a textile factory computer station](https://www.pexels.com/photo/women-working-at-a-textile-factory-computer-station-31321047/) | [EqualStock IN](https://www.pexels.com/@equalstock/) | |

@@ -5,8 +5,6 @@ import type { Industry } from "./types";
 export const education: Industry = {
   slug: "education",
   label: "Education",
-  icon: "graduation",
-  short: "Searchable sites and answers from your documents",
   meta: {
     title: "Software for schools, colleges and research labs",
     description:
@@ -15,7 +13,7 @@ export const education: Industry = {
   photo: {
     image: photo,
     alt: "A student in glasses reading a book between library shelves.",
-    focus: "50% 30%",
+    focus: "85% 30%",
   },
   hero: {
     heading: "Software for education.",

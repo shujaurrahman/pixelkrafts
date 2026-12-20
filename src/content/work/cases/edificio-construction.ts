@@ -1,6 +1,7 @@
+import narrow from "@/assets/work/edificio-construction/card-narrow.webp";
+import wide from "@/assets/work/edificio-construction/card-wide.webp";
 import shot1 from "@/assets/work/edificio-construction/gallery-2.webp";
 import shot2 from "@/assets/work/edificio-construction/gallery-3.webp";
-import desktop from "@/assets/work/edificio-construction/page.webp";
 import phone from "@/assets/work/edificio-construction/page-phone.webp";
 import type { WorkCase } from "../types";
 
@@ -16,14 +17,14 @@ export const edificioConstruction = {
   services: ["web-platforms"],
   industries: ["real-estate"],
   live: { label: "Visit the site", href: "https://edificiocmi.com/" },
-  tint: "#f1dfba",
   look: {
-    frame: "site",
-    address: "edificiocmi.com",
-    alt: "Edificio's website: a building site under the heading Building the Future, in a browser and on a phone.",
-    desktop,
-    phone,
+    frame: "full",
+    background: "#fbe9c0",
+    alt: "Edificio's website running off a laptop and down over a ledge, from Building the Future to the industries they build for.",
+    wide,
+    narrow,
   },
+  phone,
   need: "A construction firm wanted its finished jobs to do the talking, on a site that opens fast anywhere.",
   made: "A new website with a page for each job, a photo gallery and a catalogue to download.",
   result: "Clients see real jobs in a tap. The old web links still work, and we still look after the site.",

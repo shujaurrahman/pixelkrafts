@@ -41,11 +41,9 @@ export type IconName =
   | "code"
   | "users"
   | "building"
-  | "factory"
   | "globe"
   | "bag"
-  | "graduation"
-  | "heart"
+  | "cutlery"
   | "truck"
   | "chart"
   | "clock"
@@ -69,6 +67,7 @@ export type IconName =
   | "star";
 
 export type CaseSlug =
+  | "office-clinicals"
   | "malila"
   | "material-matters"
   | "material-matters-estore"
@@ -106,7 +105,14 @@ type InsightSlug =
 export type LocationSlug = "new-delhi" | "saint-john";
 
 // The industries with a page under /industries.
-export type IndustrySlug = "retail" | "real-estate" | "manufacturing" | "exports" | "education" | "healthcare";
+export type IndustrySlug =
+  | "restaurants"
+  | "retail"
+  | "real-estate"
+  | "manufacturing"
+  | "exports"
+  | "education"
+  | "healthcare";
 
 // Next.js types a dynamic route only through its literal path, so each
 // service, case, article and location page is spelled out by slug.
@@ -156,6 +162,8 @@ export type Film = { label: string; caption: string; loopSrc: string; poster: Fi
 export type ScreenKey =
   | "whatsapp"
   | "voice"
+  | "whatsapp-restaurant"
+  | "voice-restaurant"
   | "leads"
   | "erp"
   | "store"

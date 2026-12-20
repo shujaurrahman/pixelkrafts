@@ -1,7 +1,7 @@
+import narrow from "@/assets/work/saga/card-narrow.webp";
+import wide from "@/assets/work/saga/card-wide.webp";
 import shot1 from "@/assets/work/saga/gallery-2.webp";
 import shot2 from "@/assets/work/saga/gallery-3.webp";
-import desktop from "@/assets/work/saga/page.webp";
-import phone from "@/assets/work/saga/page-phone.webp";
 import type { WorkCase } from "../types";
 
 export const saga = {
@@ -16,13 +16,14 @@ export const saga = {
   services: ["web-platforms"],
   industries: ["manufacturing", "retail"],
   live: { label: "Visit the site", href: "https://www.61saga.com/" },
-  tint: "#0e1a33",
   look: {
-    frame: "site",
-    address: "61saga.com",
-    alt: "SAGA's website: light trails on a dark road under the line Designed in UAE, in a browser and on a phone.",
-    desktop,
-    phone,
+    frame: "full",
+    background: "#06060b",
+    dark: true,
+    alt: "SAGA's website on a laptop and a phone in a dark room, its film playing on both screens.",
+    wide,
+    narrow,
+    film: { wide: "/media/saga-wide.mp4", narrow: "/media/saga-narrow.mp4" },
   },
   need: "SAGA wanted its product to look its best and still send each visitor somewhere useful.",
   made: "A website led by film and product images, with one tap to the store, WhatsApp or the catalogue.",

@@ -1,7 +1,6 @@
 import { HomeAiSearch } from "@/components/home/ai-search";
+import { HomeAutomation } from "@/components/home/automation";
 import { HomeHero } from "@/components/home/hero";
-import { HomeIdeas } from "@/components/home/ideas";
-import { HomeIndustries } from "@/components/home/industries";
 import { HomeServices } from "@/components/home/services";
 import { HomeWork } from "@/components/home/work";
 import { ContactBand } from "@/components/sections/contact-band";
@@ -25,10 +24,9 @@ export default function HomePage() {
       <HomeHero {...homePage.hero} />
       <ProofStrip />
       <HomeWork {...homePage.work} />
-      <HomeServices {...homePage.services} />
       <HomeAiSearch {...homePage.aiSearch} />
-      <HomeIdeas {...homePage.ideas} />
-      <HomeIndustries {...homePage.industries} />
+      <HomeAutomation {...homePage.automation} />
+      <HomeServices {...homePage.services} />
       <Voices />
       <ContactBand />
     </main>

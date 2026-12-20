@@ -5,8 +5,6 @@ import type { Industry } from "./types";
 export const manufacturing: Industry = {
   slug: "manufacturing",
   label: "Manufacturing & distribution",
-  icon: "factory",
-  short: "Quote to cash in one system, with GST",
   meta: {
     title: "Software for manufacturers and distributors",
     description:
@@ -15,7 +13,7 @@ export const manufacturing: Industry = {
   photo: {
     image: photo,
     alt: "Two smiling factory workers in blue uniforms and hairnets at a computer desk with a barcode scanner.",
-    focus: "50% 35%",
+    focus: "62% 35%",
   },
   hero: {
     heading: "Software for manufacturers and distributors.",
