@@ -16,7 +16,7 @@ const chip = "inline-flex items-center gap-1.5 rounded-pill border border-line b
  */
 export function BlockArt({ visual }: { visual: BlockVisual }) {
   return (
-    <div aria-hidden="true" className="relative grid h-52 place-items-center overflow-hidden rounded-[12px] bg-panel-2 px-5 sm:h-60">
+    <div aria-hidden="true" className="relative grid h-52 grid-cols-1 place-items-center overflow-hidden rounded-[12px] bg-panel-2 px-5 sm:h-60">
       <Art visual={visual} />
     </div>
   );
@@ -88,7 +88,7 @@ function Art({ visual }: { visual: BlockVisual }) {
       const many = visual.from.length > 1;
       return (
         <div className="flex w-full max-w-[18rem] items-center justify-between gap-2">
-          <ul className="grid min-w-0 gap-1.5">
+          <ul className="grid min-w-0 grid-cols-1 gap-1.5">
             {visual.from.map((item, index) => (
               <li key={item} className={cx(chip, !many && "border-brand/40 bg-brand-soft", styles.pop)} style={order(index)}>
                 <span className="truncate">{item}</span>
@@ -99,7 +99,7 @@ function Art({ visual }: { visual: BlockVisual }) {
             <path d="M2 6 H38" fill="none" stroke="currentColor" strokeWidth={1.6} strokeDasharray="3 4" className="animate-dash" />
             <path d="M37 2 L43 6 L37 10" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <ul className="grid min-w-0 gap-1.5">
+          <ul className="grid min-w-0 grid-cols-1 gap-1.5">
             {visual.to.map((item, index) => (
               <li
                 key={item}

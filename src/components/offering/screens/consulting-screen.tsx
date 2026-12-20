@@ -64,8 +64,8 @@ export function ConsultingScreen() {
             {questions.map((question, index) => (
               <li
                 key={question.text}
-                className={cx("flex items-center gap-3 rounded-card border border-line bg-paper px-3.5 py-3 text-small", appear(step === 0))}
-                style={{ transitionDelay: `${index * 350}ms` }}
+                className={cx("flex flex-1 items-center gap-3 rounded-card border border-line bg-paper px-3.5 py-3 text-small", appear(step === 0))}
+                style={{ transitionDelay: `${index * 80}ms` }}
               >
                 <span className="grid size-8 flex-none place-items-center rounded-sm bg-panel-2 text-brand">
                   <Icon name={question.icon} className="size-4" />
@@ -86,7 +86,7 @@ export function ConsultingScreen() {
                     part.flag && step === 1 ? "border-brand/40" : "border-line",
                     appear(step === 1),
                   )}
-                  style={{ transitionDelay: `${index * 200}ms` }}
+                  style={{ transitionDelay: `${index * 80}ms` }}
                 >
                   <p className="flex items-center justify-between text-caption font-medium">
                     <span className="flex items-center gap-2">
@@ -102,7 +102,7 @@ export function ConsultingScreen() {
                 </li>
               ))}
             </ul>
-            <div className={cx("rounded-card border border-line bg-paper p-3", appear(step === 1))} style={{ transitionDelay: "900ms" }}>
+            <div className={cx("rounded-card border border-line bg-paper p-3", appear(step === 1))} style={{ transitionDelay: "320ms" }}>
               <p className="text-micro text-slate uppercase">What we checked</p>
               <p className="mt-1.5 text-caption">Code, hosting, security basics, costs and how the team works today.</p>
             </div>
@@ -111,7 +111,7 @@ export function ConsultingScreen() {
           {/* 3. Three ways to answer one question, side by side. */}
           <div className={cx(layer, shown(2))}>
             <p className="text-caption text-slate">CRM: build or buy?</p>
-            <ul className="grid gap-2">
+            <ul className="grid grid-cols-1 gap-2">
               {options.map((option, index) => {
                 const pick = "pick" in option;
                 return (
@@ -122,7 +122,7 @@ export function ConsultingScreen() {
                       pick ? "border-brand/50 ring-1 ring-brand/20" : "border-line",
                       appear(step === 2),
                     )}
-                    style={{ transitionDelay: `${index * 250}ms` }}
+                    style={{ transitionDelay: `${index * 80}ms` }}
                   >
                     <p className="flex items-center justify-between gap-2 text-caption font-medium">
                       {option.name}
@@ -156,7 +156,7 @@ export function ConsultingScreen() {
                 <li
                   key={column.when}
                   className={cx("flex flex-col gap-2 rounded-card border border-line bg-paper p-2.5", appear(step === 3))}
-                  style={{ transitionDelay: `${index * 250}ms` }}
+                  style={{ transitionDelay: `${index * 80}ms` }}
                 >
                   <p className={cx("font-mono text-micro uppercase", index === 0 ? "text-brand" : "text-slate")}>{column.when}</p>
                   {column.items.map((item) => (
@@ -169,7 +169,7 @@ export function ConsultingScreen() {
             </ol>
             <p
               className={cx("flex items-center gap-2 rounded-card bg-ink px-3 py-2.5 text-caption text-paper", appear(step === 3))}
-              style={{ transitionDelay: "800ms" }}
+              style={{ transitionDelay: "240ms" }}
             >
               <Icon name="document" className="size-4" /> Written plan, ready to share with your team
             </p>

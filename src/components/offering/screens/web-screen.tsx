@@ -5,7 +5,7 @@ import { cx } from "@/lib/cx";
 import { appear, Pill, ScreenFrame, Tick, useSteps } from "./kit";
 
 export function WebScreen() {
-  const step = useSteps(5);
+  const step = useSteps(4);
   return (
     <ScreenFrame
       title="yourbusiness.in"
@@ -28,7 +28,7 @@ export function WebScreen() {
             <span>Contact</span>
           </span>
         </div>
-        <div className={cx("mt-6 max-w-md", appear(step >= 0))}>
+        <div className="mt-6 max-w-md">
           <p className="font-display text-heading text-balance">
             Skin and hair care in Lucknow. <span className="text-brand-vivid">Book in 30 seconds.</span>
           </p>
@@ -39,23 +39,19 @@ export function WebScreen() {
         </div>
         <ul className="mt-6 grid grid-cols-3 gap-2">
           {["Certified doctors", "Open 7 days", "Clear prices"].map((item, index) => (
-            <li
-              key={item}
-              className={cx("rounded-card border border-line p-3 text-caption", appear(step >= 2))}
-              style={{ transitionDelay: `${index * 120}ms` }}
-            >
+            <li key={item} className="rounded-card border border-line p-3 text-caption">
               <Icon name={(["shield", "clock", "rupee"] as const)[index]} className="mb-2 size-4 text-brand" />
               {item}
             </li>
           ))}
         </ul>
       </div>
-      <div className={cx("absolute right-4 bottom-4 w-[min(18rem,calc(100%-2rem))] rounded-card border border-line bg-paper p-3 shadow-float", appear(step >= 3))}>
+      <div className={cx("absolute right-4 bottom-4 w-[min(18rem,calc(100%-2rem))] rounded-card border border-line bg-paper p-3 shadow-float", appear(step >= 2))}>
         <p className="flex items-center gap-2 text-caption font-medium">
           <Icon name="inbox" className="size-4 text-brand" /> New enquiry from the website
         </p>
         <p className="mt-1 text-caption text-slate">Meera · hair fall consultation · Saturday</p>
-        <p className={cx("mt-2 flex items-center gap-2 text-micro text-ok", appear(step >= 4))}>
+        <p className={cx("mt-2 flex items-center gap-2 text-micro text-ok", appear(step >= 3))}>
           <Tick className="size-4" /> Sent to the front desk on WhatsApp
         </p>
       </div>

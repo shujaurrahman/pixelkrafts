@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
-import { appear, Pill, ScreenFrame, Tick, Typing, useSteps } from "./kit";
+import { appear, dimUntil, Pill, ScreenFrame, Tick, Typing, useSteps } from "./kit";
 import styles from "./voice-screen.module.css";
 
 // Bar heights in pixels, and a delay for each, so the line looks like speech.
@@ -15,18 +15,18 @@ const bars = [
 type Speaker = "caller" | "agent" | "thinking" | "ended";
 
 // Who is speaking at each step of the call.
-const speakers: readonly Speaker[] = ["caller", "thinking", "agent", "caller", "agent", "ended"];
+const speakers: readonly Speaker[] = ["agent", "caller", "thinking", "agent", "ended"];
 
 const status: Record<Speaker, string> = {
   caller: "Caller speaking",
   agent: "Agent speaking",
-  thinking: "Checking the diary",
+  thinking: "Booking the slot",
   ended: "Call ended · 1:12",
 };
 
-type LineProps = { from: "caller" | "agent"; on: boolean; said: string; meaning: string; className?: string };
+type LineProps = { from: "caller" | "agent"; on?: boolean; said: string; meaning: string; className?: string };
 
-function Line({ from, on, said, meaning, className = "flex" }: LineProps) {
+function Line({ from, on = true, said, meaning, className = "flex" }: LineProps) {
   return (
     <div className={cx(className, from === "agent" && "justify-end", appear(on))}>
       <div
@@ -45,7 +45,7 @@ function Line({ from, on, said, meaning, className = "flex" }: LineProps) {
 
 function Wave({ speaker }: { speaker: Speaker }) {
   const talking = speaker === "caller" || speaker === "agent";
-  // While the agent checks the diary the line goes quiet. Once the call ends
+  // While the agent books the slot the line goes quiet. Once the call ends
   // it holds still, as a recording of the call.
   return (
     <div
@@ -67,13 +67,14 @@ function Wave({ speaker }: { speaker: Speaker }) {
   );
 }
 
-function Note({ on, children, className }: { on: boolean; children: ReactNode; className?: string }) {
-  return <div className={cx("rounded-card px-3 py-2.5 text-caption", appear(on), className)}>{children}</div>;
+function Note({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cx("rounded-card px-3 py-2.5 text-caption", className)}>{children}</div>;
 }
 
 export function VoiceScreen() {
-  const step = useSteps(6, { interval: 1700 });
+  const step = useSteps(speakers.length, { interval: 1700 });
   const speaker = speakers[step] ?? "ended";
+  const booked = step >= 3;
   const ended = speaker === "ended";
 
   return (
@@ -115,38 +116,36 @@ export function VoiceScreen() {
       <div className="flex flex-1 flex-col gap-2.5 p-4">
         <Line
           from="caller"
-          on={step >= 0}
           said="Namaste. Kya Friday shaam ko appointment mil sakta hai?"
           meaning="Hello. Can I get an appointment on Friday evening?"
         />
         <Line
           from="agent"
-          on={step >= 2}
           said="Ji haan, Friday shaam 6 baje ka slot khaali hai. Book kar doon?"
           meaning="Yes, Friday at 6 p.m. is free. Shall I book it?"
         />
         {/* On a phone the screen is narrower, so the short reply is left out to fit. */}
         <Line
           from="caller"
-          on={step >= 3}
+          on={step >= 1}
           said="Haan, kar dijiye. Naam Neha Sharma."
           meaning="Yes, please. My name is Neha Sharma."
           className="hidden sm:flex"
         />
 
         <div className="mt-auto grid gap-2">
-          <Note on={step >= 4} className="flex items-center gap-2 border border-line bg-paper">
-            <Tick />
+          <Note className="flex items-center gap-2 border border-line bg-paper">
+            <Tick done={booked} />
             <span className="w-0 min-w-0 flex-1 truncate">
-              <span className="font-medium">Booked</span> · Cleaning, Friday 6 p.m.<span className="hidden sm:inline"> · Neha Sharma</span>
+              <span className="font-medium">{booked ? "Booked" : "Open slot"}</span> · Cleaning, Friday 6 p.m.<span className="hidden sm:inline"> · Neha Sharma</span>
             </span>
-            <span className="hidden sm:contents">
+            <span className={cx("hidden sm:block", appear(booked))}>
               <Pill>
                 <Icon name="mail" className="size-3" /> Confirmed
               </Pill>
             </span>
           </Note>
-          <Note on={step >= 5} className="bg-ink text-paper">
+          <Note className={cx("bg-ink text-paper", dimUntil(ended))}>
             <p className="flex items-center gap-1.5 text-micro text-on-ink-muted">
               <Icon name="whatsapp" className="size-3.5 text-brand-bright" /> Call note sent to your WhatsApp
             </p>

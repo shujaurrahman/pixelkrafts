@@ -2,9 +2,9 @@
 
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
-import { appear, Pill, ScreenFrame, Tick, Typing, useSteps } from "./kit";
+import { appear, dimUntil, Pill, ScreenFrame, Tick, Typing, useSteps } from "./kit";
 
-function Bubble({ from, on, children }: { from: "customer" | "agent"; on: boolean; children: React.ReactNode }) {
+function Bubble({ from, on = true, children }: { from: "customer" | "agent"; on?: boolean; children: React.ReactNode }) {
   return (
     <div className={cx("flex", from === "agent" && "justify-end", appear(on))}>
       <div
@@ -20,7 +20,7 @@ function Bubble({ from, on, children }: { from: "customer" | "agent"; on: boolea
 }
 
 export function WhatsappScreen() {
-  const step = useSteps(6);
+  const step = useSteps(4);
   return (
     <ScreenFrame
       title="WhatsApp Business"
@@ -38,28 +38,26 @@ export function WhatsappScreen() {
         <Pill tone="ok">Online</Pill>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <Bubble from="customer" on={step >= 0}>
+        <Bubble from="customer">
           Hi! Is the 2 m track in black in stock? What is the price?
         </Bubble>
-        <div className={cx("flex justify-end", step === 1 ? "opacity-100" : "hidden")}>
-          <span className="rounded-card bg-brand-soft px-3.5 py-3 text-slate">
-            <Typing />
-          </span>
-        </div>
-        <Bubble from="agent" on={step >= 2}>
+        <Bubble from="agent">
           Yes, 14 in stock. ₹2,450 each, delivered to Pune in 2 days. Shall I reserve one for you?
           <span className="mt-1.5 flex items-center gap-1 text-micro text-slate">
             <Icon name="document" className="size-3" /> From your price list
           </span>
         </Bubble>
-        <Bubble from="customer" on={step >= 3}>
-          I need 40 for an office. Can someone call me?
-        </Bubble>
-        <Bubble from="agent" on={step >= 4}>
+        <Bubble from="customer">I need 40 for an office. Can someone call me?</Bubble>
+        <div className={cx("justify-end", step === 1 ? "flex" : "hidden")}>
+          <span className="rounded-card bg-brand-soft px-3.5 py-3 text-slate">
+            <Typing />
+          </span>
+        </div>
+        <Bubble from="agent" on={step >= 2}>
           Of course. I have passed this to Priya in sales. She will call you shortly.
         </Bubble>
-        <div className={cx("mt-auto flex items-center justify-center gap-2 text-caption text-slate", appear(step >= 5))}>
-          <Tick /> Handed to Priya, with the full chat attached
+        <div className={cx("mt-auto flex items-center justify-center gap-2 text-caption text-slate", dimUntil(step >= 3))}>
+          <Tick done={step >= 3} /> Handed to Priya, with the full chat attached
         </div>
       </div>
     </ScreenFrame>

@@ -78,16 +78,14 @@ export const homePage = {
   },
   work: {
     heading: "Selected work",
-    // A wide project takes the full row; the others sit in pairs.
+    // Five clients, one of each kind: a business system, a store, an app, an AI
+    // assistant and a website. A wide project takes the full row; the others sit in pairs.
     items: [
       { slug: "material-matters", wide: true },
-      { slug: "powertrack" },
       { slug: "the-box-co" },
       { slug: "abhimgaao" },
       { slug: "whatsapp-assistant" },
-      { slug: "zivaana" },
-      { slug: "saga" },
-      { slug: "edificio-construction", wide: true },
+      { slug: "edificio-construction" },
     ] as readonly { slug: CaseSlug; wide?: boolean }[],
   },
   services: {

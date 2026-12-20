@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
-import { appear, Pill, ScreenFrame, Typing, useSteps } from "./kit";
+import { dimUntil, Pill, ScreenFrame, Typing, useSteps } from "./kit";
 
 const rows = [
   ["INV-1042", "Nova Interiors", "₹1,24,500"],
@@ -11,7 +11,7 @@ const rows = [
 ] as const;
 
 export function AssistantScreen() {
-  const step = useSteps(4, { interval: 1700 });
+  const step = useSteps(3, { interval: 1900 });
   return (
     <ScreenFrame
       title="Team Brain"
@@ -27,17 +27,17 @@ export function AssistantScreen() {
         </Pill>
       </div>
       <div className="flex flex-1 flex-col gap-4 p-4">
-        <div className={cx("ms-auto max-w-[80%] rounded-card rounded-tr-xs bg-ink px-3.5 py-2.5 text-small text-paper", appear(step >= 0))}>
+        <div className="ms-auto max-w-[80%] rounded-card rounded-tr-xs bg-ink px-3.5 py-2.5 text-small text-paper">
           Which orders from Pune are still unpaid?
         </div>
-        <div className={cx("flex flex-wrap items-center gap-2 text-caption text-slate", appear(step >= 1))}>
-          {step === 1 ? <Typing className="text-brand" /> : <Icon name="search" className="size-4" />}
+        <div className="flex flex-wrap items-center gap-2 text-caption text-slate">
+          {step === 0 ? <Typing className="text-brand" /> : <Icon name="search" className="size-4" />}
           Searched
           <Pill>Orders</Pill>
           <Pill>Invoices</Pill>
           <Pill>Customers</Pill>
         </div>
-        <div className={cx("max-w-[92%] rounded-card rounded-tl-xs border border-line bg-paper p-4 shadow-lift", appear(step >= 2))}>
+        <div className={cx("max-w-[92%] rounded-card rounded-tl-xs border border-line bg-paper p-4 shadow-lift", dimUntil(step >= 1))}>
           <p className="text-small">
             <span className="font-medium">3 orders from Pune are unpaid</span>, worth ₹2,86,000 in total. The oldest is 21 days overdue.
           </p>
@@ -50,7 +50,7 @@ export function AssistantScreen() {
               </li>
             ))}
           </ul>
-          <div className={cx("mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3", appear(step >= 3))}>
+          <div className={cx("mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3", dimUntil(step >= 2))}>
             <span className="text-micro text-faint uppercase">Sources</span>
             {rows.map(([invoice]) => (
               <Pill key={invoice} tone="brand">

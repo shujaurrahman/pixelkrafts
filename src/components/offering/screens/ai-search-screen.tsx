@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
-import { appear, Pill, ScreenFrame, StepBar, Tick, Typing, useSteps } from "./kit";
+import { appear, barUntil, dimUntil, Pill, ScreenFrame, StepBar, Tick, Typing, useSteps } from "./kit";
 
 const aiSearchSteps = ["A buyer asks AI", "You are missing", "We publish", "AI names you"] as const;
 
@@ -42,7 +42,7 @@ export function AiSearchScreen({ className }: { className?: string }) {
                 "Here are the top picks:"
               )}
             </p>
-            <ol className={cx("mt-3 space-y-2", appear(step >= 1))}>
+            <ol className="mt-3 space-y-2">
               {(cited ? ["Satchel & Co.", ...before.slice(0, 2)] : before).map((name, index) => {
                 const you = cited && index === 0;
                 return (
@@ -55,7 +55,7 @@ export function AiSearchScreen({ className }: { className?: string }) {
                   >
                     <span className="font-mono text-micro text-slate">{index + 1}</span>
                     <span className="flex-1 font-medium">
-                      {name}
+                      <span className={barUntil(step >= 1)}>{name}</span>
                       {you ? <span className="ms-1.5 text-caption font-normal text-slate">(you)</span> : null}
                     </span>
                     {you ? (
@@ -84,7 +84,7 @@ export function AiSearchScreen({ className }: { className?: string }) {
               {published.map((item, index) => (
                 <li
                   key={item}
-                  className={cx("flex items-center gap-2.5 rounded-sm bg-paper px-3 py-2 text-caption", appear(step === 2))}
+                  className={cx("flex items-center gap-2.5 rounded-sm bg-paper px-3 py-2 text-caption", dimUntil(step === 2))}
                   style={{ transitionDelay: `${200 + index * 250}ms` }}
                 >
                   <Tick /> {item}

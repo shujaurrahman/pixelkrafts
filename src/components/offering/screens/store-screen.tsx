@@ -30,8 +30,8 @@ export function StoreScreen() {
           </span>
         </span>
       </div>
-      <div className="grid gap-5 p-4 sm:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-panel-2 sm:aspect-auto sm:h-56">
+      <div className="grid grid-cols-1 gap-5 p-4 sm:grid-cols-2">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-panel-2 sm:aspect-auto sm:h-[20rem]">
           <div className="absolute inset-x-6 top-1/2 h-2 -translate-y-1/2 rounded-full bg-ink" />
           {[0, 1, 2].map((spot) => (
             <div

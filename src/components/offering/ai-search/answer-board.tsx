@@ -117,7 +117,7 @@ function Board({ demo, engines }: AnswerBoardProps) {
                       isNamed ? "border-brand/40 shadow-[0_16px_36px_-26px_rgb(106_47_240/0.7)]" : "border-line",
                     )}
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 lg:flex-col lg:items-start lg:gap-3">
                       <p className="flex min-w-0 items-center gap-2 text-small font-medium">
                         <AiEngineMark id={answer.id} className="text-base text-ink" />
                         <span className="truncate">{label(answer.id)}</span>

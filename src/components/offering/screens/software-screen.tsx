@@ -3,7 +3,7 @@
 import { Icon } from "@/components/ui/icon";
 import type { IconName } from "@/content/types";
 import { cx } from "@/lib/cx";
-import { appear, Pill, ScreenFrame, useSteps } from "./kit";
+import { dimUntil, Pill, ScreenFrame, useSteps } from "./kit";
 
 const modules: readonly { week: string; name: string; icon: IconName }[] = [
   { week: "Week 1", name: "Orders", icon: "cart" },
@@ -59,7 +59,7 @@ export function SoftwareScreen() {
         </div>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {tiles.map((tile, index) => (
-            <li key={tile.label} className={cx("rounded-card border border-line bg-paper p-3 max-sm:last:hidden", appear(step >= Math.min(index, 2)))}>
+            <li key={tile.label} className={cx("rounded-card border border-line bg-paper p-3 max-sm:last:hidden", dimUntil(step >= index))}>
               <p className="text-micro text-slate">{tile.label}</p>
               <p className="mt-1 font-display text-title">{tile.value}</p>
             </li>
@@ -77,7 +77,7 @@ export function SoftwareScreen() {
                 )}
                 style={{
                   height: `${height}%`,
-                  transform: `scaleY(${step >= 3 ? 1 : 0.25 + step * 0.2})`,
+                  transform: `scaleY(${0.7 + step * 0.1})`,
                   transitionDelay: `${index * 30}ms`,
                 }}
               />

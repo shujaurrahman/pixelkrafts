@@ -184,14 +184,15 @@ function Ask({ step }: { step: number }) {
 
         <div className="grid grid-cols-[minmax(0,1fr)] border-t border-divider p-4 sm:p-5">
           <Layer on={step === 0} label="Sending to 4 assistants">
-            <ul className="flex gap-2.5">
+            <ul className="grid grid-cols-2 gap-2">
               {answers.map((answer, index) => (
                 <li
                   key={answer.id}
                   style={order(index)}
-                  className={cx(styles.ping, "grid size-10 place-items-center rounded-full border border-divider text-muted")}
+                  className={cx(styles.ping, "flex h-10 items-center gap-2.5 rounded-card border border-divider px-3 text-small text-muted")}
                 >
-                  <AiEngineMark id={answer.id} className="size-[1.125rem]" />
+                  <AiEngineMark id={answer.id} className="size-4" />
+                  {engineName(answer.id)}
                 </li>
               ))}
             </ul>
@@ -269,7 +270,7 @@ function Wires({ step }: { step: number }) {
   );
 }
 
-/** Each assistant's answer: thinking, then the names it gives. */
+/** Each assistant's answer: thinking, then the names it gives. A phone shows only whether it names you. */
 function Answers({ step }: { step: number }) {
   return (
     <ul className="grid gap-2.5 sm:grid-cols-2 lg:flex lg:h-[23rem] lg:flex-col">
@@ -302,7 +303,7 @@ function Answers({ step }: { step: number }) {
                 {verdict}
               </span>
             </div>
-            <div className="grid">
+            <div className="grid max-sm:hidden">
               <div data-on={state === "thinking"} className={cx(styles.layer, "flex h-6 items-center gap-2")}>
                 <span className={styles.bar} style={{ width: "44%" }} />
                 <span className={styles.bar} style={{ width: "28%" }} />

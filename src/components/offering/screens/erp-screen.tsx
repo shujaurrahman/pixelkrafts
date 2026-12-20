@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
-import { appear, Pill, ScreenFrame, Tick, useSteps } from "./kit";
+import { appear, dimUntil, Pill, ScreenFrame, Tick, useSteps } from "./kit";
 
 const stages = ["Quote", "Order", "Invoice", "Paid"] as const;
 const titles = ["Quote Q-1042", "Order SO-1042", "Invoice INV-1042", "Invoice INV-1042"] as const;
@@ -35,7 +35,7 @@ export function ErpScreen() {
           </li>
         ))}
       </ol>
-      <div className="grid flex-1 gap-3 p-4 sm:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+      <div className="grid flex-1 grid-cols-1 gap-3 p-4 sm:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
         <div className="flex flex-col rounded-card border border-line bg-paper p-4 shadow-lift">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -72,9 +72,9 @@ export function ErpScreen() {
             <p className="mt-1 font-display text-heading tabular-nums">{step >= 1 ? 108 : 120}</p>
             <p className={cx("text-micro text-brand", appear(step >= 1))}>−12 reserved for SO-1042</p>
           </div>
-          <div className={cx("rounded-card border border-line bg-paper p-3", appear(step >= 3))}>
+          <div className={cx("rounded-card border border-line bg-paper p-3", dimUntil(step >= 3))}>
             <p className="flex items-center gap-2 text-caption font-medium">
-              <Tick /> Payment verified
+              <Tick done={step >= 3} /> Payment verified
             </p>
             <p className="mt-1 text-micro text-slate">Razorpay · recorded once in the ledger</p>
           </div>

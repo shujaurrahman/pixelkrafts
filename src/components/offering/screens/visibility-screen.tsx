@@ -78,7 +78,7 @@ export function VisibilityScreen({ className }: { className?: string }) {
 
         <div className="relative flex-1">
           <View on={step === 0}>
-            <ul className="grid gap-1">
+            <ul className="grid grid-cols-1 gap-1">
               {answers.map((answer, index) => (
                 <li
                   key={answer.id}
@@ -86,7 +86,7 @@ export function VisibilityScreen({ className }: { className?: string }) {
                     "flex h-8 items-center gap-2.5 rounded-sm border border-line-soft px-2.5 text-caption",
                     appear(step === 0, "translate-x-2"),
                   )}
-                  style={{ transitionDelay: `${index * 140}ms` }}
+                  style={{ transitionDelay: `${index * 60}ms` }}
                 >
                   <AiEngineMark id={answer.id} className="size-4 text-ink" />
                   <span className="min-w-0 flex-1 truncate">{engineName(answer.id)}</span>
@@ -149,7 +149,7 @@ export function VisibilityScreen({ className }: { className?: string }) {
                 <li
                   key={source.label}
                   className={cx("flex items-center gap-2.5 rounded-sm border border-line px-3 py-2 text-caption", appear(step === 2))}
-                  style={{ transitionDelay: `${index * 160}ms` }}
+                  style={{ transitionDelay: `${index * 80}ms` }}
                 >
                   <Icon name={source.icon} className="size-4 flex-none text-slate" />
                   <span className="min-w-0 flex-1 truncate">{source.label}</span>
@@ -169,9 +169,9 @@ export function VisibilityScreen({ className }: { className?: string }) {
                 <li
                   key={fix.title}
                   className={cx("flex items-center gap-2.5 rounded-sm bg-panel px-3 py-2 text-caption", appear(step === 3))}
-                  style={{ transitionDelay: `${index * 160}ms` }}
+                  style={{ transitionDelay: `${index * 80}ms` }}
                 >
-                  {fix.status === "Published" ? <Tick /> : <span className="size-5 flex-none rounded-full border border-line-strong" />}
+                  <Tick done={fix.status === "Published"} />
                   <span className="min-w-0 flex-1 truncate">{fix.title}</span>
                   <Pill tone={fixTone[fix.status]}>{fix.status}</Pill>
                 </li>

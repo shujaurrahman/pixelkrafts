@@ -15,7 +15,7 @@ const inCart = 3;
 const total = items.slice(0, inCart).reduce((sum, item) => sum + item.price, 0);
 
 export function MobileScreen() {
-  const step = useSteps(5);
+  const step = useSteps(4, { interval: 1700 });
   const shopping = step <= 1;
   return (
     <ScreenFrame
@@ -55,7 +55,7 @@ export function MobileScreen() {
             <span>
               {inCart} items · ₹{total}
             </span>
-            <span className="font-medium">Place order →</span>
+            <span className="font-medium">Order →</span>
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export function MobileScreen() {
               Cash on delivery · ₹{total}
             </p>
           </div>
-          <div className={cx("relative mx-3 mt-4 flex-1 overflow-hidden rounded-sm bg-panel-2", appear(step >= 3))}>
+          <div className="relative mx-3 mt-4 flex-1 overflow-hidden rounded-sm bg-panel-2">
             <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" preserveAspectRatio="none">
               <path d="M0 60h200M0 140h200M60 0v200M140 0v200" className="stroke-paper" strokeWidth="10" />
               <path d="M30 170 V140 H140 V60 H170" className="stroke-brand" strokeWidth="3" fill="none" strokeDasharray="6 5" />
@@ -78,7 +78,7 @@ export function MobileScreen() {
                 "absolute grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-paper shadow-card",
                 "transition-[left,top] duration-[2200ms] ease-in-out motion-reduce:transition-none",
               )}
-              style={step >= 4 ? { left: "70%", top: "30%" } : { left: "15%", top: "85%" }}
+              style={step >= 3 ? { left: "70%", top: "30%" } : { left: "15%", top: "85%" }}
             >
               <Icon name="truck" className="size-3.5" />
             </span>
@@ -89,9 +89,9 @@ export function MobileScreen() {
           <div className="m-3 flex items-center justify-between rounded-sm border border-line px-3 py-2 text-micro">
             <span>
               <span className="block font-medium text-ink">Ravi is on the way</span>
-              {step >= 4 ? "Arriving in 2 minutes" : "Arriving in 12 minutes"}
+              {step >= 3 ? "Arriving in 2 minutes" : "Arriving in 12 minutes"}
             </span>
-            <Pill tone={step >= 4 ? "ok" : "line"}>{step >= 4 ? "Nearly there" : "Packed"}</Pill>
+            <Pill tone={step >= 3 ? "ok" : "line"}>{step >= 3 ? "Nearly there" : "Packed"}</Pill>
           </div>
         </div>
       </div>
