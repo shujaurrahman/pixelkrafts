@@ -97,6 +97,13 @@ export const homePage = {
       rail: { previous: "Previous", next: "Next" },
     },
   },
+  // The About map, open on the page, with the number of countries it lights beside it.
+  // The countries must match the map's own, in aboutPage.reach.
+  reach: {
+    label: "countries our clients are in",
+    countries: "India, the UAE, Canada and the US.",
+    link: { label: "Our offices", href: "/locations" },
+  },
   services: {
     heading: "What we do",
     // AI search visibility has a section of its own further up.
