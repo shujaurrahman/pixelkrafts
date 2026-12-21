@@ -80,7 +80,7 @@ export const homePage = {
   work: {
     heading: "Selected work",
     // The six strongest to look at. One on its own takes the full row with its film; two share it.
-    rows: [["office-clinicals"], ["material-matters", "eubiq"], ["saga"], ["malila", "abhimgaao"]] as readonly (readonly CaseSlug[])[],
+    rows: [["office-clinicals"], ["material-matters", "eubiq"], ["saga"], ["abhimgaao", "whatsapp-assistant"]] as readonly (readonly CaseSlug[])[],
     // A row of small cards under them, each with its site on a phone.
     more: {
       heading: "And more, all live",

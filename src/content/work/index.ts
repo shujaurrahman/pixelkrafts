@@ -13,7 +13,6 @@ import { gler } from "./cases/gler";
 import { iitrBuiltEnvironmentLab } from "./cases/iitr-built-environment-lab";
 import { jkGlobalTrade } from "./cases/jk-global-trade";
 import { labTracker } from "./cases/lab-tracker";
-import { malila } from "./cases/malila";
 import { materialMatters } from "./cases/material-matters";
 import { materialMattersEstore } from "./cases/material-matters-estore";
 import { officeClinicals } from "./cases/office-clinicals";
@@ -32,12 +31,15 @@ export type { CaseFigure, CaseLook, CaseShot, DrawnScreen, WorkCase, WorkKind } 
 export type ShownCase = WorkCase & { look: CaseLook };
 
 // Strongest work first. The work page, the sitemap and "Next projects" all follow this order.
+// Malila & Co. is held back from the site for now: its file and pictures stay in
+// cases/malila.ts and assets/work/malila, but nothing imports them, so none of it is built or
+// served. To show it again, import it here after saga, take arzi out of workPage.wide, put it
+// back on the home page and in the Work menu, and add its line to public/llms.txt.
 export const cases: readonly WorkCase[] = [
   officeClinicals,
   materialMatters,
   eubiq,
   saga,
-  malila,
   abhimgaao,
   edificioConstruction,
   powertrack,
@@ -94,7 +96,7 @@ export const workPage = {
     lede: "Systems, stores, websites, apps and AI, built for companies in India, the UAE, Canada and the US.",
   } satisfies Hero,
   // The projects that take a full row, spaced so the rows between them fill in pairs.
-  wide: ["office-clinicals", "saga", "edificio-construction"] as readonly CaseSlug[],
+  wide: ["office-clinicals", "saga", "edificio-construction", "arzi"] as readonly CaseSlug[],
   filter: "Filter the work",
   all: "Everything",
   kinds: [

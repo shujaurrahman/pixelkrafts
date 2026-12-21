@@ -12,7 +12,6 @@ Projects we have built, each with its own page: what the client needed, what we 
 - [Material Matters](https://www.pixelkrafts.in/work/material-matters): one system for a furniture distributor's quotes, GST invoices, purchasing and online store.
 - [Eubiq](https://www.pixelkrafts.in/work/eubiq): a product website for hospital bed-head panels, shown in every finish.
 - [SAGA](https://www.pixelkrafts.in/work/saga): a film-led brand website that hands buyers to the store.
-- [Malila & Co.](https://www.pixelkrafts.in/work/malila): a food and fitness app for Indian meals. It is a working prototype, before launch.
 - [abhiMgaao](https://www.pixelkrafts.in/work/abhimgaao): a grocery app for a neighbourhood store in Moradabad, live on Google Play.
 - [PowerTrack](https://www.pixelkrafts.in/work/powertrack): SAGA's own store for India, where shoppers build a pack and pay online.
 - [The Box Co](https://www.pixelkrafts.in/work/the-box-co): a Mumbai packaging factory's catalogue, open for orders online.
