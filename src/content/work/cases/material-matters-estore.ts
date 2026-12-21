@@ -37,7 +37,7 @@ export const materialMattersEstore = {
     { image: shot2, alt: "All office chairs, with filters for use, price and back height." },
   ],
   stack: ["Next.js", "Supabase", "Clerk", "Razorpay", "Vercel"],
-  credit: "Store built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Store built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Material Matters eStore: office chairs online",
     description: "An online store for office chairs: prices with GST, an invoice on every order, delivery by pincode, installation and order tracking.",

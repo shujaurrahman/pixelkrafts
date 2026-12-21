@@ -37,7 +37,7 @@ export const sixtyOneDxb = {
     { image: shot2, alt: "The product series of one brand, under the brand switch." },
   ],
   stack: ["HTML", "CSS", "JavaScript", "Vercel", "Bunny CDN"],
-  credit: "Built for The Sixty One (61 FZCO), Dubai. Engineering led by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Built for The Sixty One (61 FZCO), Dubai. Engineering led by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "The Sixty One: one website for three brands",
     description: "A group website for The Sixty One in Dubai, with a switch between its three brands: SAGA, GLER and Eubiq.",

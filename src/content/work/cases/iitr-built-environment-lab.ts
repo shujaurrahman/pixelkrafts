@@ -31,7 +31,7 @@ export const iitrBuiltEnvironmentLab = {
   inside: ["Blink detection", "Models compared", "Lab website"],
   shots: [{ image: shot1, alt: "The lab's research areas, one card for each." }],
   stack: ["Python", "OpenCV", "scikit-learn", "TensorFlow", "Next.js", "Tailwind CSS"],
-  credit: "Built by our founder Shuja Ur Rahman during a research internship at IIT Roorkee (January to March 2025).",
+  credit: "Built by our co-founder Shuja Ur Rahman during a research internship at IIT Roorkee (January to March 2025).",
   meta: {
     title: "IIT Roorkee lab: a website and AI research",
     description: "A website for the Built Environment Lab at IIT Roorkee, and a study of which AI model best spots tiredness from eye blinks.",

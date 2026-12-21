@@ -38,7 +38,7 @@ export const theBoxCo = {
     { image: shot2, alt: "The Chocolate & Mithai range, with photos, rates and filters." },
   ],
   stack: ["PHP", "Razorpay", "LiteSpeed"],
-  credit: "Store built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Store built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "The Box Co: a packaging factory's online store",
     description: "An online store for a packaging factory in Mumbai: the rate, minimum order and stock for every size, shipping estimates and custom quotes.",

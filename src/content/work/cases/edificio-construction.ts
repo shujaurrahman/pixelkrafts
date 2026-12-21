@@ -38,7 +38,7 @@ export const edificioConstruction = {
     { image: shot2, alt: "The industries Edificio builds for, as a grid of icons." },
   ],
   stack: ["PHP", "Bootstrap", "JavaScript", "Bunny CDN"],
-  credit: "Delivered by PixelKrafts, with ongoing IT partner support. Built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Delivered by PixelKrafts, with ongoing IT partner support. Built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Edificio: a website for a design-build firm",
     description: "A website for a design-build firm in Canada and the US: a page per finished job, a 44-photo gallery and a catalogue to download.",

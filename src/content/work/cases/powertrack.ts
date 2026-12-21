@@ -39,7 +39,7 @@ export const powertrack = {
     { image: shot2, alt: "PowerTrack's product list with prices, stock and Add to Cart buttons." },
   ],
   stack: ["Next.js", "TypeScript", "Sanity", "Clerk", "Razorpay", "Bunny CDN", "Vercel"],
-  credit: "Built for SAGA through The Sixty One (61 FZCO), run with Material Matters. Engineering led by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Built for SAGA through The Sixty One (61 FZCO), run with Material Matters. Engineering led by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "PowerTrack: SAGA's online store for India",
     description: "SAGA's own online store for India, with a pack builder, Razorpay checkout, a full store admin and tests before every release.",

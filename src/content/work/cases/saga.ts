@@ -40,7 +40,7 @@ export const saga = {
   ],
   stack: ["Next.js", "React", "Tailwind CSS", "GSAP", "Bunny CDN", "Vercel"],
   credit:
-    "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Founder & CEO. Film, renders and photography are SAGA's own.",
+    "Built for SAGA through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & CEO. Film, renders and photography are SAGA's own.",
   meta: {
     title: "SAGA: a film-led brand website",
     description: "A film-led website for SAGA, a modular power-track brand from Dubai, with one tap to the store, WhatsApp or the catalogue.",

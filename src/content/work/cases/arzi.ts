@@ -29,7 +29,7 @@ export const arzi = {
   inside: ["Rules for each form", "Photo and signature", "Works on the phone itself", "A check before you upload"],
   shots: [],
   stack: ["TypeScript", "Next.js", "WebAssembly", "MediaPipe", "PostgreSQL"],
-  credit: "Built solo by our founder Shuja Ur Rahman: product, design and engineering (2026 to now).",
+  credit: "Built solo by our co-founder Shuja Ur Rahman: product, design and engineering (2026 to now).",
   meta: {
     title: "Arzi: photos that fit the form",
     description: "Arzi fits a photo or a signature to a form's upload rules, on the phone itself. Our founder's own product, in private beta.",

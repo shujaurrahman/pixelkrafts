@@ -25,7 +25,7 @@ export const butterswipe = {
   inside: ["Orders", "Finance", "Analytics", "Users"],
   shots: [],
   stack: ["Next.js"],
-  credit: "Admin panel built by our founder Shuja Ur Rahman, one of four developers on the Next.js team.",
+  credit: "Admin panel built by our co-founder Shuja Ur Rahman, one of four developers on the Next.js team.",
   meta: {
     title: "Butterswipe: one admin panel",
     description: "An admin panel for an SEO software company: orders, finance, analytics and users on one screen.",

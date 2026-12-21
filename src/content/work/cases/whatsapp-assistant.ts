@@ -28,7 +28,7 @@ export const whatsappAssistant = {
   inside: ["Product updates", "Instant answers", "Official WhatsApp API"],
   shots: [],
   stack: ["WhatsApp Cloud API", "OpenAI"],
-  credit: "Built for The Sixty One (61 FZCO), Dubai. Engineering by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Built for The Sixty One (61 FZCO), Dubai. Engineering by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "The Sixty One: a WhatsApp customer assistant",
     description: "A WhatsApp assistant for a Dubai hardware group. It sends product updates and answers common customer questions in the same chat.",

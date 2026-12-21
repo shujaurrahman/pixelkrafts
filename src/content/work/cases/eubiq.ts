@@ -39,7 +39,7 @@ export const eubiq = {
     { image: shot2, alt: "Eubiq's surface bed-head panels beside a hospital room photo." },
   ],
   stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Bunny CDN", "Vercel"],
-  credit: "Built for Eubiq India through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Built for Eubiq India through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Eubiq India: a website for hospital panels",
     description: "A product website for hospital bed-head panels, live since March 2025, with a page per panel family and seven finishes to try live.",

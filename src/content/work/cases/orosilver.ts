@@ -35,7 +35,7 @@ export const orosilver = {
     { image: shot2, alt: "A bracelet's page, with its photos, sale price and Add to cart button." },
   ],
   stack: ["WordPress", "WooCommerce", "Elementor"],
-  credit: "Store built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Store built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "OroSilver: an online jewellery store",
     description: "An online store for sterling-silver and imitation jewellery in India, with offer banners, sale prices, close-up photos and a wishlist.",

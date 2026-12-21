@@ -19,7 +19,7 @@ export const amuPapers = {
   inside: ["Reads scanned papers", "Drafts answers", "Pays contributors by UPI"],
   shots: [],
   stack: ["PHP", "MySQL", "OCR", "Mixtral-8x7B"],
-  credit: "Built solo by our founder Shuja Ur Rahman in 2024, from product to backend and admin.",
+  credit: "Built solo by our co-founder Shuja Ur Rahman in 2024, from product to backend and admin.",
   meta: {
     title: "AMU Papers: past papers with AI answers",
     description: "Past exam papers for students of Aligarh Muslim University, with an AI-drafted answer to every question. Built in 2024.",

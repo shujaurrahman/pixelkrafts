@@ -19,7 +19,7 @@ export const covisurance = {
   inside: ["Applications", "Premium payments", "Claims", "Admin approval", "Email updates"],
   shots: [],
   stack: ["PHP", "MySQL", "Razorpay", "PHPMailer"],
-  credit: "Built solo by our founder Shuja Ur Rahman in 2022.",
+  credit: "Built solo by our co-founder Shuja Ur Rahman in 2022.",
   meta: {
     title: "Covisurance: a health-insurance web app",
     description: "A web app to apply for health cover, pay the premium and file a claim, with admin approval. Built in 2022.",

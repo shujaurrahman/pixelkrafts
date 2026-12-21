@@ -35,7 +35,7 @@ export const gler = {
   shots: [{ image: shot1, alt: "GLER's Linear Series page: a full-height film and the menu of series." }],
   stack: ["React", "Vite", "i18next", "Bunny CDN", "Vercel"],
   credit:
-    "Built for GLER through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Founder & CEO. Product, film and photography are GLER's own.",
+    "Built for GLER through The Sixty One (61 FZCO). Engineering led by Shuja Ur Rahman, Co-Founder & CEO. Product, film and photography are GLER's own.",
   meta: {
     title: "GLER: a brand website in two languages",
     description: "A video-led website for GLER, a premium power-track brand from Dubai: six product series, in English and Russian.",

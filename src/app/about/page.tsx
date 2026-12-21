@@ -1,6 +1,6 @@
 import { ReachMap } from "@/components/about/reach-map";
+import { Team } from "@/components/about/team";
 import { ContactBand } from "@/components/sections/contact-band";
-import { FounderNote } from "@/components/sections/founder-note";
 import { Offices } from "@/components/sections/offices";
 import { PageHero } from "@/components/sections/page-hero";
 import { PictureTiles } from "@/components/sections/picture-tiles";
@@ -19,13 +19,13 @@ export default function AboutPage() {
     <main id="main">
       <PageHero {...hero} media={<ReachMap {...reach} />} />
       <ProofStrip />
+      <Team />
       <section id="principles" aria-labelledby="principles-heading" className="py-section">
         <Container>
           <SectionHeader id="principles-heading" title={principles.heading} />
           <PictureTiles items={principles.items} columns={4} />
         </Container>
       </section>
-      <FounderNote />
       <Offices />
       <Container className="pb-section">
         <dl className="grid gap-x-8 gap-y-4 border-t border-divider pt-6 text-small md:grid-cols-3">

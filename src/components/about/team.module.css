@@ -1,0 +1,38 @@
+/* A violet scan that passes down each portrait once, in turn, as the team
+   scrolls in: a soft band with a bright leading edge, then gone. */
+.scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 70%,
+    rgb(123 47 247 / 0.28) 97%,
+    var(--color-brand-bright) 100%
+  );
+  opacity: 0;
+  translate: 0 -100%;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :global([data-reveal="shown"]) .scan::after {
+    animation: scan 1500ms var(--ease-in-out) both;
+    animation-delay: calc(var(--i, 0) * 140ms + 300ms);
+  }
+}
+
+@keyframes scan {
+  0% {
+    opacity: 1;
+    translate: 0 -100%;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}

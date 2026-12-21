@@ -39,7 +39,7 @@ export const materialMatters = {
     { image: shot2, alt: "Five office chairs side by side in the store, with a button to shop chairs online." },
   ],
   stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Clerk", "Razorpay", "Gemini", "GPT", "DeepSeek"],
-  credit: "Built for Material Matters through The Sixty One (61 FZCO). Engineering by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Built for Material Matters through The Sixty One (61 FZCO). Engineering by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Material Matters: business system and online store",
     description:

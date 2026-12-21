@@ -33,7 +33,7 @@ export const zivaana = {
   inside: ["Shop by collection", "Razorpay", "Cash on delivery", "Order tracking", "Wishlist", "WhatsApp chat"],
   shots: [{ image: shot1, alt: "Zivaana's new arrivals: kurtas in a grid, with filters and prices." }],
   stack: ["WordPress", "WooCommerce", "Elementor", "Razorpay", "LiteSpeed"],
-  credit: "Store built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Store built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Zivaana: an online store for ethnic wear",
     description: "An online store for Zivaana Fashion's women's and kids' ethnic wear, with Razorpay, cash on delivery and order tracking.",

@@ -29,7 +29,7 @@ export const enquiresCrm = {
   inside: ["Reads email, chat and voice", "Fills in the lead", "Shared by three brands", "Backup AI"],
   shots: [],
   stack: ["Next.js", "TypeScript", "Gemini", "Hugging Face"],
-  credit: "Built for The Sixty One's brands. Engineering by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Built for The Sixty One's brands. Engineering by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Enquiries CRM: AI that fills in the leads",
     description: "A shared sales system for Eubiq India, SAGA and GLER. AI reads emails, chats and voice notes and fills in each lead.",

@@ -34,7 +34,7 @@ export const sanatanGifts = {
     { image: shot2, alt: "Sanatan Gifts' guides on Vastu and Hindu festivals." },
   ],
   stack: ["WordPress", "WooCommerce"],
-  credit: "Store built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Store built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Sanatan Gifts: a store for handcrafted idols",
     description: "An online store for handcrafted idols and heritage statues in India, with festival gift pages and guides that help people choose.",

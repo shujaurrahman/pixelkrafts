@@ -30,7 +30,7 @@ export const jkGlobalTrade = {
   inside: ["Product ranges", "Quote requests", "Made for phones"],
   shots: [{ image: shot1, alt: "JK Global Trade's products page, with a Request a quote button in the menu." }],
   stack: ["PHP"],
-  credit: "Delivered by PixelKrafts in May 2025. Built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Delivered by PixelKrafts in May 2025. Built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "JK Global Trade: an export catalogue",
     description: "A catalogue website for an Indian spices and grains exporter, where overseas buyers browse the ranges and ask for a quote.",

@@ -20,7 +20,7 @@ export const aiFeasibilityAnalyzer = {
   inside: ["11 business facts", "Reasons for every answer", "Simple form"],
   shots: [],
   stack: ["Python", "scikit-learn", "SHAP", "Flask"],
-  credit: "Built solo by our founder Shuja Ur Rahman in November 2024: the data, the model and the Flask app.",
+  credit: "Built solo by our co-founder Shuja Ur Rahman in November 2024: the data, the model and the Flask app.",
   meta: {
     title: "AI Feasibility Analyzer: is a business ready for AI?",
     description: "A prototype that tells a business if it is ready for AI and shows the reasons. Trained on made-up data for 1,000 businesses.",

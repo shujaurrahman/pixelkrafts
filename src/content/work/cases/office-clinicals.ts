@@ -49,7 +49,7 @@ export const officeClinicals = {
     poster: { image: sitePoster, alt: "The site's first screen: Spaces that work, over a 3D model of a city block." },
   },
   stack: ["Next.js", "React", "TypeScript", "Three.js", "GSAP", "Supabase", "Vercel"],
-  credit: "Website built by Shuja Ur Rahman, Founder & CEO.",
+  credit: "Website built by Shuja Ur Rahman, Co-Founder & CEO.",
   meta: {
     title: "Office Clinicals: a 3D website for an interiors firm",
     description:

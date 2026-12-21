@@ -1,4 +1,7 @@
+import monisParvez from "@/assets/team/monis-parvez.webp";
 import shujaUrRahman from "@/assets/team/shuja-ur-rahman.webp";
+import syedFaizanJeelani from "@/assets/team/syed-faizan-jeelani.webp";
+import { company } from "@/content/site";
 import type { Cta, Figure } from "@/content/types";
 
 /**
@@ -7,22 +10,66 @@ import type { Cta, Figure } from "@/content/types";
  */
 export type PhotoCrop = { x: number; y: number; zoom: number };
 
-type TeamMember = { name: string; title: string; photo: Figure; crop: PhotoCrop; links: readonly Cta[] };
+export type TeamMember = {
+  name: string;
+  title: string;
+  /** What they work on, in a few words, on a tag over the photo. */
+  focus: string;
+  /** Someone without a photo yet shows their initials on a dotted panel instead. */
+  photo?: Figure;
+  /** Photos cut to 4:5 already fill their frame without one. */
+  crop?: PhotoCrop;
+  links: readonly Cta[];
+};
 
-/** The founder, shown on /about. The site names no one else. */
-export const founder = {
-  name: "Shuja Ur Rahman",
-  title: "Founder & CEO",
-  photo: { image: shujaUrRahman, alt: "Shuja Ur Rahman, founder of PixelKrafts" },
-  crop: { x: 55, y: 38, zoom: 2.7 },
-  links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/shujaurrahman/" }],
-} as const satisfies TeamMember;
+/** Initials for the panel shown in place of a photo: "Akshay Sharma" → "AS". */
+export function initials(name: string) {
+  return name
+    .split(" ")
+    .map((word) => word[0])
+    .join("");
+}
 
-/** The founder's note, in the founder's own words, for the founder block. */
-export const founderNote = {
+// The people a client works with, founders first. Monis's and Syed's photos are
+// cut to the frame's 4:5; Shuja's is a full-length shot, zoomed to the same
+// head-and-shoulders framing.
+export const team = [
+  {
+    name: "Shuja Ur Rahman",
+    title: "Co-Founder & CEO",
+    focus: "AI & engineering",
+    photo: { image: shujaUrRahman, alt: "Shuja Ur Rahman" },
+    crop: { x: 55, y: 38, zoom: 2.7 },
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/shujaurrahman/" }],
+  },
+  {
+    name: "Syed Faizan Jeelani",
+    title: "Co-Founder",
+    focus: "Product & UI/UX design",
+    photo: { image: syedFaizanJeelani, alt: "Syed Faizan Jeelani" },
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/syed-faizan-jeelani-811378250/" }],
+  },
+  {
+    name: "Monis Parvez",
+    title: "Technical Project Lead",
+    focus: "Delivery & releases",
+    photo: { image: monisParvez, alt: "Monis Parvez" },
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/monis-parvez-061684224/" }],
+  },
+  {
+    name: "Akshay Sharma",
+    title: "Business & Partnerships",
+    focus: "Partners & clients",
+    links: [],
+  },
+] as const satisfies readonly TeamMember[];
+
+// The headcount, from the company's own figures, so it is stated once.
+const people = company.stats[2];
+
+/** The team section on /about. */
+export const teamSection = {
   heading: "You work with the people who build it.",
-  note: [
-    "I started PixelKrafts to build software that businesses actually use every day: orders that come in on WhatsApp and reach the stock book, quotes that go out in minutes, invoices nobody has to type twice.",
-    "When you write to us, you hear from me or the engineer building your project, not a sales team. We agree the plan and the price in writing before any work starts.",
-  ],
+  line: "When you write to us, you hear from one of us or the engineer building your project, not a sales team.",
+  people: { value: people.value, label: "engineers, designers, AI and QA specialists" },
 } as const;

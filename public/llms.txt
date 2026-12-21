@@ -86,7 +86,7 @@ We work along the lines of ISO/IEC 27001, SOC 2, ISO 9001 and ISO/IEC 42001. We 
 - 8+ years building software
 - 15+ people: engineers, designers, AI and QA specialists
 - 30+ clients, including companies in India, the UAE, Canada and the US
-- Founder: Shuja Ur Rahman (Founder & CEO)
+- Team: Shuja Ur Rahman (Co-Founder & CEO, AI & engineering), Syed Faizan Jeelani (Co-Founder, product & UI/UX design), Monis Parvez (Technical Project Lead), Akshay Sharma (Business & Partnerships)
 - Registered MSME (Udyam): UDYAM-UP-60-0038284
 
 ## Contact
@@ -101,6 +101,6 @@ We work along the lines of ISO/IEC 27001, SOC 2, ISO 9001 and ISO/IEC 42001. We 
 ## Optional
 
 - [Full reference](https://www.pixelkrafts.in/llms-full.txt): every product, service, office FAQ, project and article in one text file
-- [About](https://www.pixelkrafts.in/about): who we are and the founder
+- [About](https://www.pixelkrafts.in/about): who we are and the team
 - [Insights](https://www.pixelkrafts.in/insights): articles from our team
 - [Terms](https://www.pixelkrafts.in/terms), [NDA policy](https://www.pixelkrafts.in/nda), [Security](https://www.pixelkrafts.in/security), [Privacy](https://www.pixelkrafts.in/privacy), [Refunds](https://www.pixelkrafts.in/refund)
